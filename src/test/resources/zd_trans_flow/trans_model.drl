@@ -1,0 +1,381 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode
+import java.math.BigDecimal;
+import org.apache.commons.lang3.StringUtils;
+
+
+/**
+ * @Author liujinhao
+ * @Description //TODO 流水模型分
+ * @Date 9:58 2021/2/2
+ * @Param
+ * @return
+ **/
+
+  function Boolean checkNumber(Object value){
+      if (value instanceof Integer) {
+              return Boolean.TRUE;
+          } else if (value instanceof Long) {
+              return Boolean.TRUE;
+          } else if (value instanceof Short) {
+              return Boolean.TRUE;
+          } else if (value instanceof Double) {
+              return Boolean.TRUE;
+          } else if (value instanceof Float) {
+              return Boolean.TRUE;
+          } else {
+              return Boolean.FALSE;
+          }
+  }
+
+  function Boolean checkIsMissing(Object value){
+        if (value instanceof String && StringUtils.isBlank(value.toString())){
+            return Boolean.TRUE;
+        }else if(value == null){
+            return Boolean.TRUE;
+        }
+        else {
+            return Boolean.FALSE;
+        }
+  }
+
+
+rule "trans_balance_min_weight_01"
+when
+  $inputVar: InputVariable(checkIsMissing(get("balance_min_weight")) || (checkNumber(get("balance_min_weight"))==true && get("balance_min_weight") == 0))
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_balance_min_weight_01 被触发");
+  $varRepo.set("balance_min_weight_temp", new BigDecimal(-20*1.277237).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "trans_balance_min_weight_02"
+when
+  $inputVar: InputVariable(checkNumber(get("balance_min_weight"))==true && get("balance_min_weight") > 0 && get("balance_min_weight") <= 4229.94)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_balance_min_weight_02 被触发");
+  $varRepo.set("balance_min_weight_temp", new BigDecimal(1.445611*1.277237).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "trans_balance_min_weight_03"
+when
+  $inputVar: InputVariable(checkNumber(get("balance_min_weight"))==true && get("balance_min_weight") > 4229.94 && get("balance_min_weight") <= 19786.536)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_balance_min_weight_03 被触发");
+  $varRepo.set("balance_min_weight_temp", new BigDecimal(0.284656*1.277237).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "trans_balance_min_weight_04"
+when
+  $inputVar: InputVariable(checkNumber(get("balance_min_weight"))==true && get("balance_min_weight") > 19786.536)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_balance_min_weight_04 被触发");
+  $varRepo.set("balance_min_weight_temp", new BigDecimal(-0.84514*1.277237).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+
+
+rule "trans_expense_rank_10_avg_gap_01"
+when
+  $inputVar: InputVariable(checkIsMissing(get("expense_rank_10_avg_gap")) || (checkNumber(get("expense_rank_10_avg_gap"))==true && get("expense_rank_10_avg_gap") == 0))
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_expense_rank_10_avg_gap_01 被触发");
+  $varRepo.set("expense_rank_10_avg_gap_temp", new BigDecimal(-0.503956*1.848256).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "trans_expense_rank_10_avg_gap_02"
+when
+  $inputVar: InputVariable(checkNumber(get("expense_rank_10_avg_gap"))==true && get("expense_rank_10_avg_gap") > 0 && get("expense_rank_10_avg_gap") <= 93)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_expense_rank_10_avg_gap_02 被触发");
+  $varRepo.set("expense_rank_10_avg_gap_temp", new BigDecimal(0.263144*1.848256).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "trans_expense_rank_10_avg_gap_03"
+when
+  $inputVar: InputVariable(checkNumber(get("expense_rank_10_avg_gap"))==true && get("expense_rank_10_avg_gap") > 93)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_expense_rank_10_avg_gap_03 被触发");
+  $varRepo.set("expense_rank_10_avg_gap_temp", new BigDecimal(-20*1.848256).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+
+
+rule "trans_q_4_interest_balance_prop_01"
+when
+  $inputVar: InputVariable(checkIsMissing(get("q_4_interest_balance_prop")) || (checkNumber(get("q_4_interest_balance_prop"))==true && get("q_4_interest_balance_prop") == 0))
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_q_4_interest_balance_prop_01 被触发");
+  $varRepo.set("q_4_interest_balance_prop_temp", new BigDecimal(-0.484299*1.758999).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+
+rule "trans_q_4_interest_balance_prop_02"
+when
+  $inputVar: InputVariable(checkNumber(get("q_4_interest_balance_prop"))==true && get("q_4_interest_balance_prop") > 0 && get("q_4_interest_balance_prop") <= 0.287)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_q_4_interest_balance_prop_02 被触发");
+  $varRepo.set("q_4_interest_balance_prop_temp", new BigDecimal(1.563394*1.758999).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "trans_q_4_interest_balance_prop_03"
+when
+  $inputVar: InputVariable(checkNumber(get("q_4_interest_balance_prop"))==true && get("q_4_interest_balance_prop") > 0.287 && get("q_4_interest_balance_prop") <= 4.672)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_q_4_interest_balance_prop_03 被触发");
+  $varRepo.set("q_4_interest_balance_prop_temp", new BigDecimal(0.294282*1.758999).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "trans_q_4_interest_balance_prop_04"
+when
+  $inputVar: InputVariable(checkNumber(get("q_4_interest_balance_prop"))==true && get("q_4_interest_balance_prop") > 4.672)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_q_4_interest_balance_prop_03 被触发");
+  $varRepo.set("q_4_interest_balance_prop_temp", new BigDecimal(-20*1.758999).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+
+
+rule "trans_income_rank_2_cnt_prop_01"
+when
+  $inputVar: InputVariable(checkIsMissing(get("income_rank_2_cnt_prop")) || (checkNumber(get("income_rank_2_cnt_prop"))==true && get("income_rank_2_cnt_prop") == 0))
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_income_rank_2_cnt_prop_01 被触发");
+  $varRepo.set("income_rank_2_cnt_prop_temp", new BigDecimal(-20*1.229963).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "trans_income_rank_2_cnt_prop_02"
+when
+  $inputVar: InputVariable(checkNumber(get("income_rank_2_cnt_prop"))==true && get("income_rank_2_cnt_prop") > 0 && get("income_rank_2_cnt_prop") <= 0.229)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_income_rank_2_cnt_prop_02 被触发");
+  $varRepo.set("income_rank_2_cnt_prop_temp", new BigDecimal(-0.295163*1.229963).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "trans_income_rank_2_cnt_prop_03"
+when
+  $inputVar: InputVariable(checkNumber(get("income_rank_2_cnt_prop"))==true && get("income_rank_2_cnt_prop") > 0.229 && get("income_rank_2_cnt_prop") <= 1)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_income_rank_2_cnt_prop_03 被触发");
+  $varRepo.set("income_rank_2_cnt_prop_temp", new BigDecimal(0.990875*1.229963).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+
+
+rule "trans_enterprise_3_income_amt_01"
+when
+  $inputVar: InputVariable(checkIsMissing(get("enterprise_3_income_amt")) || (checkNumber(get("enterprise_3_income_amt"))==true && get("enterprise_3_income_amt") == 0))
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_enterprise_3_income_amt_01 被触发");
+  $varRepo.set("enterprise_3_income_amt_temp", new BigDecimal(-0.320424*1.612231).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "trans_enterprise_3_income_amt_02"
+when
+  $inputVar: InputVariable(checkNumber(get("enterprise_3_income_amt"))==true && get("enterprise_3_income_amt") > 0 && get("enterprise_3_income_amt") <= 132000)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_enterprise_3_income_amt_02 被触发");
+  $varRepo.set("enterprise_3_income_amt_temp", new BigDecimal(-1.284418*1.612231).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "trans_enterprise_3_income_amt_03"
+when
+  $inputVar: InputVariable(checkNumber(get("enterprise_3_income_amt"))==true && get("enterprise_3_income_amt") > 132000)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_enterprise_3_income_amt_03 被触发");
+  $varRepo.set("enterprise_3_income_amt_temp", new BigDecimal(1.077886*1.612231).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+
+
+rule "trans_all_relations_expense_cnt_prop_01"
+when
+  $inputVar: InputVariable(checkIsMissing(get("all_relations_expense_cnt_prop")))
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_all_relations_expense_cnt_prop_01 被触发");
+  $varRepo.set("all_relations_expense_cnt_prop_temp", new BigDecimal(0.464782*1.78239).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "trans_all_relations_expense_cnt_prop_02"
+when
+  $inputVar: InputVariable(checkNumber(get("all_relations_expense_cnt_prop"))==true && get("all_relations_expense_cnt_prop") > -0.00034 && get("all_relations_expense_cnt_prop") <= 0.133)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_all_relations_expense_cnt_prop_02 被触发");
+  $varRepo.set("all_relations_expense_cnt_prop_temp", new BigDecimal(-0.665379*1.78239).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "trans_all_relations_expense_cnt_prop_03"
+when
+  $inputVar: InputVariable(checkNumber(get("all_relations_expense_cnt_prop"))==true && get("all_relations_expense_cnt_prop") > 0.133)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_all_relations_expense_cnt_prop_03 被触发");
+  $varRepo.set("all_relations_expense_cnt_prop_temp", new BigDecimal(0.221836*1.78239).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+
+
+rule "trans_normal_expense_amt_m_std_01"
+when
+  $inputVar: InputVariable(checkIsMissing(get("normal_expense_amt_m_std")))
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_normal_expense_amt_m_std_01 被触发");
+  $varRepo.set("normal_expense_amt_m_std_temp", new BigDecimal(0.336948*1.739815).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "trans_normal_expense_amt_m_std_02"
+when
+  $inputVar: InputVariable(checkNumber(get("normal_expense_amt_m_std"))==true && get("normal_expense_amt_m_std") > -0.001 && get("normal_expense_amt_m_std") <= 1119.723)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_normal_expense_amt_m_std_02 被触发");
+  $varRepo.set("normal_expense_amt_m_std_temp", new BigDecimal(0.544824*1.739815).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "trans_normal_expense_amt_m_std_03"
+when
+  $inputVar: InputVariable(checkNumber(get("normal_expense_amt_m_std"))==true && get("normal_expense_amt_m_std") > 1119.723)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_normal_expense_amt_m_std_03 被触发");
+  $varRepo.set("normal_expense_amt_m_std_temp", new BigDecimal(-0.385369*1.739815).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+
+
+rule "trans_expense_rank_6_avg_gap_01"
+when
+  $inputVar: InputVariable(checkIsMissing(get("expense_rank_6_avg_gap")) || (checkNumber(get("expense_rank_6_avg_gap"))==true && get("expense_rank_6_avg_gap") == 0))
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_expense_rank_6_avg_gap_01 被触发");
+  $varRepo.set("expense_rank_6_avg_gap_temp", new BigDecimal(-0.304906*2.468523).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "trans_expense_rank_6_avg_gap_02"
+when
+  $inputVar: InputVariable(checkNumber(get("expense_rank_6_avg_gap"))==true && get("expense_rank_6_avg_gap") > 0 && get("expense_rank_6_avg_gap") <= 10.726)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_expense_rank_6_avg_gap_02 被触发");
+  $varRepo.set("expense_rank_6_avg_gap_temp", new BigDecimal(-0.58504*2.468523).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "trans_expense_rank_6_avg_gap_03"
+when
+  $inputVar: InputVariable(checkNumber(get("expense_rank_6_avg_gap"))==true && get("expense_rank_6_avg_gap") > 10.726)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_expense_rank_6_avg_gap_03 被触发");
+  $varRepo.set("expense_rank_6_avg_gap_temp", new BigDecimal(0.256027*2.468523).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+
+
+rule "trans_income_rank_9_avg_gap_01"
+when
+  $inputVar: InputVariable(checkIsMissing(get("income_rank_9_avg_gap")) || (checkNumber(get("income_rank_9_avg_gap"))==true && get("income_rank_9_avg_gap") == 0))
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_income_rank_9_avg_gap_01 被触发");
+  $varRepo.set("income_rank_9_avg_gap_temp", new BigDecimal(0.010526*2.607067).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "trans_income_rank_9_avg_gap_02"
+when
+  $inputVar: InputVariable(checkNumber(get("income_rank_9_avg_gap"))==true && get("income_rank_9_avg_gap") > 0 && get("income_rank_9_avg_gap") <= 2.216)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_income_rank_9_avg_gap_02 被触发");
+  $varRepo.set("income_rank_9_avg_gap_temp", new BigDecimal(1.34025*2.607067).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "trans_income_rank_9_avg_gap_03"
+when
+  $inputVar: InputVariable(checkNumber(get("income_rank_9_avg_gap"))==true && get("income_rank_9_avg_gap") > 2.216)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("trans_income_rank_9_avg_gap_03 被触发");
+  $varRepo.set("income_rank_9_avg_gap_temp", new BigDecimal(-0.063459*2.607067).setScale(6,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+

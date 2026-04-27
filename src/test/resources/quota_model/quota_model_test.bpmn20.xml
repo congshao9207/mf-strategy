@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:flowable="http://flowable.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://www.flowable.org/processdef">
+  <process id="quota_model_test" name="quota_model_test" isExecutable="true">
+    <documentation>顺E贷标准版额度模型</documentation>
+    <startEvent id="startEvent1" flowable:formFieldValidation="true"></startEvent>
+    <scriptTask id="sid-B54FB32A-D6E0-4C6D-BEF2-8B8919F9BEFA" name="stop" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[//去年净利润
+def last_year_sale_net_profit=execution.getVariable("lastYearSaleNetProfit")
+def a1=0.0
+if(last_year_sale_net_profit<=0.0){
+	a1=0.0
+}else {
+	a1=Math.min(last_year_sale_net_profit*0.4,1000000.0)
+}
+
+def a2=1.0
+def a=Math.min(a1*a2,1000000.0)
+
+
+//去年营业额
+def last_year_total_sale=execution.getVariable("lastYearTotalSale")
+def b1=0.0
+if(last_year_total_sale>=0.0 && last_year_total_sale<=5000000.0){
+	b1=last_year_total_sale*0.05
+}else if(last_year_total_sale>5000000.0 && last_year_total_sale<=10000000.0){
+	b1=Math.min(last_year_total_sale*0.05,400000.0)
+}else if(last_year_total_sale>10000000.0 && last_year_total_sale<=20000000.0){
+	b1=Math.min(last_year_total_sale*0.04,700000.0)
+}else if(last_year_total_sale>20000000.0 && last_year_total_sale<=30000000.0){
+	b1=Math.min(last_year_total_sale*0.035,1000000.0)
+}else{
+	b1=1000000.0
+}
+
+def b2=1.0
+
+def b=Math.min(b1*b2,1000000.0)
+
+
+//个人不动产净值
+def person_net_worth=execution.getVariable("personNetWorth")
+//企业不动产净值
+def company_net_worth=execution.getVariable("companyNetWorth")
+def person_company_net_worth=0.0
+if(person_net_worth && company_net_worth){
+	person_company_net_worth=person_net_worth+company_net_worth
+}else if (person_net_worth){
+	person_company_net_worth=person_net_worth
+}else if(company_net_worth){
+	person_company_net_worth=company_net_worth
+}else{
+	person_company_net_worth=null
+}
+
+def c1=0.0
+if(person_company_net_worth==null){
+	c1=0.0
+}else if(person_company_net_worth<=0.0){
+	c1=0.0
+}else if(person_company_net_worth<=3000000.0){
+	c1=person_company_net_worth*0.3
+}else {
+	c1=1000000.0
+}
+
+//个人不动产现值
+def person_present_worth=execution.getVariable("personPresentWorth")
+//企业不动产现值
+def company_present_worth=execution.getVariable("companyPresentWorth")
+def person_company_present_worth=0.0
+if (person_present_worth && company_present_worth){
+	person_company_present_worth=person_present_worth+company_present_worth
+}else if (person_present_worth){
+	person_company_present_worth=person_present_worth
+}else if(company_present_worth){
+	person_company_present_worth=company_present_worth
+}else{
+	person_company_present_worth=null
+}
+
+def c2=0.0
+//总资产：财务情况-本笔资产合计
+def total_assets=execution.getVariable("totalAssets")
+if (person_company_present_worth==null || total_assets==null){
+	c2=0.7
+}else if(person_company_present_worth/total_assets<=0.0){
+	c2=0.7
+}else if(person_company_present_worth/total_assets>0.0 && person_company_present_worth/total_assets<0.3){
+	c2=0.7
+}else if(person_company_present_worth/total_assets>=0.3 && person_company_present_worth/total_assets<=0.6){
+	c2=1.0
+}else {
+	c2=1.2
+}
+
+
+//财务情况-本笔资产负债率（%）
+def asset_debt_rate=execution.getVariable("assetDebtRate")
+if(asset_debt_rate>=0.0 && asset_debt_rate<=0.3){
+	c3=1.5
+}else if(asset_debt_rate>0.3 && asset_debt_rate<=0.5){
+	c3=1.2
+}else if(asset_debt_rate>0.5 && asset_debt_rate<=0.7){
+	c3=0.8
+}
+
+def c=Math.min(c1*(0.5*c2+0.5*c3),1000000.0)
+
+
+def amt_1=0.35*a+0.3*b+0.35*c
+
+//财务情况-本笔货币资金
+def monetary_capital=execution.getVariable("monetaryCapital")
+def d1=0
+if(monetary_capital==0.0 || monetary_capital==null){
+	d1=0.5
+}else if(3*monetary_capital>amt_1){
+	d1=1.3
+}else if(3*monetary_capital<=amt_1 && amt_1<5*monetary_capital){
+	d1=1.1
+}else if(5*monetary_capital<=amt_1 && amt_1<8*monetary_capital){
+	d1=1
+}else if(8*monetary_capital<=amt_1 && amt_1<10*monetary_capital){
+	d1=0.8
+}else{
+	d1=0.7
+}
+
+
+//基础额度
+def A=Math.min(amt_1*d1,1000000.0)
+
+//征信系数
+def t=execution.getVariable("t")
+
+def l1a=execution.getVariable("l1a")
+
+
+def service_years=execution.getVariable("serviceYears")
+def l1b=0.0
+if(service_years==null && service_years<=1.0){
+	l1b=0.85
+}else if(service_years>1.0 && service_years<=2.0){
+	l1b=0.85
+}else if(service_years>2.0 && service_years<=3.0){
+	l1b=1.0
+}else if(service_years>3.0 && service_years<=5.0){
+	l1b=1.1
+}else if(service_years>5.0 && service_years<=10.0){
+	l1b=1.2
+}else{
+	l1b=1.1
+}
+
+def l1c=1.0
+
+def l1=0.4*l1a+0.3*l1b+0.3*l1c
+
+def l2=1.0
+
+def l= 0.6*l1+0.4*l2
+
+def base_age=execution.getVariable("borrowerAge")
+def m=0.0
+if (base_age<=24.0){
+	m=0.7
+}else if(base_age>24.0 && base_age<=30.0){
+	m=0.8
+}else if(base_age>30.0 && base_age<=45.0){
+	m=1.0
+}else if(base_age>45.0 && base_age<=55.0){
+	m=0.9
+}else{
+	m=0.7
+}
+
+def coef = 0.5*t+0.25*l+0.25*m
+
+//财务情况-本笔净资产
+def net_worth=execution.getVariable("netWorth")
+
+
+def amt_2=0.0
+if(A*coef<=300000.0){
+	amt_2=net_worth*0.35
+}else{
+	amt_2=net_worth*0.3
+}
+
+def B=Math.min(Math.min(A*coef, amt_2),1000000.0)
+
+
+execution.setVariable("a1", a1)
+execution.setVariable("a2", a2)
+execution.setVariable("a", a)
+execution.setVariable("b1", b1)
+execution.setVariable("b2", b2)
+execution.setVariable("b", b)
+execution.setVariable("c1", c1)
+execution.setVariable("c2", c2)
+execution.setVariable("c3", c3)
+execution.setVariable("c", c)
+execution.setVariable("d1", d1)
+execution.setVariable("amt_1", amt_1)
+execution.setVariable("A", A)
+execution.setVariable("l1a", l1a)
+execution.setVariable("l1b", l1b)
+execution.setVariable("l1c", l1c)
+execution.setVariable("l1", l1)
+execution.setVariable("l2", l2)
+execution.setVariable("l", l)
+execution.setVariable("m", m)
+execution.setVariable("coef", coef)
+execution.setVariable("amt_2", amt_2)
+execution.setVariable("Amount", Math.round(B))]]></script>
+    </scriptTask>
+    <endEvent id="sid-4CA33211-418C-4BCE-AA41-C3D43C99536A"></endEvent>
+    <sequenceFlow id="sid-6AA3A811-8368-443C-883F-87A7793C66EC" sourceRef="sid-B54FB32A-D6E0-4C6D-BEF2-8B8919F9BEFA" targetRef="sid-4CA33211-418C-4BCE-AA41-C3D43C99536A"></sequenceFlow>
+    <exclusiveGateway id="sid-594EA740-8B4B-4C7A-AF5C-84203936D74D"></exclusiveGateway>
+    <sequenceFlow id="sid-F14A4BDE-1DAA-4E90-BDCC-0EEEDA2204F2" sourceRef="startEvent1" targetRef="sid-594EA740-8B4B-4C7A-AF5C-84203936D74D"></sequenceFlow>
+    <scriptTask id="sid-C246EDA0-692D-44F7-B6F8-CC959B324161" name="征信系数" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[//s11金融机构经营性贷款在贷机构户均（去除抵押贷和组合贷）
+def s11=0
+def unsettled_business_loan_org_avg_amt=execution.getVariable("unsettled_business_loan_org_avg_amt")
+if(unsettled_business_loan_org_avg_amt<200000.0){
+	s11=0.0
+}else if(unsettled_business_loan_org_avg_amt>=200000.0 && unsettled_business_loan_org_avg_amt<=400000.0){
+	s11=8.0
+}else if(unsettled_business_loan_org_avg_amt>400000.0 && unsettled_business_loan_org_avg_amt<=600000.0){
+	s11=15.0
+}else if(unsettled_business_loan_org_avg_amt>600000.0 && unsettled_business_loan_org_avg_amt<=800000.0){
+	s11=25.0
+}else if(unsettled_business_loan_org_avg_amt>800000.0){
+	s11=30.0
+}
+
+
+
+//s12金融机构经营性贷款在贷机构家数（去除抵押贷和组合贷）
+def s12=0.0
+def unsettled_business_loan_org_cnt=execution.getVariable("unsettled_business_loan_org_cnt")
+if(unsettled_business_loan_org_cnt==0.0){
+	s12=5.0
+}else if (unsettled_business_loan_org_cnt==1.0){
+	s12=20.0
+}else if (unsettled_business_loan_org_cnt==2.0){
+	s12=15.0
+}else if(unsettled_business_loan_org_cnt==3.0){
+	s12=10.0
+}else if(unsettled_business_loan_org_cnt>3.0){
+	s12=0.0
+}
+
+
+
+//s13金融机构消费性贷款在贷机构家数（去除车贷、房贷）
+def s13=0.0
+def unsettled_consume_loan_org_cnt=execution.getVariable("unsettled_consume_loan_org_cnt")
+if(unsettled_consume_loan_org_cnt==0.0){
+	s13=10.0
+}else if (unsettled_consume_loan_org_cnt==1.0){
+	s13=8.0
+}else if (unsettled_consume_loan_org_cnt==2.0){
+	s13=4.0
+}else if(unsettled_consume_loan_org_cnt>2.0){
+	s13=0.0
+}
+
+
+
+//借款人s21近3个月贷款审批+贷记卡审批查询次数
+def s21=0.0
+def query_cnt_3m=execution.getVariable("query_cnt_3m")
+if (query_cnt_3m==0.0){
+	s21=20.0
+}else if (query_cnt_3m==1.0){
+	s21=15.0
+}else if (query_cnt_3m==2.0){
+	s21=10.0
+}else if(query_cnt_3m>2.0){
+	s21=0.0
+}
+
+
+//借款人s22贷记卡总透支率
+def s22=0.0
+def total_credit_used_rate=execution.getVariable("total_credit_used_rate")
+if (total_credit_used_rate<=0.5){
+	s22=10.0
+}else if(total_credit_used_rate>0.5 && total_credit_used_rate<0.7){
+	s22=5.0
+}else{
+	s22=0.0
+}
+
+
+//借款人s23贷记卡总透支率
+def s23=0.0
+def credit_min_payed_number=execution.getVariable("credit_min_payed_number")
+if(credit_min_payed_number==0.0){
+	s23=10.0
+}else if(credit_min_payed_number==1.0){
+	s23=8.0
+}else if(credit_min_payed_number==2.0){
+	s23=4.0
+}else if(credit_min_payed_number>2.0){
+	s23=0.0
+}
+
+
+def s1=s11+s12+s13
+def s2=s21+s22+s23
+def s=s1+s2
+
+def creditWhite=execution.getVariable("creditWhite")
+if(creditWhite==1.0){
+	s=70
+}
+
+
+def t1=0.0
+if(s<20.0){
+	t1=0.3
+}else if(s>=20.0 && s<40.0){
+	t1=0.5
+}else if(s>=40.0 && s<60.0){
+	t1=0.7
+}else if(s>=60.0 && s<90.0){
+	t1=0.9
+}else if(s>=90.0 && s<=100.0){
+	t1=1
+}
+
+
+def t=t1
+
+execution.setVariable("s11", s11)
+execution.setVariable("s12", s12)
+execution.setVariable("s13", s13)
+execution.setVariable("s21", s21)
+execution.setVariable("s22", s22)
+execution.setVariable("s23", s23)
+execution.setVariable("s", s)
+execution.setVariable("t1", t1)
+execution.setVariable("t", t)]]></script>
+    </scriptTask>
+    <endEvent id="sid-59203C1F-6A42-455C-93D6-C3E34B1B5D0A"></endEvent>
+    <sequenceFlow id="sid-D84A8946-0ABD-4E95-85DC-6824F64D3BEE" sourceRef="sid-C246EDA0-692D-44F7-B6F8-CC959B324161" targetRef="sid-59203C1F-6A42-455C-93D6-C3E34B1B5D0A"></sequenceFlow>
+    <sequenceFlow id="sid-76948F40-D537-4EB3-A48C-3C4B0253A924" sourceRef="sid-594EA740-8B4B-4C7A-AF5C-84203936D74D" targetRef="sid-C246EDA0-692D-44F7-B6F8-CC959B324161">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${segment_name=='credit_coefficient'}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-336998DD-A3A5-4DAD-8E69-3B942BBE040B" sourceRef="sid-594EA740-8B4B-4C7A-AF5C-84203936D74D" targetRef="sid-B54FB32A-D6E0-4C6D-BEF2-8B8919F9BEFA">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${segment_name=='quota_model'}]]></conditionExpression>
+    </sequenceFlow>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_quota_model_test">
+    <bpmndi:BPMNPlane bpmnElement="quota_model_test" id="BPMNPlane_quota_model_test">
+      <bpmndi:BPMNShape bpmnElement="startEvent1" id="BPMNShape_startEvent1">
+        <omgdc:Bounds height="30.0" width="30.0" x="149.99999776482585" y="162.9999878555542"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-B54FB32A-D6E0-4C6D-BEF2-8B8919F9BEFA" id="BPMNShape_sid-B54FB32A-D6E0-4C6D-BEF2-8B8919F9BEFA">
+        <omgdc:Bounds height="79.99999999999991" width="100.0" x="404.99999396502983" y="228.9999859631067"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-4CA33211-418C-4BCE-AA41-C3D43C99536A" id="BPMNShape_sid-4CA33211-418C-4BCE-AA41-C3D43C99536A">
+        <omgdc:Bounds height="28.0" width="28.0" x="584.9999912828208" y="254.99999240040796"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-594EA740-8B4B-4C7A-AF5C-84203936D74D" id="BPMNShape_sid-594EA740-8B4B-4C7A-AF5C-84203936D74D">
+        <omgdc:Bounds height="40.0" width="40.0" x="284.9999957531691" y="157.99998550117095"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-C246EDA0-692D-44F7-B6F8-CC959B324161" id="BPMNShape_sid-C246EDA0-692D-44F7-B6F8-CC959B324161">
+        <omgdc:Bounds height="79.99999999999997" width="100.0" x="404.9999879300597" y="44.99999865889553"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-59203C1F-6A42-455C-93D6-C3E34B1B5D0A" id="BPMNShape_sid-59203C1F-6A42-455C-93D6-C3E34B1B5D0A">
+        <omgdc:Bounds height="28.0" width="28.0" x="584.9999825656417" y="70.99999827146533"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="sid-76948F40-D537-4EB3-A48C-3C4B0253A924" id="BPMNEdge_sid-76948F40-D537-4EB3-A48C-3C4B0253A924">
+        <omgdi:waypoint x="305.4999957531691" y="158.49998550117095"></omgdi:waypoint>
+        <omgdi:waypoint x="305.4999957531691" y="84.99999865889552"></omgdi:waypoint>
+        <omgdi:waypoint x="404.99998793002584" y="84.99999865889552"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-D84A8946-0ABD-4E95-85DC-6824F64D3BEE" id="BPMNEdge_sid-D84A8946-0ABD-4E95-85DC-6824F64D3BEE">
+        <omgdi:waypoint x="504.9499871256549" y="84.99999852437115"></omgdi:waypoint>
+        <omgdi:waypoint x="584.9999783921705" y="84.99999830899763"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-336998DD-A3A5-4DAD-8E69-3B942BBE040B" id="BPMNEdge_sid-336998DD-A3A5-4DAD-8E69-3B942BBE040B">
+        <omgdi:waypoint x="305.4999957531691" y="197.43952744382918"></omgdi:waypoint>
+        <omgdi:waypoint x="305.4999957531691" y="268.99998596310667"></omgdi:waypoint>
+        <omgdi:waypoint x="404.9999939649331" y="268.99998596310667"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-F14A4BDE-1DAA-4E90-BDCC-0EEEDA2204F2" id="BPMNEdge_sid-F14A4BDE-1DAA-4E90-BDCC-0EEEDA2204F2">
+        <omgdi:waypoint x="179.9498857239163" y="178.05319013178246"></omgdi:waypoint>
+        <omgdi:waypoint x="285.4285675182559" y="178.4285572662577"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-6AA3A811-8368-443C-883F-87A7793C66EC" id="BPMNEdge_sid-6AA3A811-8368-443C-883F-87A7793C66EC">
+        <omgdi:waypoint x="504.94999262932697" y="268.99998819604554"></omgdi:waypoint>
+        <omgdi:waypoint x="584.9999908018444" y="268.9999917745592"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

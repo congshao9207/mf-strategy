@@ -1,0 +1,126 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+function Boolean checkNumber(Object value){
+    if (value instanceof Integer) {
+            return Boolean.TRUE;
+        } else if (value instanceof Long) {
+            return Boolean.TRUE;
+        } else if (value instanceof Short) {
+            return Boolean.TRUE;
+        } else if (value instanceof Double) {
+            return Boolean.TRUE;
+        } else if (value instanceof Float) {
+            return Boolean.TRUE;
+        }  else {
+            return Boolean.FALSE;
+        }
+}
+
+rule "EC04"
+when
+    $inputVar: InputVariable(checkNumber(get("on_loan_cnt"))==true && get("on_loan_cnt") > 8)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("EC04 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("EC04");
+end
+
+rule "EC06"
+when
+    $inputVar: InputVariable(checkNumber(get("on_loan_prop"))==true && get("on_loan_prop") > 0.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("EC06 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("EC06");
+end
+
+rule "EC09"
+when
+    $inputVar: InputVariable(checkNumber(get("advance_amt"))==true && get("advance_amt") > 0.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("EC09 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("EC09");
+end
+
+rule "EC12"
+when
+    $inputVar: InputVariable(checkNumber(get("history_prin_overdue"))==true && get("history_prin_overdue") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("EC12 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("EC12");
+end
+
+rule "EC14"
+when
+    $inputVar: InputVariable(checkNumber(get("care_loan_cnt"))==true && get("care_loan_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("EC14 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("EC14");
+end
+
+rule "EC16"
+when
+    $inputVar: InputVariable(checkNumber(get("postpone_cnt"))==true && get("postpone_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("EC16 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("EC16");
+end
+
+
+rule "EC18"
+when
+    $inputVar: InputVariable(checkNumber(get("care_rr_cnt"))==true && get("care_rr_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("EC18 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("EC18");
+end
+
+rule "EC20"
+when
+    $inputVar: InputVariable(checkNumber(get("care_done_cnt"))==true && get("care_done_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("EC20 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("EC20");
+end

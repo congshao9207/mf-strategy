@@ -1,0 +1,58 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+
+
+rule "ZXD021"
+when
+    $inputVar: InputVariable((get("post_total_debt_increse")>2) && (get("post_total_debt_increse") <3))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZXD021 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZXD021");
+end
+
+
+rule "ZXD022"
+when
+    $inputVar: InputVariable((get("post_total_debt_increse")>3))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZXD022 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZXD022");
+end
+
+
+rule "ZXD023"
+when
+    $inputVar: InputVariable((get("post_total_debt_decrese")>1) && (get("post_total_debt_increse") <2))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZXD023 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZXD023");
+end
+
+
+rule "ZXD024"
+when
+    $inputVar: InputVariable((get("post_total_debt_decrese")>2))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZXD024 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZXD024");
+end

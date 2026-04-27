@@ -1,0 +1,44 @@
+<definitions xmlns="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_f154213f-4f07-11eb-9e8a-668104a76a7e" name="code_translator" namespace="http://www.flowable.org/dmn">
+  <decision id="code_translator" name="code_translator">
+    <description>code_translator</description>
+    <decisionTable id="decisionTable_db796ed0-5aff-4700-b559-4dc4aba43cd3" hitPolicy="FIRST">
+      <input label="code">
+        <inputExpression id="inputExpression_d38463b1-d85e-4a5a-8b48-8380976c8154" typeRef="string">
+          <text>code</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_108df98f-114e-47cf-962d-313e68ede338" name="risk_predict" typeRef="string"></output>
+      <output id="outputExpression_d7fd8bca-9740-4aab-bd65-691ce38ad721" name="risk_content" typeRef="string"></output>
+      <output id="outputExpression_8fc058e8-f647-42f4-af76-42ac0b2ab728" name="risk_hint" typeRef="string"></output>
+      <rule>
+        <inputEntry id="inputEntry_d38463b1-d85e-4a5a-8b48-8380976c8154_1">
+          <text><![CDATA[== "C001"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_108df98f-114e-47cf-962d-313e68ede338_1">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d7fd8bca-9740-4aab-bd65-691ce38ad721_1">
+          <text><![CDATA["高风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_8fc058e8-f647-42f4-af76-42ac0b2ab728_1">
+          <text><![CDATA["高风险，拦截"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_d38463b1-d85e-4a5a-8b48-8380976c8154_2">
+          <text><![CDATA[== "C002"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_108df98f-114e-47cf-962d-313e68ede338_2">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d7fd8bca-9740-4aab-bd65-691ce38ad721_2">
+          <text><![CDATA["中风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_8fc058e8-f647-42f4-af76-42ac0b2ab728_2">
+          <text><![CDATA["中风险，需现场核查"]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

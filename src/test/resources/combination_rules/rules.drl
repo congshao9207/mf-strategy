@@ -1,0 +1,434 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+
+rule "ZH001"
+when
+    $inputVar: InputVariable((get("base_age")>40) && (get("used_ratio")>0.952) && (get("ae_m6_cell_nbank_else_cons_orgnum")>2))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH001 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH001");
+end
+
+
+rule "ZH002"
+when
+    $inputVar: InputVariable((get("base_age")>39) && (get("ae_m6_cell_nbank_avg_monnum")>4.635) && (get("unsettled_busLoan_agency_number")>1) && (get("unsettled_busLoan_agency_number")<=3))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH002 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH002");
+end
+
+
+rule "ZH003"
+when
+    $inputVar: InputVariable((get("used_ratio")>0.785) && (get("loan_credit_query_3month_cnt")>5) && (get("unsettled_consume_total_cnt")>1) && (get("unsettled_consume_total_cnt")<=3))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH003 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH003");
+end
+
+
+rule "ZH005"
+when
+    $inputVar: InputVariable((get("ae_m6_cell_nbank_avg_monnum")>4.635) && (get("unsettled_busLoan_agency_number")<=3) && (get("unsettled_consume_total_cnt")>1) && (get("unsettled_consume_total_cnt")<=7))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH005 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH005");
+end
+
+
+rule "ZH006"
+when
+    $inputVar: InputVariable((get("yf_repayment_index")<=0.948) && (get("credit_activated_number")>19) && (get("unsettled_consume_total_cnt")>4))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH006 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH006");
+end
+
+rule "ZH007"
+when
+    $inputVar: InputVariable((get("ae_m6_cell_nbank_avg_monnum")>4.635) && (get("i_cnt_partner_all_Imbank_90day")>2.75) && (get("unsettled_consume_total_cnt")>1) && (get("unsettled_consume_total_cnt")<=6))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH007 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH007");
+end
+
+
+rule "ZH008"
+when
+    $inputVar: InputVariable((get("i_cnt_partner_all_P2pweb_90day")>0.75) && (get("i_length_first_last_all_Imbank_365day")>321.979) && (get("i_length_first_last_all_Imbank_365day")<=341.446) && (get("unsettled_consume_total_cnt")>1))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH008 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH008");
+end
+
+rule "ZH009"
+when
+    $inputVar: InputVariable((get("i_cnt_partner_all_P2pweb_90day")>0.75) && (get("m_ratio_cnt_grp_id_Loan_all_all")>0.357) && (get("m_ratio_cnt_grp_id_Loan_all_all")<=0.394) && (get("unsettled_consume_total_cnt")>1))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH009 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH009");
+end
+
+
+rule "ZH010"
+when
+    $inputVar: InputVariable((get("i_std_cnt_10daypartner_all_Imbank_90day")>0.458) && (get("i_length_first_last_all_Imbank_365day")>321.979) && (get("i_length_first_last_all_Imbank_365day")<=341.446) && (get("unsettled_consume_total_cnt")>1))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH010 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH010");
+end
+
+
+rule "ZH011"
+when
+    $inputVar: InputVariable((get("unsettled_consume_total_cnt")>1) && (get("i_length_first_last_all_Imbank_365day")>219.47) && (get("i_length_first_last_all_Imbank_365day")<=246.885) && (get("i_std_dcp_30daypartner_v3_Loan_Imbank_180day")>1.187))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH011 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH011");
+end
+
+rule "ZH012"
+when
+    $inputVar: InputVariable((get("unsettled_consume_total_cnt")>4) && (get("i_length_first_v3_all_all_365day")>361.219) && (get("i_std_dcp_30daypartner_v3_Loan_Imbank_180day")>1.187))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH012 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH012");
+end
+
+
+rule "ZH013"
+when
+    $inputVar: InputVariable((get("ae_m6_cell_nbank_avg_monnum")>4.635) && (get("i_mean_dcp_10daypartner_v3_Loan_Imbank_90day")>0.89) && (get("unsettled_consume_total_cnt")>1) && (get("unsettled_consume_total_cnt")<=6))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH013 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH013");
+end
+
+
+rule "ZH014"
+when
+    $inputVar: InputVariable((get("credit_financial_tension")<=5.58) && (get("ae_m6_cell_nbank_avg_monnum")>4.635) &&  (get("ae_m6_cell_nbank_avg_monnum")<=6.265) && (get("base_age")>39) && (get("base_age")<=45))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH014 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH014");
+end
+
+
+rule "ZH015"
+when
+    $inputVar: InputVariable((get("single_bus_loan_overdue_2year_cnt")>0) && (get("single_bus_loan_overdue_2year_cnt")<=4) && (get("m_ratio_cnt_grp_id_Loan_all_all")>0.378) && (get("ae_m12_id_nbank_max_monnum")>10))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH015 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH015");
+end
+
+
+rule "ZH016"
+when
+    $inputVar: InputVariable((get("ae_m6_cell_avg_monnum")>5.915) && (get("single_bus_loan_overdue_2year_cnt")>0) && (get("single_bus_loan_overdue_2year_cnt")<=4) && (get("m_ratio_cnt_grp_id_Loan_all_all")>0.385))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH016 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH016");
+end
+
+
+rule "ZH017"
+when
+    $inputVar: InputVariable((get("loan_fiveLevel_b_level_cnt")>0) && (get("m_ratio_cnt_grp_id_Loan_all_all")>0.378) && (get("ae_m12_id_nbank_max_monnum")>10))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH017 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH017");
+end
+
+
+rule "ZH018"
+when
+    $inputVar: InputVariable((get("ae_m6_cell_avg_monnum")>5.915) && (get("loan_fiveLevel_b_level_cnt")>0) && (get("m_ratio_cnt_grp_id_Loan_all_all")>0.385))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH018 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH018");
+end
+
+
+rule "ZH019"
+when
+    $inputVar: InputVariable((get("m_ratio_cnt_grp_id_Loan_all_all")>0.378) && (get("credit_overdue_2year")>0) && (get("credit_overdue_2year")<=6) && (get("ae_m12_id_nbank_max_monnum")>10))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH019 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH019");
+end
+
+
+rule "ZH020"
+when
+    $inputVar: InputVariable((get("unsettled_consume_agency_cnt")>1) && (get("i_cnt_partner_all_Imbank_180day")>1.25) && (get("i_cnt_partner_all_Imbank_180day")<=1.75) && (get("large_loan_2year_overdue_cnt")>0))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH020 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH020");
+end
+
+
+rule "ZH021"
+when
+    $inputVar: InputVariable((get("i_std_cnt_10daypartner_all_Imbank_90day")>0.458) && (get("i_std_cnt_10daypartner_all_Imbank_90day")<=1.849) && (get("i_std_dcp_30daypartner_v3_Loan_LoanAssistPlat_360day")>1.143) && (get("large_loan_2year_overdue_cnt")>0))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH021 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH021");
+end
+
+
+rule "ZH025"
+when
+    $inputVar: InputVariable((get("m_ratio_cnt_grp_id_Loan_all_all")>0.341) && (get("unsettled_consume_total_amount")>251915) && (get("ae_m12_id_nbank_max_monnum")>6))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH025 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH025");
+end
+
+
+rule "ZH026"
+when
+    $inputVar: InputVariable((get("ae_m6_cell_nbank_else_cons_orgnum")>3) && (get("unsettled_consume_total_amount")>251915) && (get("ae_m12_id_nbank_max_monnum")>6))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH026 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH026");
+end
+
+
+rule "ZH027"
+when
+    $inputVar: InputVariable((get("ae_m6_cell_avg_monnum")>6.415) && (get("i_cnt_partner_all_Imbank_90day")>2.75) && (get("loan_balance_credit_card_cnt")>4))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH027 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH027");
+end
+
+
+rule "ZH028"
+when
+    $inputVar: InputVariable((get("ae_m6_cell_nbank_avg_monnum")>4.635) && (get("i_cnt_partner_all_Imbank_90day")>2.75) && (get("loan_balance_credit_card_cnt")>4))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH028 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH028");
+end
+
+
+rule "ZH029"
+when
+    $inputVar: InputVariable((get("ae_m6_id_orgnum_d")>3) && (get("m_ratio_cnt_grp_id_Loan_all_all")>0.385) && (get("ae_m12_id_nbank_max_monnum")>10))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH029 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH029");
+end
+
+
+rule "ZH030"
+when
+    $inputVar: InputVariable((get("ae_m6_id_orgnum_d")>7) && (get("ae_m6_cell_nbank_avg_monnum")>4.635) && (get("m_ratio_cnt_grp_id_Loan_all_all")>0.385))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH030 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH030");
+end
+
+rule "ZH031"
+when
+    $inputVar: InputVariable((get("ae_m6_id_orgnum_d")>7) && (get("base_age")>47) && (get("ae_m1_cell_nbank_orgnum")>4))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH031 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH031");
+end
+
+
+rule "ZH032"
+when
+    $inputVar: InputVariable((get("loan_balance_credit_card_cnt")>0) && (get("credit_activated_number")>19) && (get("unsettled_consume_total_cnt")>4))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH032 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH032");
+end
+
+
+rule "ZH033"
+when
+    $inputVar: InputVariable((get("ae_m6_id_orgnum_d")>7) && (get("ae_m6_cell_nbank_avg_monnum")>6.55) && (get("i_std_dcp_10daypartner_v3_Loan_Imbank_90day")>1.687))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH033 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH033");
+end
+
+
+rule "ZH034"
+when
+    $inputVar: InputVariable(get("is_refused") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH034 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH034");
+end
+
+rule "ZH035"
+when
+    $inputVar: InputVariable((get("is_refused_new_business") == 1) && (get("risk_level")==5))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZH035 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZH035");
+end

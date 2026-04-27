@@ -1,0 +1,265 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+/**
+ * @Description //TODO 灵犀系统 红色预警
+ **/
+
+
+rule "LX00101D"
+when
+    $inputVar: InputVariable(get("manager_rule_age_25")>=4 && get("control_age_25")==1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LX00101D 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("LX00101D");
+end
+
+rule "LX00101A"
+when
+    $inputVar: InputVariable(get("manager_rule_age_25")>=4 && get("control_age_25")==0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LX00101A 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("LX00101A");
+end
+
+rule "LX00102D"
+when
+    $inputVar: InputVariable(get("department_rule_age_25")>=4 && get("control_age_25")==1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LX00102D 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("LX00102D");
+end
+
+rule "LX00102A"
+when
+    $inputVar: InputVariable(get("department_rule_age_25")>=4 && get("control_age_25")==0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LX00102A 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("LX00102A");
+end
+
+
+rule "LX00201D"
+when
+    $inputVar: InputVariable(get("manager_rule_age_58")>=5 && get("control_age_58")==1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LX00201D 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("LX00201D");
+end
+
+rule "LX00201A"
+when
+    $inputVar: InputVariable(get("manager_rule_age_58")>=5  && get("control_age_58")==0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LX00201A 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("LX00201A");
+end
+
+rule "LX00202D"
+when
+    $inputVar: InputVariable(get("department_rule_age_58")>=8 && get("control_age_58")==1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LX00202D 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("LX00202D");
+end
+
+rule "LX00202A"
+when
+    $inputVar: InputVariable(get("department_rule_age_58")>=8 && get("control_age_58")==0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LX00202A 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("LX00202A");
+end
+
+rule "LX00301"
+when
+    $inputVar: InputVariable(get("manager_rule_fourth")>=3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LX00301 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("LX00301");
+end
+
+rule "LX00302"
+when
+    $inputVar: InputVariable(get("department_rule_fourth")>=4)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LX00302 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("LX00302");
+end
+
+rule "LX00401D"
+when
+    $inputVar: InputVariable(get("manager_rule_marital_status")>=10 && get("control_marital_status")==1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LX00401D 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("LX00401D");
+end
+
+rule "LX00401A"
+when
+    $inputVar: InputVariable(get("manager_rule_marital_status")>=10 && get("control_marital_status")==0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LX00401A 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("LX00401A");
+end
+
+rule "LX00402D"
+when
+    $inputVar: InputVariable(get("department_rule_marital_status")>=15 && get("control_marital_status")==1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LX00402D 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("LX00402D");
+end
+
+rule "LX00402A"
+when
+    $inputVar: InputVariable(get("department_rule_marital_status")>=15 && get("control_marital_status")==0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LX00402A 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("LX00402A");
+end
+
+
+rule "LX00501D"
+when
+    $inputVar: InputVariable(get("no_operating_loan")==1 && get("control_no_operating_loan")==1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LX00501D 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("LX00501D");
+end
+
+rule "LX00501A"
+when
+    $inputVar: InputVariable(get("no_operating_loan")==1 && get("control_no_operating_loan")==0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LX00501A 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("LX00501A");
+end
+
+rule "LX00601"
+when
+    $inputVar: InputVariable(get("fake_transactions")>=1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LX00601 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("LX00601");
+end
+
+rule "LX00901"
+when
+    $inputVar: InputVariable(get("manager_rule_business_license")>=1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LX00901 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("LX00901");
+end
+
+rule "LX01001"
+when
+    $inputVar: InputVariable(get("manager_rule_open_from")>=1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LX01001 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("LX01001");
+end
+
+
+rule "LX01101D"
+when
+    $inputVar: InputVariable(get("no_credit")==1 && get("control_no_credit")==1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LX01101D 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("LX01101D");
+end
+
+rule "LX01101A"
+when
+    $inputVar: InputVariable(get("no_credit")==1 && get("control_no_credit")==0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LX01101A 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("LX01101A");
+end

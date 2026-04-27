@@ -1,0 +1,285 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+import org.apache.commons.lang3.StringUtils;
+
+
+
+rule "H001"
+when
+    $inputVar: InputVariable(get("not_invoiced_days") >60)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("H001 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("H001");
+end
+
+rule "H003"
+when
+    $inputVar: InputVariable(get("avg_invoice_amt_3m_to_year") <0.3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("H003 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("H003");
+end
+
+rule "H004"
+when
+    $inputVar: InputVariable(get("not_invoiced_months_6m") >3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("H004 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("H004");
+end
+
+rule "H005"
+when
+    $inputVar: InputVariable(get("avg_invoice_amt_6m_to_year") <0.4)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("H005 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("H005");
+end
+
+rule "H006"
+when
+    $inputVar: InputVariable(get("avg_invoice_amt_3m_to_year") >3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("H006 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("H006");
+end
+
+rule "H007"
+when
+    $inputVar: InputVariable(get("avg_ent_cnt_6m_to_year") <0.3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("H007 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("H007");
+end
+
+rule "H008"
+when
+    $inputVar: InputVariable(get("total_invoice_cnt_6m_to_year") <0.3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("H008 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("H008");
+end
+
+rule "H009"
+when
+    $inputVar: InputVariable(get("red_invoice_months_12m") >4)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("H009 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("H009");
+end
+
+rule "L001"
+when
+    $inputVar: InputVariable(get("not_invoiced_days") >20)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("L001 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("L001");
+end
+
+rule "L002"
+when
+    $inputVar: InputVariable(get("avg_invoice_amt_3m_to_year") <0.8)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("L002 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("L002");
+end
+
+rule "L003"
+when
+    $inputVar: InputVariable(get("not_invoiced_months_6m") >1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("L003 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("L003");
+end
+
+rule "L004"
+when
+    $inputVar: InputVariable(get("avg_invoice_amt_6m_to_year") <0.8)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("L004 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("L004");
+end
+
+rule "L005"
+when
+    $inputVar: InputVariable(get("total_invoice_cnt_6m_to_year") <0.8)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("L005 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("L005");
+end
+
+rule "L006"
+when
+    $inputVar: InputVariable(get("red_invoice_months_12m") >2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("L006 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("L006");
+end
+
+rule "L007"
+when
+    $inputVar: InputVariable(get("void_invoice_months_12m") >2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("L007 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("L007");
+end
+
+rule "M001"
+when
+    $inputVar: InputVariable(get("not_invoiced_days") >45)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("M001 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("M001");
+end
+
+rule "M002"
+when
+    $inputVar: InputVariable(get("avg_invoice_amt_3m_to_year") <0.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("M002 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("M002");
+end
+
+rule "M003"
+when
+    $inputVar: InputVariable(get("not_invoiced_months_6m") >2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("M003 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("M003");
+end
+
+rule "M004"
+when
+    $inputVar: InputVariable(get("avg_invoice_amt_6m_to_year") <0.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("M004 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("M004");
+end
+
+rule "M005"
+when
+    $inputVar: InputVariable(get("avg_ent_cnt_6m_to_year") <0.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("M005 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("M005");
+end
+
+rule "M006"
+when
+    $inputVar: InputVariable(get("avg_invoice_amt_1y_to_2y") <1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("M006 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("M006");
+end
+
+rule "M007"
+when
+    $inputVar: InputVariable(get("valid_invoice_cnt_6m_to_year") <0.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("M007 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("M007");
+end
+
+rule "M008"
+when
+    $inputVar: InputVariable(get("red_invoice_months_12m") >3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("M008 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("M008");
+end
+

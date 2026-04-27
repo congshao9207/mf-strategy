@@ -1,0 +1,477 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+/**
+ * @Author liujinhao
+ * @Description //TODO 智能微贷 法院拦截
+ * @Date 10:02 2022/5/31
+ * @Param
+ * @return
+ **/
+
+
+rule "UHF01"
+when
+    $inputVar: InputVariable(get("court_owed_owe") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHF01 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UHF01");
+end
+
+rule "UHF02"
+when
+    $inputVar: InputVariable(get("court_dishonesty") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHF02 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UHF02");
+end
+
+rule "UHF03"
+when
+    $inputVar: InputVariable(get("court_limit_entry") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHF03 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UHF03");
+end
+
+
+rule "UHF04"
+when
+    $inputVar: InputVariable(get("court_high_cons") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHF04 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UHF04");
+end
+
+rule "UHF05"
+when
+    $inputVar: InputVariable(get("court_cri_sus") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHF05 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UHF05");
+end
+
+
+rule "UHF06"
+when
+    $inputVar: InputVariable(get("court_fin_loan_con") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHF06 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UHF06");
+end
+
+rule "UHF07"
+when
+    $inputVar: InputVariable(get("court_loan_con") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHF07 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UHF07");
+end
+
+rule "UHF08"
+when
+    $inputVar: InputVariable(get("court_pop_loan") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHF08 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UHF08");
+end
+
+rule "UHF12"
+when
+    $inputVar: InputVariable((get("court_pub_info_max") > 500000) && (get("court_pub_info_max")>0.5*get("base_apply_amo")))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHF12 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UHF12");
+end
+
+rule "UHFM11"
+when
+    $inputVar: InputVariable(get("court_admi_vio") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHFM11 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UHFM11");
+end
+
+rule "UHFM12"
+when
+    $inputVar: InputVariable(get("court_judge") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHFM12 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UHFM12");
+end
+
+rule "UHFM13"
+when
+    $inputVar: InputVariable(get("court_trial_proc") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHFM13 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UHFM13");
+end
+
+rule "UHFM14"
+when
+    $inputVar: InputVariable(get("court_tax_pay") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHFM14 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UHFM14");
+end
+
+rule "UHFM15"
+when
+    $inputVar: InputVariable(get("court_tax_arrears") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHFM15 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UHFM15");
+end
+
+rule "UHFM16"
+when
+    $inputVar: InputVariable(get("court_pub_info") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHFM16 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UHFM16");
+end
+
+rule "UHFM17"
+when
+    $inputVar: InputVariable(get("court_tax_arrears_amt_3y") > 10000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHFM17 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UHFM17");
+end
+
+rule "UHFM18"
+when
+    $inputVar: InputVariable(get("court_pub_info_amt_3y") > 100000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHFM18 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UHFM18");
+end
+
+rule "UHFM19"
+when
+    $inputVar: InputVariable(get("court_admi_vio_amt_3y") > 10000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHFM19 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UHFM19");
+end
+
+rule "UHFM20"
+when
+    $inputVar: InputVariable(get("court_judge_amt_3y") > 100000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHFM20 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UHFM20");
+end
+
+rule "UHF51"
+when
+    $inputVar: InputVariable(get("court_ent_owed_owe") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHF51 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UHF51");
+end
+
+rule "UHF52"
+when
+    $inputVar: InputVariable(get("court_ent_dishonesty") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHF52 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UHF52");
+end
+
+rule "UHF53"
+when
+    $inputVar: InputVariable(get("court_ent_limit_entry") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHF53 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UHF53");
+end
+
+rule "UHF54"
+when
+    $inputVar: InputVariable(get("court_ent_high_cons") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHF54 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UHF54");
+end
+
+rule "UHF55"
+when
+    $inputVar: InputVariable(get("court_ent_cri_sus") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHF55 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UHF55");
+end
+
+
+rule "UHF56"
+when
+    $inputVar: InputVariable(get("court_ent_fin_loan_con") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHF56 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UHF56");
+end
+
+
+rule "UHF57"
+when
+    $inputVar: InputVariable(get("court_ent_loan_con") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHF57 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UHF57");
+end
+
+rule "UHF58"
+when
+    $inputVar: InputVariable(get("court_ent_pop_loan") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHF58 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UHF58");
+end
+
+
+rule "UHF62"
+when
+    $inputVar: InputVariable((get("court_ent_pub_info_max") > 500000) && (get("court_ent_pub_info_max") >0.5*get("base_apply_amo")))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHF62 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UHF62");
+end
+
+rule "UHFM01"
+when
+    $inputVar: InputVariable(get("court_ent_admi_vio") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHFM01 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UHFM01");
+end
+
+rule "UHFM02"
+when
+    $inputVar: InputVariable(get("court_ent_judge") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHFM02 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UHFM02");
+end
+
+rule "UHFM03"
+when
+    $inputVar: InputVariable(get("court_ent_trial_proc") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHFM03 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UHFM03");
+end
+
+rule "UHFM04"
+when
+    $inputVar: InputVariable(get("court_ent_tax_pay") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHFM04 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UHFM04");
+end
+
+rule "UHFM05"
+when
+    $inputVar: InputVariable(get("court_ent_tax_arrears") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHFM05 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UHFM05");
+end
+
+rule "UHFM06"
+when
+    $inputVar: InputVariable(get("court_ent_pub_info") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHFM06 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UHFM06");
+end
+
+rule "UHFM07"
+when
+    $inputVar: InputVariable(get("court_ent_tax_arrears_amt_3y") > 10000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHFM07 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UHFM07");
+end
+
+rule "UHFM08"
+when
+    $inputVar: InputVariable(get("court_ent_pub_info_amt_3y") > 100000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHFM08 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UHFM08");
+end
+
+rule "UHFM09"
+when
+    $inputVar: InputVariable(get("court_ent_admi_vio_amt_3y") > 10000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHFM09 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UHFM09");
+end
+
+rule "UHFM10"
+when
+    $inputVar: InputVariable(get("court_ent_judge_amt_3y") > 100000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UHFM10 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UHFM10");
+end
+
+

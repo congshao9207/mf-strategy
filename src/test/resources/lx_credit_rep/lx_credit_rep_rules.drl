@@ -1,0 +1,167 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+/**
+ * @Author liujinhao
+ * @Description //TODO  灵犀  员工管理  征信预警
+ * @Date 10:02 2022/5/31
+ * @Param
+ * @return
+ **/
+rule "LXZX001"
+   when
+       $inputVar: InputVariable(get("query_cnt_3m") > 3)
+       $outputVar: OutputVariable()
+       $varRepo: VariablesRepo()
+       $codeRepo: OutDecisionBranchCode()
+   then
+       System.out.println("LXZX001 被触发");
+       $varRepo.set("risk_level", 5);
+       $codeRepo.append("LXZX001");
+   end
+
+
+rule "LXZX002"
+when
+    $inputVar: InputVariable(get("query_cnt_6m") > 5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LXZX002 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("LXZX002");
+end
+
+
+rule "LXZX003"
+when
+    $inputVar: InputVariable(get("business_on_loan_cnt") > 3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LXZX003 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("LXZX003");
+end
+
+rule "LXZX004"
+when
+    $inputVar: InputVariable(get("external_guar_balance") > 3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LXZX004 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("LXZX004");
+end
+
+
+rule "LXZX005"
+when
+    $inputVar: InputVariable(get("loan_overdue_now") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LXZX005 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("LXZX005");
+end
+
+
+rule "LXZX006"
+when
+    $inputVar: InputVariable(get("credit_overdue_now") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LXZX006 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("LXZX006");
+end
+
+
+rule "LXZX007"
+when
+    $inputVar: InputVariable(get("overdue_90_day_last_5_year_cnt_loan") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LXZX007 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("LXZX007");
+end
+
+
+rule "LXZX008"
+when
+    $inputVar: InputVariable(get("overdue_90_day_last_5_year_cnt_credit") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LXZX008 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("LXZX008");
+end
+
+rule "LXZX009"
+when
+    $inputVar: InputVariable((get("on_loan_balance") >= 1000000) && (get("business_on_loan_balance") > 500000))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LXZX009 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("LXZX009");
+end
+
+rule "LXZX010"
+when
+    $inputVar: InputVariable(get("total_credit_used") > 200000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LXZX010 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("LXZX010");
+end
+
+
+rule "LXZX011"
+when
+    $inputVar: InputVariable(get("debt_total") - get("debt_total_last_year") > 300000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LXZX011 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("LXZX011");
+end
+
+
+rule "LXZX012"
+when
+    $inputVar: InputVariable(get("debt_total_last_year") - get("debt_total") > 300000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("LXZX012 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("LXZX012");
+end
+
+
+

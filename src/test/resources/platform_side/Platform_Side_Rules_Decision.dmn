@@ -1,0 +1,232 @@
+<definitions xmlns="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_5c1c9a38-55f9-11ee-aa69-de1f3cb00e2d" name="Platform_Side_Rules_Decision" namespace="http://www.flowable.org/dmn">
+  <decisionService id="2" name="2">
+    <outputDecision href="#Platform_Side_Rules_Decision"></outputDecision>
+  </decisionService>
+  
+  <decision id="Platform_Side_Rules_Decision" name="Platform_Side_Rules_Decision">
+    <description>顺E贷-平台侧规则决策表</description>
+    <decisionTable id="decisionTable_77003afc-8008-452b-9fb8-292b307f57b8" hitPolicy="FIRST">
+      <input>
+        <inputExpression id="inputExpression_f2498c72-3313-49c6-8fdb-f38c9fd6157f" typeRef="string">
+          <text>code</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_297f9d20-a6be-4510-9c51-b6ca67b8133b" name="risk_hit" typeRef="string"></output>
+      <output id="outputExpression_3f575340-e0b8-4172-b49b-39fc0ca35208" name="hit_content" typeRef="string"></output>
+      <output id="outputExpression_7d612c43-e4bd-4bb1-8050-e79cc4bfe4b6" name="risk_result" typeRef="string"></output>
+      <output id="outputExpression_99d7547d-2029-4014-afe0-c06a041f0632" name="strategy_variable" typeRef="string"></output>
+      <output id="outputExpression_a2c3fc88-238e-4591-bdbc-d8c82d2a4f0c" name="risk_level" typeRef="string"></output>
+      <output id="outputExpression_2a6b3939-88e0-45de-844b-541f4a3e8b68" name="risk_module" typeRef="string"></output>
+      <output id="outputExpression_e2283517-da37-421a-bdc7-383add437e79" name="risk_sub" typeRef="string"></output>
+      <output id="outputExpression_67d0f9e6-09b3-4880-b94b-f189a67a15ca" name="risk_sub_detail" typeRef="string"></output>
+      <output id="outputExpression_de13f7b1-9b95-497e-a0b2-d95b8331b65f" name="risk_sub_result" typeRef="string"></output>
+      <output id="outputExpression_fddcc7cf-3e9d-4699-ab4b-f434762a770f" name="risk_sub_strategy_variable" typeRef="string"></output>
+      <output id="outputExpression_5b068e41-7d8c-430b-8534-16d640fceb17" name="risk_tag" typeRef="number"></output>
+      <rule>
+        <inputEntry id="inputEntry_f2498c72-3313-49c6-8fdb-f38c9fd6157f_1">
+          <text><![CDATA[== "PL001"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_297f9d20-a6be-4510-9c51-b6ca67b8133b_1">
+          <text><![CDATA["%s身份证已失效"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3f575340-e0b8-4172-b49b-39fc0ca35208_1">
+          <text><![CDATA["%s身份证已失效"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_7d612c43-e4bd-4bb1-8050-e79cc4bfe4b6_1">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99d7547d-2029-4014-afe0-c06a041f0632_1">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c3fc88-238e-4591-bdbc-d8c82d2a4f0c_1">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2a6b3939-88e0-45de-844b-541f4a3e8b68_1">
+          <text><![CDATA["/"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e2283517-da37-421a-bdc7-383add437e79_1">
+          <text><![CDATA["/"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_67d0f9e6-09b3-4880-b94b-f189a67a15ca_1">
+          <text><![CDATA["%s身份证已失效"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_de13f7b1-9b95-497e-a0b2-d95b8331b65f_1">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fddcc7cf-3e9d-4699-ab4b-f434762a770f_1">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5b068e41-7d8c-430b-8534-16d640fceb17_1">
+          <text><![CDATA[1]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f2498c72-3313-49c6-8fdb-f38c9fd6157f_2">
+          <text><![CDATA[== "PL002"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_297f9d20-a6be-4510-9c51-b6ca67b8133b_2">
+          <text><![CDATA["%s属于高风险人群"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3f575340-e0b8-4172-b49b-39fc0ca35208_2">
+          <text><![CDATA["%s属于高风险人群"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_7d612c43-e4bd-4bb1-8050-e79cc4bfe4b6_2">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99d7547d-2029-4014-afe0-c06a041f0632_2">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c3fc88-238e-4591-bdbc-d8c82d2a4f0c_2">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2a6b3939-88e0-45de-844b-541f4a3e8b68_2">
+          <text><![CDATA["/"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e2283517-da37-421a-bdc7-383add437e79_2">
+          <text><![CDATA["/"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_67d0f9e6-09b3-4880-b94b-f189a67a15ca_2">
+          <text><![CDATA["%s属于高风险人群"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_de13f7b1-9b95-497e-a0b2-d95b8331b65f_2">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fddcc7cf-3e9d-4699-ab4b-f434762a770f_2">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5b068e41-7d8c-430b-8534-16d640fceb17_2">
+          <text><![CDATA[2]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f2498c72-3313-49c6-8fdb-f38c9fd6157f_3">
+          <text><![CDATA[== "PL003"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_297f9d20-a6be-4510-9c51-b6ca67b8133b_3">
+          <text><![CDATA["%s存在申请中/审批通过/已放款的订单"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3f575340-e0b8-4172-b49b-39fc0ca35208_3">
+          <text><![CDATA["%s存在申请中/审批通过/已放款的订单"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_7d612c43-e4bd-4bb1-8050-e79cc4bfe4b6_3">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99d7547d-2029-4014-afe0-c06a041f0632_3">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c3fc88-238e-4591-bdbc-d8c82d2a4f0c_3">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2a6b3939-88e0-45de-844b-541f4a3e8b68_3">
+          <text><![CDATA["/"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e2283517-da37-421a-bdc7-383add437e79_3">
+          <text><![CDATA["/"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_67d0f9e6-09b3-4880-b94b-f189a67a15ca_3">
+          <text><![CDATA["%s存在申请中/审批通过/已放款的订单"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_de13f7b1-9b95-497e-a0b2-d95b8331b65f_3">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fddcc7cf-3e9d-4699-ab4b-f434762a770f_3">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5b068e41-7d8c-430b-8534-16d640fceb17_3">
+          <text><![CDATA[3]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f2498c72-3313-49c6-8fdb-f38c9fd6157f_4">
+          <text><![CDATA[== "PL004"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_297f9d20-a6be-4510-9c51-b6ca67b8133b_4">
+          <text><![CDATA["%s高风险客群"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3f575340-e0b8-4172-b49b-39fc0ca35208_4">
+          <text><![CDATA["%s高风险客群"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_7d612c43-e4bd-4bb1-8050-e79cc4bfe4b6_4">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99d7547d-2029-4014-afe0-c06a041f0632_4">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c3fc88-238e-4591-bdbc-d8c82d2a4f0c_4">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2a6b3939-88e0-45de-844b-541f4a3e8b68_4">
+          <text><![CDATA["/"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e2283517-da37-421a-bdc7-383add437e79_4">
+          <text><![CDATA["/"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_67d0f9e6-09b3-4880-b94b-f189a67a15ca_4">
+          <text><![CDATA["%s高风险客群"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_de13f7b1-9b95-497e-a0b2-d95b8331b65f_4">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fddcc7cf-3e9d-4699-ab4b-f434762a770f_4">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5b068e41-7d8c-430b-8534-16d640fceb17_4">
+          <text><![CDATA[4]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f2498c72-3313-49c6-8fdb-f38c9fd6157f_5">
+          <text><![CDATA[== "PL005"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_297f9d20-a6be-4510-9c51-b6ca67b8133b_5">
+          <text><![CDATA["借款人未满30周岁，至少需维护父或母一方作为强关联关系"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3f575340-e0b8-4172-b49b-39fc0ca35208_5">
+          <text><![CDATA["借款人未满30周岁，至少需维护父或母一方作为强关联关系"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_7d612c43-e4bd-4bb1-8050-e79cc4bfe4b6_5">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99d7547d-2029-4014-afe0-c06a041f0632_5">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c3fc88-238e-4591-bdbc-d8c82d2a4f0c_5">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2a6b3939-88e0-45de-844b-541f4a3e8b68_5">
+          <text><![CDATA["/"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e2283517-da37-421a-bdc7-383add437e79_5">
+          <text><![CDATA["/"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_67d0f9e6-09b3-4880-b94b-f189a67a15ca_5">
+          <text><![CDATA["借款人未满30周岁，至少需维护父或母一方作为强关联关系"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_de13f7b1-9b95-497e-a0b2-d95b8331b65f_5">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fddcc7cf-3e9d-4699-ab4b-f434762a770f_5">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5b068e41-7d8c-430b-8534-16d640fceb17_5">
+          <text><![CDATA[5]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+	<dmndi:DMNDiagram id="DMNDiagram_4">
+      <dmndi:Size height="1050.0" width="1200.0"></dmndi:Size>
+      <dmndi:DMNShape id="DMNShape_a89d8ab4-d651-4409-9a08-d5c5fd094d93" dmnElementRef="2">
+        <dc:Bounds height="480.0" width="601.0" x="150.0" y="74.0"></dc:Bounds>
+        <dmndi:DMNDecisionServiceDividerLine>
+          <di:waypoint x="150.0" y="314.0"></di:waypoint>
+          <di:waypoint x="751.0" y="314.0"></di:waypoint>
+        </dmndi:DMNDecisionServiceDividerLine>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="DMNShape_00abbbc2-bcba-4130-a520-36df91cb03f4" dmnElementRef="Platform_Side_Rules_Decision">
+        <dc:Bounds height="62.0" width="100.0" x="150.0" y="74.0"></dc:Bounds>
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

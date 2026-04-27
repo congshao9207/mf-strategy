@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:flowable="http://flowable.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://www.flowable.org/processdef">
+  <process id="test_01" name="test_01" isExecutable="true">
+    <documentation>test_01</documentation>
+    <startEvent id="startEvent1" flowable:formFieldValidation="true"></startEvent>
+    <serviceTask id="sid-88829B84-235A-4C77-AF5E-C793171CA4BF" flowable:type="shell">
+      <extensionElements>
+        <flowable:field name="command">
+          <flowable:string><![CDATA[sh]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="arg1">
+          <flowable:string><![CDATA[aurora.sh]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="arg2">
+          <flowable:string><![CDATA[ProcessCredit]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="arg3">
+          <flowable:expression><![CDATA[${gotaskJsonVariables}]]></flowable:expression>
+        </flowable:field>
+        <flowable:field name="wait">
+          <flowable:string><![CDATA[true]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="outputVariable">
+          <flowable:string><![CDATA[gotaskResult]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="directory">
+          <flowable:string><![CDATA[/Users/xiaoboli/Downloads]]></flowable:string>
+        </flowable:field>
+        <flowable:executionListener event="start" class="cn.magfin.stratgy.delegate.GoTaskStartListener"></flowable:executionListener>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.GoTaskEndListener"></flowable:executionListener>
+      </extensionElements>
+    </serviceTask>
+    <sequenceFlow id="sid-448B30E2-FEB8-4FCB-83E3-CFE67D4FCF18" sourceRef="startEvent1" targetRef="sid-88829B84-235A-4C77-AF5E-C793171CA4BF"></sequenceFlow>
+    <endEvent id="sid-ABAE81B9-C83A-4A00-A409-3816BAD594AF"></endEvent>
+    <sequenceFlow id="sid-201278BB-7919-4BB6-9B03-2769795D8401" sourceRef="sid-88829B84-235A-4C77-AF5E-C793171CA4BF" targetRef="sid-ABAE81B9-C83A-4A00-A409-3816BAD594AF"></sequenceFlow>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_test_01">
+    <bpmndi:BPMNPlane bpmnElement="test_01" id="BPMNPlane_test_01">
+      <bpmndi:BPMNShape bpmnElement="startEvent1" id="BPMNShape_startEvent1">
+        <omgdc:Bounds height="30.0" width="30.0" x="105.0" y="188.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-88829B84-235A-4C77-AF5E-C793171CA4BF" id="BPMNShape_sid-88829B84-235A-4C77-AF5E-C793171CA4BF">
+        <omgdc:Bounds height="80.0" width="100.0" x="300.0" y="163.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-ABAE81B9-C83A-4A00-A409-3816BAD594AF" id="BPMNShape_sid-ABAE81B9-C83A-4A00-A409-3816BAD594AF">
+        <omgdc:Bounds height="28.0" width="28.0" x="615.0" y="189.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="sid-201278BB-7919-4BB6-9B03-2769795D8401" id="BPMNEdge_sid-201278BB-7919-4BB6-9B03-2769795D8401">
+        <omgdi:waypoint x="399.95000000000005" y="203.0"></omgdi:waypoint>
+        <omgdi:waypoint x="615.0" y="203.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-448B30E2-FEB8-4FCB-83E3-CFE67D4FCF18" id="BPMNEdge_sid-448B30E2-FEB8-4FCB-83E3-CFE67D4FCF18">
+        <omgdi:waypoint x="134.9499996544356" y="203.0"></omgdi:waypoint>
+        <omgdi:waypoint x="300.0" y="203.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

@@ -1,0 +1,76 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+import org.apache.commons.lang3.StringUtils;
+
+function Boolean checkNumber(Object value){
+    if (value instanceof Integer) {
+            return Boolean.TRUE;
+        } else if (value instanceof Long) {
+            return Boolean.TRUE;
+        } else if (value instanceof Short) {
+            return Boolean.TRUE;
+        } else if (value instanceof Double) {
+            return Boolean.TRUE;
+        } else if (value instanceof Float) {
+            return Boolean.TRUE;
+        }  else {
+            return Boolean.FALSE;
+        }
+}
+
+
+rule "EC02"
+when
+    $inputVar: InputVariable(checkNumber(get("keep_year"))==true && get("keep_year") < 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("EC02 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("EC02");
+end
+
+
+rule "EC03"
+when
+    $inputVar: InputVariable(checkNumber(get("abnorm_status"))==true && get("abnorm_status") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("EC03 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("EC03");
+end
+
+rule "EC05"
+when
+    $inputVar: InputVariable(checkNumber(get("on_loan_cnt"))==true && get("on_loan_cnt") >= 5 && get("on_loan_cnt") <= 7)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("EC05 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("EC05");
+end
+
+rule "EC07"
+when
+    $inputVar: InputVariable(checkNumber(get("app_cnt_recent"))==true && get("app_cnt_recent") >= 13)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("EC07 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("EC07");
+end

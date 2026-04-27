@@ -1,0 +1,161 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+
+
+rule "UB01"
+when
+    $inputVar: InputVariable(get("base_age")<18 || get("base_age") >65)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UB01 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UB01");
+end
+
+
+rule "UB02"
+when
+    $inputVar: InputVariable(get("base_age") > 55 && get("base_marry_state") =="DIVORCE" && get("base_gender") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UB02 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UB02");
+end
+
+
+rule "UB03"
+when
+    $inputVar: InputVariable(get("base_age") >= 50 && (get("base_marry_state") =="DIVORCE" || get("base_marry_state") =="WIDOWHOOD") && get("base_gender") == 2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UB03 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UB03");
+end
+
+
+rule "UB04"
+when
+    $inputVar: InputVariable(get("ps_name_id") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UB04 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UB04");
+end
+
+
+rule "UB05"
+when
+    $inputVar: InputVariable(get("base_black") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UB05 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UB05");
+end
+
+rule "UB51"
+when
+    $inputVar: InputVariable(get("base_black") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UB51 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UB51");
+end
+
+
+rule "UBR01"
+when
+    $inputVar: InputVariable(get("ae_m12_id_nbank_allnum") > 30)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UBR01 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UBR01");
+end
+
+rule "UBR02"
+when
+    $inputVar: InputVariable(get("ae_m12_cell_nbank_allnum") >= 30)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UBR02 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UBR02");
+end
+
+rule "UBR03"
+when
+    $inputVar: InputVariable(get("ae_m12_cell_nbank_else_cons_orgnum") > 3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UBR03 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UBR03");
+end
+
+
+rule "ULTM01"
+when
+    $inputVar: InputVariable(get("phone_check") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ULTM01 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("ULTM01");
+end
+
+
+rule "ULTM02"
+when
+    $inputVar: InputVariable(get("phone_on_line_state") != "NORMAL")
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ULTM02 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("ULTM02");
+end
+
+rule "ULTM03"
+when
+    $inputVar: InputVariable(get("phone_on_line_days") <= 10)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ULTM03 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("ULTM03");
+end
+
+
+

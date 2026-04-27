@@ -1,0 +1,115 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+/**
+ * @Author liujinhao
+ * @Description //TODO 智能微贷 调查问卷
+ * @Date 10:02 2022/5/31
+ * @Param
+ * @return
+ **/
+
+
+rule "JD001"
+when
+    $inputVar: InputVariable((get("base_type")=="U_PERSONAL" || get("base_type")=="U_COM_CT_PERSONAL") && get("business_operation_years") <= 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD001 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("JD001");
+end
+
+rule "JD002"
+when
+    $inputVar: InputVariable((get("base_type")=="U_PERSONAL" || get("base_type")=="U_COM_CT_PERSONAL") && get("asset_debt_ratio") >= 0.7)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD002 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("JD002");
+end
+
+rule "JD003"
+when
+    $inputVar: InputVariable(get("asset_debt_ratio") > 0.6 && get("asset_debt_ratio") <= 0.7)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD003 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("JD003");
+end
+
+rule "JD004"
+when
+    $inputVar: InputVariable((get("base_type")=="U_PERSONAL" || get("base_type")=="U_COM_CT_PERSONAL") && get("asset_debt_ratio") > 0.7)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD004 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("JD004");
+end
+
+
+rule "JD005"
+when
+    $inputVar: InputVariable(get("rel_repay_debt_amt") > get("net_asset_amt")*0.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD005 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("JD005");
+end
+
+
+rule "JD006"
+when
+    $inputVar: InputVariable((get("base_type")=="U_PERSONAL" || get("base_type")=="U_COM_CT_PERSONAL") && get("rel_repay_debt_amt") > get("net_asset_amt")*0.7)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD006 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("JD006");
+end
+
+
+rule "JD008"
+when
+    $inputVar: InputVariable(get("sale_loan_ratio") > 0.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD008 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("JD008");
+end
+
+
+
+rule "JD009"
+when
+    $inputVar: InputVariable(get("net_asset_amt") <= 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD009 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("JD009");
+end

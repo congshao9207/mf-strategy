@@ -1,0 +1,22 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+rule "rule1"
+salience 10
+when
+    $inputVar: InputVariable(get("base_type") == "U_PERSONAL")
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("rule1 被触发");
+    $outputVar.set("outputThen", 1);
+    $inputVar.set("inputThen", 1);
+    $varRepo.set("var1", 1);
+    $codeRepo.append("C001");
+    $codeRepo.append("C002");
+end

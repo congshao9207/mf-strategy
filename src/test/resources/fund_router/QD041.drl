@@ -1,0 +1,58 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+
+rule "BX0001"
+when
+    $inputVar: InputVariable(get("bx_var_01") >= 2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("BX0001 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("BX0001");
+end
+
+rule "BX0002"
+when
+    $inputVar: InputVariable(get("bx_var_02") >= 2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("BX0002 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("BX0002");
+end
+
+
+rule "BX0003"
+when
+    $inputVar: InputVariable(get("bx_var_03") >= 2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("BX0003 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("BX0003");
+end
+
+
+rule "BX0004"
+when
+    $inputVar: InputVariable(get("bx_var_04") >= 2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("BX0004 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("BX0004");
+end
+
+

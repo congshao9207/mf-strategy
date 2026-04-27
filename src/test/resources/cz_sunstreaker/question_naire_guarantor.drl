@@ -1,0 +1,58 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+
+rule "JD017"
+when
+    $inputVar: InputVariable((get("is_primary_guarantor")==1)  && (get("main_guar_debt_asset_ratio")>0.7))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD017 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("JD017");
+end
+
+
+rule "JD018"
+when
+    $inputVar: InputVariable(get("guar_numbers")>0 && get("apply_amo")<1000000 && get("guar_tw_net_asset")<get("apply_amo")*2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD018 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("JD018");
+end
+
+rule "JD019"
+when
+    $inputVar: InputVariable(get("guar_numbers")>0 && get("apply_amo")>=1000000 && get("guar_tw_net_asset")<get("apply_amo")*3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD019 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("JD019");
+end
+
+
+rule "JD020"
+when
+    $inputVar: InputVariable(get("guarantor_type")=="3" && get("guar_dy_net_asset")<get("apply_amo")*2 && get("guarantor_relationship")==1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD020 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("JD020");
+end
+
+

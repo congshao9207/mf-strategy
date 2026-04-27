@@ -1,0 +1,130 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+
+
+rule "DPC001"
+when
+   $inputVar: InputVariable(get("post_per_busi_end_date_due") > 0)
+   $outputVar: OutputVariable()
+   $varRepo: VariablesRepo()
+   $codeRepo: OutDecisionBranchCode()
+then
+   System.out.println("DPC001 被触发");
+   $varRepo.set("risk_level", 5);
+   $codeRepo.append("DPC001");
+end
+
+
+rule "DPC002"
+when
+   $inputVar: InputVariable(get("post_busi_due_conti_period")>=2)
+   $outputVar: OutputVariable()
+   $varRepo: VariablesRepo()
+   $codeRepo: OutDecisionBranchCode()
+then
+   System.out.println("DPC002 被触发");
+   $varRepo.set("risk_level", 5);
+   $codeRepo.append("DPC002");
+end
+
+
+rule "DPC003"
+when
+   $inputVar: InputVariable(get("post_per_current_overdue_amt")>0 && get("post_per_current_overdue_amt")<=3000)
+   $outputVar: OutputVariable()
+   $varRepo: VariablesRepo()
+   $codeRepo: OutDecisionBranchCode()
+then
+   System.out.println("DPC003 被触发");
+   $varRepo.set("risk_level", 3);
+   $codeRepo.append("DPC003");
+end
+
+rule "DPC004"
+when
+   $inputVar: InputVariable(get("post_per_current_overdue_amt")>3000 || get("post_per_current_due_org_cnt")>=2 || get("post_per_current_due_period")>=2)
+   $outputVar: OutputVariable()
+   $varRepo: VariablesRepo()
+   $codeRepo: OutDecisionBranchCode()
+then
+   System.out.println("DPC004 被触发");
+   $varRepo.set("risk_level", 5);
+   $codeRepo.append("DPC004");
+end
+
+rule "DPC005"
+when
+   $inputVar: InputVariable(get("post_per_unsettled_category_abnorm")>0)
+   $outputVar: OutputVariable()
+   $varRepo: VariablesRepo()
+   $codeRepo: OutDecisionBranchCode()
+then
+   System.out.println("DPC005 被触发");
+   $varRepo.set("risk_level", 5);
+   $codeRepo.append("DPC005");
+end
+
+rule "DPC006"
+when
+   $inputVar: InputVariable(get("post_per_unsettled_category_attention")>0)
+   $outputVar: OutputVariable()
+   $varRepo: VariablesRepo()
+   $codeRepo: OutDecisionBranchCode()
+then
+   System.out.println("DPC006 被触发");
+   $varRepo.set("risk_level", 3);
+   $codeRepo.append("DPC006");
+end
+
+
+rule "DPC007"
+when
+   $inputVar: InputVariable(get("post_per_unsettled_status_abnorm")>0)
+   $outputVar: OutputVariable()
+   $varRepo: VariablesRepo()
+   $codeRepo: OutDecisionBranchCode()
+then
+   System.out.println("DPC007 被触发");
+   $varRepo.set("risk_level", 5);
+   $codeRepo.append("DPC007");
+end
+
+rule "DPC008"
+when
+   $inputVar: InputVariable(get("post_per_overdue_org_cnt")>=4)
+   $outputVar: OutputVariable()
+   $varRepo: VariablesRepo()
+   $codeRepo: OutDecisionBranchCode()
+then
+   System.out.println("DPC008 被触发");
+   $varRepo.set("risk_level", 5);
+   $codeRepo.append("DPC008");
+end
+
+rule "DPC009"
+when
+   $inputVar: InputVariable(get("post_query_3m_cnt")>=10)
+   $outputVar: OutputVariable()
+   $varRepo: VariablesRepo()
+   $codeRepo: OutDecisionBranchCode()
+then
+   System.out.println("DPC009 被触发");
+   $varRepo.set("risk_level", 5);
+   $codeRepo.append("DPC009");
+end
+
+rule "DPC010"
+when
+   $inputVar: InputVariable(get("post_credit_overdrawn_org_cnt")>=3)
+   $outputVar: OutputVariable()
+   $varRepo: VariablesRepo()
+   $codeRepo: OutDecisionBranchCode()
+then
+   System.out.println("DPC010 被触发");
+   $varRepo.set("risk_level", 3);
+   $codeRepo.append("DPC010");
+end

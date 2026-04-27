@@ -1,0 +1,272 @@
+<definitions xmlns="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_39fe2b5c-a902-11ec-8f66-160fb10cf998" name="s_quick_loan_bus" namespace="http://www.flowable.org/dmn">
+  <decision id="s_quick_loan_bus" name="s_quick_loan_bus">
+    <description>快易宝  工商决策表</description>
+    <decisionTable id="decisionTable_35c2603f-265d-486a-8bc6-019223191315" hitPolicy="FIRST">
+      <input>
+        <inputExpression id="inputExpression_de65e846-6f00-45c1-bbb9-68f692cbb09a" typeRef="string">
+          <text>code</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_4cb978aa-cf1b-404e-be13-e46ba250be57" name="strategy_variable" typeRef="string"></output>
+      <output id="outputExpression_62c384dd-dd0b-4a02-80e3-167fafd48c8b" name="hit_content" typeRef="string"></output>
+      <output id="outputExpression_cb1d5d95-623b-4df5-80a0-dd8b2f06b514" name="risk_result" typeRef="string"></output>
+      <output id="outputExpression_5389cb59-726a-4cdf-9852-358a4fe03848" name="retryable" typeRef="string"></output>
+      <rule>
+        <inputEntry id="inputEntry_de65e846-6f00-45c1-bbb9-68f692cbb09a_1">
+          <text><![CDATA[== "UYS60"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_4cb978aa-cf1b-404e-be13-e46ba250be57_1">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_62c384dd-dd0b-4a02-80e3-167fafd48c8b_1">
+          <text><![CDATA["%s持股时间小于2年"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cb1d5d95-623b-4df5-80a0-dd8b2f06b514_1">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5389cb59-726a-4cdf-9852-358a4fe03848_1">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_de65e846-6f00-45c1-bbb9-68f692cbb09a_2">
+          <text><![CDATA[== "UYS601"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_4cb978aa-cf1b-404e-be13-e46ba250be57_2">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_62c384dd-dd0b-4a02-80e3-167fafd48c8b_2">
+          <text><![CDATA["%s持股时间小于3年"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cb1d5d95-623b-4df5-80a0-dd8b2f06b514_2">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5389cb59-726a-4cdf-9852-358a4fe03848_2">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_de65e846-6f00-45c1-bbb9-68f692cbb09a_3">
+          <text><![CDATA[== "UYS602"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_4cb978aa-cf1b-404e-be13-e46ba250be57_3">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_62c384dd-dd0b-4a02-80e3-167fafd48c8b_3">
+          <text><![CDATA["%s持股时间小于1年"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cb1d5d95-623b-4df5-80a0-dd8b2f06b514_3">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5389cb59-726a-4cdf-9852-358a4fe03848_3">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_de65e846-6f00-45c1-bbb9-68f692cbb09a_4">
+          <text><![CDATA[== "ZX081"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_4cb978aa-cf1b-404e-be13-e46ba250be57_4">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_62c384dd-dd0b-4a02-80e3-167fafd48c8b_4">
+          <text><![CDATA["%s贷记卡最低还款张数>=3,贷记卡使用率[70%,80%)"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cb1d5d95-623b-4df5-80a0-dd8b2f06b514_4">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5389cb59-726a-4cdf-9852-358a4fe03848_4">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_de65e846-6f00-45c1-bbb9-68f692cbb09a_5">
+          <text><![CDATA[== "UYS52"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_4cb978aa-cf1b-404e-be13-e46ba250be57_5">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_62c384dd-dd0b-4a02-80e3-167fafd48c8b_5">
+          <text><![CDATA["%s现有股权冻结信息"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cb1d5d95-623b-4df5-80a0-dd8b2f06b514_5">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5389cb59-726a-4cdf-9852-358a4fe03848_5">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_de65e846-6f00-45c1-bbb9-68f692cbb09a_6">
+          <text><![CDATA[== "UYS53"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_4cb978aa-cf1b-404e-be13-e46ba250be57_6">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_62c384dd-dd0b-4a02-80e3-167fafd48c8b_6">
+          <text><![CDATA["%s现有股权出质信息"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cb1d5d95-623b-4df5-80a0-dd8b2f06b514_6">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5389cb59-726a-4cdf-9852-358a4fe03848_6">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_de65e846-6f00-45c1-bbb9-68f692cbb09a_7">
+          <text><![CDATA[== "UYS54"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_4cb978aa-cf1b-404e-be13-e46ba250be57_7">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_62c384dd-dd0b-4a02-80e3-167fafd48c8b_7">
+          <text><![CDATA["%s现有动产抵押信息"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cb1d5d95-623b-4df5-80a0-dd8b2f06b514_7">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5389cb59-726a-4cdf-9852-358a4fe03848_7">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_de65e846-6f00-45c1-bbb9-68f692cbb09a_8">
+          <text><![CDATA[== "UYS55"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_4cb978aa-cf1b-404e-be13-e46ba250be57_8">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_62c384dd-dd0b-4a02-80e3-167fafd48c8b_8">
+          <text><![CDATA["%s现有清算信息"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cb1d5d95-623b-4df5-80a0-dd8b2f06b514_8">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5389cb59-726a-4cdf-9852-358a4fe03848_8">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_de65e846-6f00-45c1-bbb9-68f692cbb09a_9">
+          <text><![CDATA[== "UYS56"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_4cb978aa-cf1b-404e-be13-e46ba250be57_9">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_62c384dd-dd0b-4a02-80e3-167fafd48c8b_9">
+          <text><![CDATA["%s现有严重违法失信信息"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cb1d5d95-623b-4df5-80a0-dd8b2f06b514_9">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5389cb59-726a-4cdf-9852-358a4fe03848_9">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_de65e846-6f00-45c1-bbb9-68f692cbb09a_10">
+          <text><![CDATA[== "UYSM51"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_4cb978aa-cf1b-404e-be13-e46ba250be57_10">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_62c384dd-dd0b-4a02-80e3-167fafd48c8b_10">
+          <text><![CDATA["%s企业登记状态异常"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cb1d5d95-623b-4df5-80a0-dd8b2f06b514_10">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5389cb59-726a-4cdf-9852-358a4fe03848_10">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_de65e846-6f00-45c1-bbb9-68f692cbb09a_11">
+          <text><![CDATA[== "UYSM55"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_4cb978aa-cf1b-404e-be13-e46ba250be57_11">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_62c384dd-dd0b-4a02-80e3-167fafd48c8b_11">
+          <text><![CDATA["%s现有经营异常信息"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cb1d5d95-623b-4df5-80a0-dd8b2f06b514_11">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5389cb59-726a-4cdf-9852-358a4fe03848_11">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_de65e846-6f00-45c1-bbb9-68f692cbb09a_12">
+          <text><![CDATA[== "UYS61"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_4cb978aa-cf1b-404e-be13-e46ba250be57_12">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_62c384dd-dd0b-4a02-80e3-167fafd48c8b_12">
+          <text><![CDATA["%s存在异地展业风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cb1d5d95-623b-4df5-80a0-dd8b2f06b514_12">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5389cb59-726a-4cdf-9852-358a4fe03848_12">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_de65e846-6f00-45c1-bbb9-68f692cbb09a_13">
+          <text><![CDATA[== "UYS62"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_4cb978aa-cf1b-404e-be13-e46ba250be57_13">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_62c384dd-dd0b-4a02-80e3-167fafd48c8b_13">
+          <text><![CDATA["%s关联企业不符合行业准入规则"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cb1d5d95-623b-4df5-80a0-dd8b2f06b514_13">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5389cb59-726a-4cdf-9852-358a4fe03848_13">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_de65e846-6f00-45c1-bbb9-68f692cbb09a_14">
+          <text><![CDATA[== "RR001"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_4cb978aa-cf1b-404e-be13-e46ba250be57_14">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_62c384dd-dd0b-4a02-80e3-167fafd48c8b_14">
+          <text><![CDATA["此业务需配偶纳入担保"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cb1d5d95-623b-4df5-80a0-dd8b2f06b514_14">
+          <text><![CDATA["R"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5389cb59-726a-4cdf-9852-358a4fe03848_14">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_de65e846-6f00-45c1-bbb9-68f692cbb09a_15">
+          <text><![CDATA[== "RR002"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_4cb978aa-cf1b-404e-be13-e46ba250be57_15">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_62c384dd-dd0b-4a02-80e3-167fafd48c8b_15">
+          <text><![CDATA["此业务需配偶纳入担保"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cb1d5d95-623b-4df5-80a0-dd8b2f06b514_15">
+          <text><![CDATA["R"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5389cb59-726a-4cdf-9852-358a4fe03848_15">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

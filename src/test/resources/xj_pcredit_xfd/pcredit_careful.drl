@@ -1,0 +1,152 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+
+
+
+rule "ZX053"
+when
+    $inputVar: InputVariable(get("unsettled_consume_agency_cnt") >3 && get("unsettled_consume_agency_cnt") <=6)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX053 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("ZX053");
+end
+
+rule "ZX054"
+when
+    $inputVar: InputVariable(get("unsettled_loan_agency_number") >5 && get("unsettled_loan_agency_number") <=8)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX054 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("ZX054");
+end
+
+rule "ZX055"
+when
+    $inputVar: InputVariable(get("guarantee_amont") >1000000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX055 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("ZX055");
+end
+
+rule "ZX056"
+when
+    $inputVar: InputVariable(get("credit_financial_tension") >2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX056 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("ZX056");
+end
+
+rule "ZX057"
+when
+    $inputVar: InputVariable(get("credit_activated_number") >8)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX057 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("ZX057");
+end
+
+rule "ZX058"
+when
+    $inputVar: InputVariable(get("credit_min_payed_number") >2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX058 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("ZX058");
+end
+
+rule "ZX059"
+when
+    $inputVar: InputVariable(get("uncancelled_credit_organization_number") >9)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX059 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("ZX059");
+end
+
+rule "ZX060"
+when
+    $inputVar: InputVariable(get("marriage_status") ==1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX060 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("ZX060");
+end
+
+rule "ZX061"
+when
+    $inputVar: InputVariable(get("judgement_record") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX061 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("ZX061");
+end
+
+rule "ZX062"
+when
+    $inputVar: InputVariable(get("tax_record") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX062 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("ZX062");
+end
+
+rule "ZX063"
+when
+    $inputVar: InputVariable(get("ad_penalty_record") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX063 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("ZX063");
+end
+
+rule "ZX064"
+when
+    $inputVar: InputVariable(get("credit_card_avg_usage_6months") >=20000 && get("credit_card_avg_usage_6months") <40000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX064 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("ZX064");
+end

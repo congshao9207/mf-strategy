@@ -1,0 +1,51 @@
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+          http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="druidDataSource"
+          class="com.alibaba.druid.pool.DruidDataSource">
+
+        <!--<property name="url" value="jdbc:mysql://192.168.1.9:3360/flowable_test?characterEncoding=UTF-8" />-->
+        <!--<property name="driverClassName" value="com.mysql.jdbc.Driver" />-->
+        <!--<property name="username" value="flowable_test" />-->
+        <!--<property name="password" value="f1sd632s" />-->
+
+        <property name="url" value="jdbc:mysql://192.168.1.9:3360/financial_products_tempdb?characterEncoding=UTF-8" />
+        <property name="driverClassName" value="com.mysql.jdbc.Driver" />
+        <property name="username" value="financial_products_db" />
+        <property name="password" value="xdgkm7pj" />
+
+    </bean>
+
+    <bean id="dmnEngineConfiguration" class="org.flowable.dmn.engine.impl.cfg.StandaloneDmnEngineConfiguration">
+        <property name="dataSource" ref="druidDataSource"/>
+        <property name="databaseType" value="mysql"/>
+
+        <property name="databaseSchemaUpdate" value="true" />
+
+        <property name="strictMode" value="false"/>
+
+    </bean>
+
+
+    <bean id="dmnEngineConfigurator" class="org.flowable.dmn.engine.configurator.DmnEngineConfigurator">
+        <property name="dmnEngineConfiguration" ref="dmnEngineConfiguration" />
+    </bean>
+
+    <bean id="processEngineConfiguration" class="org.flowable.engine.impl.cfg.StandaloneProcessEngineConfiguration">
+        <property name="databaseType" value="mysql"/>
+        <property name="dataSource" ref="druidDataSource"/>
+        <property name="databaseSchemaUpdate" value="true"/>
+        <property name="customPreDeployers">
+            <bean class="org.flowable.engine.impl.rules.RulesDeployer">
+            </bean>
+        </property>
+        <property name="configurators">
+            <list>
+                <ref bean="dmnEngineConfigurator" />
+            </list>
+        </property>
+    </bean>
+
+</beans>

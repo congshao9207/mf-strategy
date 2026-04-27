@@ -1,0 +1,100 @@
+<definitions xmlns="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_eb381370-871f-11ed-aa26-325616225254" name="qrcb_union_score" namespace="http://www.flowable.org/dmn">
+  <decision id="qrcb_union_score" name="qrcb_union_score">
+    <description>青岛农商行-分层初筛报告</description>
+    <decisionTable id="decisionTable_509fb652-c37e-4546-b896-6917a16cd6cf" hitPolicy="FIRST">
+      <input>
+        <inputExpression id="inputExpression_2b257eb5-fbd1-42c1-b5dd-c123a5048f0d" typeRef="string">
+          <text>code</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_e15b8e1c-71ad-4c68-9312-968ed75236ab" name="risk_result" typeRef="string"></output>
+      <output id="outputExpression_4f99bba5-ad5e-4f57-9ec7-dd69db032ecf" name="risk_hit" typeRef="string"></output>
+      <output id="outputExpression_a276d802-a916-465a-8835-82c0e0f278d4" name="hit_content" typeRef="string"></output>
+      <output id="outputExpression_48ff1267-01cf-4c2f-991e-67b63e933c0a" name="risk_level" typeRef="string"></output>
+      <output id="outputExpression_4dcd9154-37d5-4004-8fd7-212feb254329" name="strategy_variable" typeRef="string"></output>
+      <output id="outputExpression_987a472f-e9ed-4e7e-a0b7-5d32c0e59f58" name="risk_module" typeRef="string"></output>
+      <output id="outputExpression_5a3c22a9-836e-4d0d-a0a9-0768514fa40a" name="risk_sub_result" typeRef="string"></output>
+      <output id="outputExpression_6f159c55-e326-428c-a35c-2658ce7cc6ca" name="risk_sub" typeRef="string"></output>
+      <output id="outputExpression_d68b5910-aff3-4e6f-b487-cfaf0804b0e6" name="risk_sub_detail" typeRef="string"></output>
+      <output id="outputExpression_97525783-e54b-4e71-898a-2972ae783b08" name="risk_sub_strategy_variable" typeRef="string"></output>
+      <output id="outputExpression_c6536885-4ac6-4215-a243-052758f81729" name="risk_tag" typeRef="number"></output>
+      <rule>
+        <inputEntry id="inputEntry_2b257eb5-fbd1-42c1-b5dd-c123a5048f0d_1">
+          <text><![CDATA[== "UMS01"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_e15b8e1c-71ad-4c68-9312-968ed75236ab_1">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_4f99bba5-ad5e-4f57-9ec7-dd69db032ecf_1">
+          <text><![CDATA["模型评分过低"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a276d802-a916-465a-8835-82c0e0f278d4_1">
+          <text><![CDATA["模型评分过低"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48ff1267-01cf-4c2f-991e-67b63e933c0a_1">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_4dcd9154-37d5-4004-8fd7-212feb254329_1">
+          <text><![CDATA["/"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_987a472f-e9ed-4e7e-a0b7-5d32c0e59f58_1">
+          <text><![CDATA["/"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5a3c22a9-836e-4d0d-a0a9-0768514fa40a_1">
+          <text><![CDATA["/"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_6f159c55-e326-428c-a35c-2658ce7cc6ca_1">
+          <text><![CDATA["/"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d68b5910-aff3-4e6f-b487-cfaf0804b0e6_1">
+          <text><![CDATA["/"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_97525783-e54b-4e71-898a-2972ae783b08_1">
+          <text><![CDATA["/"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c6536885-4ac6-4215-a243-052758f81729_1">
+          <text><![CDATA[20]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_2b257eb5-fbd1-42c1-b5dd-c123a5048f0d_2">
+          <text><![CDATA[== "UMSM02"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_e15b8e1c-71ad-4c68-9312-968ed75236ab_2">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_4f99bba5-ad5e-4f57-9ec7-dd69db032ecf_2">
+          <text><![CDATA["模型评分较低"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a276d802-a916-465a-8835-82c0e0f278d4_2">
+          <text><![CDATA["模型评分较低"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48ff1267-01cf-4c2f-991e-67b63e933c0a_2">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_4dcd9154-37d5-4004-8fd7-212feb254329_2">
+          <text><![CDATA["/"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_987a472f-e9ed-4e7e-a0b7-5d32c0e59f58_2">
+          <text><![CDATA["/"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5a3c22a9-836e-4d0d-a0a9-0768514fa40a_2">
+          <text><![CDATA["/"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_6f159c55-e326-428c-a35c-2658ce7cc6ca_2">
+          <text><![CDATA["/"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d68b5910-aff3-4e6f-b487-cfaf0804b0e6_2">
+          <text><![CDATA["/"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_97525783-e54b-4e71-898a-2972ae783b08_2">
+          <text><![CDATA["/"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c6536885-4ac6-4215-a243-052758f81729_2">
+          <text><![CDATA[20]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

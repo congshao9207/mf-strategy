@@ -1,0 +1,199 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+import org.apache.commons.lang3.StringUtils;
+
+
+/**
+ * @Author liujinhao
+ * @Description //TODO 流水策略 需特批
+ * @Date 17:06 2021/2/1
+ * @Param
+ * @return
+ * @Description  20220903 红色降级成黄色C档
+ **/
+
+ function Boolean checkNumber(Object value){
+     if (value instanceof Integer) {
+             return Boolean.TRUE;
+         } else if (value instanceof Long) {
+             return Boolean.TRUE;
+         } else if (value instanceof Short) {
+             return Boolean.TRUE;
+         } else if (value instanceof Double) {
+             return Boolean.TRUE;
+         } else if (value instanceof Float) {
+             return Boolean.TRUE;
+         }  else {
+             return Boolean.FALSE;
+         }
+ }
+
+rule "TF001"
+when
+  $inputVar: InputVariable(checkNumber(get("private_income_amt_12cm"))==true && get("private_income_amt_12cm") <= 62450
+  && checkNumber(get("private_income_mean_12cm")) && get("private_income_mean_12cm") <= 62450)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("TF001 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("TF001");
+end
+
+rule "TF002"
+when
+  $inputVar: InputVariable(checkNumber(get("balance_max_weight"))==true && get("balance_max_weight") <= 28700.801)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("TF002 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("TF002");
+end
+
+
+rule "TF003"
+when
+  $inputVar: InputVariable(checkNumber(get("pettyloan_income_mean_12cm"))==true && get("pettyloan_income_mean_12cm") > 0 && get("pettyloan_income_mean_12cm") <= 89704.75
+  && checkNumber(get("pettyloan_income_amt_12cm"))==true && get("pettyloan_income_amt_12cm") > 0 && get("pettyloan_income_amt_12cm") <= 168889.508)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("TF003 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("TF003");
+end
+
+rule "TF004"
+when
+  $inputVar: InputVariable(get("apply_amt")>=1000000 && checkNumber(get("year_interest_balance_prop"))==true && checkNumber(get("half_year_interest_amt"))==true
+  && ((get("year_interest_balance_prop")>=0.61 && get("year_interest_balance_prop")<=1.33
+  && get("half_year_interest_amt")/get("apply_amt")<=0.125)
+  || ((get("year_interest_balance_prop")>=0.61 && get("year_interest_balance_prop")<=1.33) &&
+  get("half_year_balance_amt")/get("apply_amt")<=0.125)))
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("TF004 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("TF004");
+end
+
+rule "TF005"
+when
+  $inputVar: InputVariable(checkNumber(get("enterprise3_expense_cnt_proportion"))==true && get("enterprise3_expense_cnt_proportion") > 0.114)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("TF005 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("TF005");
+end
+
+
+rule "TF032"
+when
+    $inputVar: InputVariable(get("daily_max_income_mean") <= 6302.435)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TF032 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("TF032");
+end
+
+
+rule "TF035"
+when
+    $inputVar: InputVariable(get("third_loan_cnt_mean") >= 5.917 && get("third_repay_cnt_mean") >= 5.917)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TF035 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("TF035");
+end
+
+rule "TF007"
+when
+  $inputVar: InputVariable(get("income_mean") < 2000 && get("apply_amt") < 200000 && get("income_mean_sigma_2right") < 60000)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("TF007 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("TF007");
+end
+
+rule "TF008"
+when
+  $inputVar: InputVariable(checkNumber(get("half_year_bal_d_mean"))==true && get("apply_amt") < 300000 && get("half_year_bal_d_mean") <= 10993.305)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("TF008 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("TF008");
+end
+
+rule "TF006"
+when
+  $inputVar: InputVariable(checkNumber(get("pawn_cnt"))==true && get("pawn_cnt") > 0)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("TF006 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("TF006");
+end
+
+
+rule "TF039"
+when
+  $inputVar: InputVariable(checkNumber(get("daily_max_income_max"))==true && get("daily_max_income_max") <= 27052.486 && get("daily_max_income_max") > 0 && get("trans_flow_src_type")==0)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("TF039 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("TF039");
+end
+
+
+rule "TF040"
+when
+  $inputVar: InputVariable(checkNumber(get("consume_loan_cnt_r6m"))==true && get("consume_loan_cnt_r6m") >= 3)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("TF040 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("TF040");
+end
+
+rule "TF041"
+when
+  $inputVar: InputVariable(checkNumber(get("daily_bal_mean"))==true && get("daily_bal_mean") <= 4457.869 && get("daily_bal_mean") > 0)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("TF041 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("TF041");
+end

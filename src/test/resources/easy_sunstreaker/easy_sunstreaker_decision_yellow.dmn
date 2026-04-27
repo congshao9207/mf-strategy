@@ -1,0 +1,153 @@
+<definitions xmlns="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_d9e76a0f-2def-11ef-a83f-7ae429f262ac" name="easy_sunstreaker_decision_yellow" namespace="http://www.flowable.org/dmn">
+  <decision id="easy_sunstreaker_decision_yellow" name="easy_sunstreaker_decision_yellow">
+    <description>简易版智能微贷 黄色预警</description>
+    <decisionTable id="decisionTable_e6459cc0-b680-4b34-a57a-a74953a01a79" hitPolicy="FIRST">
+      <input>
+        <inputExpression id="inputExpression_4e1dbdd3-26b5-4705-a583-66adcafe07ce" typeRef="string">
+          <text>code</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_d1642adc-c996-4bff-9696-15737e93b6e5" name="strategy_variable" typeRef="string"></output>
+      <output id="outputExpression_08e1ba97-6484-4d3d-b33d-c51a9f16fd3b" name="hit_content" typeRef="string"></output>
+      <output id="outputExpression_3ba0e2c0-763a-43d4-9dbb-2f20f9c53081" name="risk_result" typeRef="string"></output>
+      <output id="outputExpression_41ea70e1-1677-4aea-94e9-5139ce52ce03" name="risk_type" typeRef="string"></output>
+      <rule>
+        <inputEntry id="inputEntry_4e1dbdd3-26b5-4705-a583-66adcafe07ce_1">
+          <text><![CDATA[== "TY001"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_d1642adc-c996-4bff-9696-15737e93b6e5_1">
+          <text><![CDATA["strategyInputVariables.check_fundratio_xty,strategyInputVariables.survey_fundratio_xty"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_08e1ba97-6484-4d3d-b33d-c51a9f16fd3b_1">
+          <text><![CDATA["借款人和配偶的工商数据持股比例%s与问卷填写的实际持股比例%s存在较大差异"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3ba0e2c0-763a-43d4-9dbb-2f20f9c53081_1">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_41ea70e1-1677-4aea-94e9-5139ce52ce03_1">
+          <text><![CDATA["2"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_4e1dbdd3-26b5-4705-a583-66adcafe07ce_2">
+          <text><![CDATA[== "TY003"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_d1642adc-c996-4bff-9696-15737e93b6e5_2">
+          <text><![CDATA["strategyInputVariables.income_statement_12m_xty,strategyInputVariables.profitloss_sale_amt_xty"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_08e1ba97-6484-4d3d-b33d-c51a9f16fd3b_2">
+          <text><![CDATA["近一年流水经营性进账收入%s元与去年销售收入%s元存在较大差异"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3ba0e2c0-763a-43d4-9dbb-2f20f9c53081_2">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_41ea70e1-1677-4aea-94e9-5139ce52ce03_2">
+          <text><![CDATA["2"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_4e1dbdd3-26b5-4705-a583-66adcafe07ce_3">
+          <text><![CDATA[== "TY005"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_d1642adc-c996-4bff-9696-15737e93b6e5_3">
+          <text><![CDATA["strategyInputVariables.max_sale_amt_xty,strategyInputVariables.profitloss_sale_amt_xty"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_08e1ba97-6484-4d3d-b33d-c51a9f16fd3b_3">
+          <text><![CDATA["测算去年销售收入%s元与去年销售收入%s元存在较大差异"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3ba0e2c0-763a-43d4-9dbb-2f20f9c53081_3">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_41ea70e1-1677-4aea-94e9-5139ce52ce03_3">
+          <text><![CDATA["2"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_4e1dbdd3-26b5-4705-a583-66adcafe07ce_4">
+          <text><![CDATA[== "TY008"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_d1642adc-c996-4bff-9696-15737e93b6e5_4">
+          <text><![CDATA["strategyInputVariables.profitloss_net_profit_value_xty,strategyInputVariables.net_profit_value_T1_xty"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_08e1ba97-6484-4d3d-b33d-c51a9f16fd3b_4">
+          <text><![CDATA["测算净利润%s元与去年净利润%s元存在较大差异"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3ba0e2c0-763a-43d4-9dbb-2f20f9c53081_4">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_41ea70e1-1677-4aea-94e9-5139ce52ce03_4">
+          <text><![CDATA["2"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_4e1dbdd3-26b5-4705-a583-66adcafe07ce_5">
+          <text><![CDATA[== "TY009"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_d1642adc-c996-4bff-9696-15737e93b6e5_5">
+          <text><![CDATA["strategyInputVariables.result_009_xty"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_08e1ba97-6484-4d3d-b33d-c51a9f16fd3b_5">
+          <text><![CDATA["测算的净利润率%s超出行业常规水平，请再次确认并视实际情况做出披露"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3ba0e2c0-763a-43d4-9dbb-2f20f9c53081_5">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_41ea70e1-1677-4aea-94e9-5139ce52ce03_5">
+          <text><![CDATA["2"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_4e1dbdd3-26b5-4705-a583-66adcafe07ce_6">
+          <text><![CDATA[== "TY010"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_d1642adc-c996-4bff-9696-15737e93b6e5_6">
+          <text><![CDATA["strategyInputVariables.profitloss_net_profit_ratio_xty,strategyInputVariables.survey_net_profit_ratio_xty"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_08e1ba97-6484-4d3d-b33d-c51a9f16fd3b_6">
+          <text><![CDATA["测算净利润率%s跟净利润率%s存在较大差异"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3ba0e2c0-763a-43d4-9dbb-2f20f9c53081_6">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_41ea70e1-1677-4aea-94e9-5139ce52ce03_6">
+          <text><![CDATA["2"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_4e1dbdd3-26b5-4705-a583-66adcafe07ce_7">
+          <text><![CDATA[== "TY012"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_d1642adc-c996-4bff-9696-15737e93b6e5_7">
+          <text><![CDATA["strategyInputVariables.cal_T0_net_profit_ratio_xty,strategyInputVariables.survey_net_profit_ratio_xty"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_08e1ba97-6484-4d3d-b33d-c51a9f16fd3b_7">
+          <text><![CDATA["今年净利润率%s跟净利润率%s存在较大差异，请关注成本变化"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3ba0e2c0-763a-43d4-9dbb-2f20f9c53081_7">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_41ea70e1-1677-4aea-94e9-5139ce52ce03_7">
+          <text><![CDATA["2"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_4e1dbdd3-26b5-4705-a583-66adcafe07ce_8">
+          <text><![CDATA[== "TY013"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_d1642adc-c996-4bff-9696-15737e93b6e5_8">
+          <text><![CDATA["strategyInputVariables.cal_T1_cost_ratio_xty,strategyInputVariables.cal_profit2cost_ratio_xty"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_08e1ba97-6484-4d3d-b33d-c51a9f16fd3b_8">
+          <text><![CDATA["成本占比%s与客户材料佐证成本占比%s存在较大差异"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3ba0e2c0-763a-43d4-9dbb-2f20f9c53081_8">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_41ea70e1-1677-4aea-94e9-5139ce52ce03_8">
+          <text><![CDATA["2"]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

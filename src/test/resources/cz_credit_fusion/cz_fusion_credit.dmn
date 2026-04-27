@@ -1,0 +1,38 @@
+<definitions xmlns="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_e94b67c6-ea8f-11ee-89de-7acc61be7c3c" name="cz_fusion_credit" namespace="http://www.flowable.org/dmn">
+  <decision id="cz_fusion_credit" name="cz_fusion_credit">
+    <description>稠州融合指标</description>
+    <decisionTable id="decisionTable_d422bbe9-f62f-45d4-9564-6638f5cc14c2" hitPolicy="FIRST">
+      <input>
+        <inputExpression id="inputExpression_0e312c73-fa47-4b8c-bc44-9d550f15f15a" typeRef="string">
+          <text>code</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_036e79fe-b816-4dc8-ba7e-91978ba13eea" name="risk_hit" typeRef="string"></output>
+      <output id="outputExpression_c2101a10-2bbb-4158-9080-975aa1198e85" name="hit_content" typeRef="string"></output>
+      <output id="outputExpression_98b9a12a-72a5-42e3-8243-6596c233019c" name="risk_result" typeRef="string"></output>
+      <output id="outputExpression_add35ab4-c5e3-4b65-9624-a632ae980ccd" name="strategy_variable" typeRef="string"></output>
+      <output id="outputExpression_572dfcee-6a57-424b-a796-773f4785eee7" label="warn_level" name="warn_level" typeRef="string"></output>
+      <rule>
+        <inputEntry id="inputEntry_0e312c73-fa47-4b8c-bc44-9d550f15f15a_1">
+          <text><![CDATA[== "RH01"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_036e79fe-b816-4dc8-ba7e-91978ba13eea_1">
+          <text><![CDATA["借款人+配偶合并未结清贷款机构数偏多（剔除房贷、车贷）"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c2101a10-2bbb-4158-9080-975aa1198e85_1">
+          <text><![CDATA["未结清贷款机构数偏多（借款人+配偶合并的机构数，剔除房贷、车贷）"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_98b9a12a-72a5-42e3-8243-6596c233019c_1">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_add35ab4-c5e3-4b65-9624-a632ae980ccd_1">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_572dfcee-6a57-424b-a796-773f4785eee7_1">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

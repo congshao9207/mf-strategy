@@ -1,0 +1,2048 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:flowable="http://flowable.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://www.flowable.org/processdef">
+  <process id="sunstreaker_aks0001" name="sunstreaker_aks0001" isExecutable="true">
+    <documentation>智能微贷-阿克苏农商行</documentation>
+    <startEvent id="startEvent1" flowable:formFieldValidation="true"></startEvent>
+    <scriptTask id="sid-74BFD77E-49A2-476B-A977-1CBE53338A9B" name="init" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def segment_name= execution.getVariable("segment_name ");
+
+def user_type=
+execution.getVariable("user_type");
+execution.setVariable("risk_level", 1);]]></script>
+    </scriptTask>
+    <sequenceFlow id="sid-1BB4069B-D90C-4018-BA2E-164654E55D10" sourceRef="startEvent1" targetRef="sid-74BFD77E-49A2-476B-A977-1CBE53338A9B"></sequenceFlow>
+    <exclusiveGateway id="sid-DC4EA56F-55C1-415D-84B3-FCCB8DDCF0BE"></exclusiveGateway>
+    <sequenceFlow id="sid-5CEFB983-197C-4D89-94B2-2154C359781F" sourceRef="sid-74BFD77E-49A2-476B-A977-1CBE53338A9B" targetRef="sid-DC4EA56F-55C1-415D-84B3-FCCB8DDCF0BE"></sequenceFlow>
+    <scriptTask id="sid-C5213B6E-01DE-4DF6-99FB-7FEE18D61128" name="shake_hand" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[if(user_type=="PERSONAL"){
+	execution.setVariable("desc", "规则拦截");
+	execution.setVariable("segment_name", "rules_intercept");
+	execution.setVariable("segment_value", "0X20");
+	execution.setVariable("strategy_branch", "rules_intercept");
+	execution.setVariable("out_strategyBranch", "00001,00002");
+}else{
+	execution.setVariable("desc", "/");
+	execution.setVariable("segment_name", "/");
+	execution.setVariable("segment_value", "/");
+	execution.setVariable("strategy_branch", "/");
+	execution.setVariable("out_strategyBranch", "fffff");
+}]]></script>
+    </scriptTask>
+    <endEvent id="sid-4ACD0166-19C8-4A98-AD64-7560B746FFB6"></endEvent>
+    <sequenceFlow id="sid-F7BDCC49-3473-4EAD-90B3-1C72ACD45059" sourceRef="sid-C5213B6E-01DE-4DF6-99FB-7FEE18D61128" targetRef="sid-4ACD0166-19C8-4A98-AD64-7560B746FFB6"></sequenceFlow>
+    <businessRuleTask id="sid-368A0E84-D067-4B8B-A428-7BAB1037E878" name="rules" flowable:ruleVariablesInput="${inputVar},${outputVar},${varRepo},${codeRepo}" flowable:rules="JD004,JD006,JD009,ZX024,ZX013,ZX018,ZX020,ZX041">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.RuleTaskExecutionListener"></flowable:executionListener>
+      </extensionElements>
+    </businessRuleTask>
+    <serviceTask id="sid-02D3AD0B-8D45-45AB-B0C1-40509B8D529E" name="decision" flowable:class="cn.magfin.stratgy.delegate.CodeTranslateService">
+      <extensionElements>
+        <flowable:field name="decisionName">
+          <flowable:string><![CDATA[xj_sunstreaker_decision]]></flowable:string>
+        </flowable:field>
+      </extensionElements>
+    </serviceTask>
+    <sequenceFlow id="sid-C0912300-6BD7-43BD-A9D9-A9DDBE003C40" sourceRef="sid-368A0E84-D067-4B8B-A428-7BAB1037E878" targetRef="sid-02D3AD0B-8D45-45AB-B0C1-40509B8D529E"></sequenceFlow>
+    <scriptTask id="sid-1F507636-4CE7-46BC-9DFD-8726C732DD85" name="stop" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def risk_level= execution.getVariable("risk_level");
+
+if (risk_level == 5){
+execution.setVariable("desc", "/");
+execution.setVariable("segment_name", "/");
+execution.setVariable("segment_value", "/");
+execution.setVariable("strategy_branch", "/");
+execution.setVariable("out_strategyBranch", "fffff");
+}else{
+execution.setVariable("desc", "额度模型");
+execution.setVariable("segment_name", "quota_model");
+execution.setVariable("segment_value", "0X21");
+execution.setVariable("strategy_branch", "quota_model");
+execution.setVariable("out_strategyBranch", "00001,00003,00004");
+}]]></script>
+    </scriptTask>
+    <sequenceFlow id="sid-D6860888-426F-4970-9E85-3A2FCDFDFD9A" sourceRef="sid-02D3AD0B-8D45-45AB-B0C1-40509B8D529E" targetRef="sid-1F507636-4CE7-46BC-9DFD-8726C732DD85"></sequenceFlow>
+    <endEvent id="sid-182228FD-6E0D-4612-A66D-8D6DDBAA1A1D"></endEvent>
+    <sequenceFlow id="sid-794C62C8-BCD1-40B8-9B78-F3B339CA43A9" sourceRef="sid-1F507636-4CE7-46BC-9DFD-8726C732DD85" targetRef="sid-182228FD-6E0D-4612-A66D-8D6DDBAA1A1D"></sequenceFlow>
+    <scriptTask id="sid-BB4D6628-EE17-47C4-A5C2-AD4E2F59DA20" name="init" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def profit_end_month= execution.getVariable("profit_end_month");
+
+def template_no =
+execution.getVariable("template_no");
+
+execution.setVariable("can_credit",0)]]></script>
+    </scriptTask>
+    <scriptTask id="sid-F1F96D68-1A61-4109-B824-502CFD4F82EA" name="基础额度A" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def profit_end_month= execution.getVariable("profit_end_month");
+
+def this_year_net_profit = 
+execution.getVariable("this_year_net_profit");
+
+def last_year_net_profit = 
+execution.getVariable("last_year_net_profit");
+
+def before_last_year_net_profit = 
+execution.getVariable("before_last_year_net_profit");
+
+def weight_year_sale_amt=
+execution.getVariable("weight_year_sale_amt");
+
+def sale_end_month = 
+execution.getVariable("sale_end_month");
+
+def this_year_sale_amt = 
+execution.getVariable("this_year_sale_amt");
+
+def last_year_sale_amt = 
+execution.getVariable("last_year_sale_amt");
+
+def before_last_year_sale_amt = 
+execution.getVariable("before_last_year_sale_amt");
+
+
+def real_estate_net_worth = 
+execution.getVariable("real_estate_net_worth");
+
+def real_estate_prop = 
+execution.getVariable("real_estate_prop");
+
+def asset_debt_ratio = 
+execution.getVariable("asset_debt_ratio");
+
+def interest_daily_amt = 
+execution.getVariable("interest_daily_amt");
+
+//无法授信情况
+def can_credit = execution.getVariable("can_credit")
+
+
+
+//正常执行
+if(can_credit==0){
+	//计算净利润a
+	def a1 = 0
+	if (profit_end_month>=6){
+	  if(weight_year_sale_amt!=0 && this_year_net_profit/weight_year_sale_amt>0.6){
+		 this_year_net_profit=weight_year_sale_amt*0.6
+	  }
+	
+	  if(this_year_net_profit>=0){
+		 a1 = this_year_net_profit*0.7 
+	  }
+	}else{
+	  if(weight_year_sale_amt!=0 && last_year_net_profit/weight_year_sale_amt>0.6){
+		 last_year_net_profit=weight_year_sale_amt*0.6
+	  }
+	  if(last_year_net_profit>0){
+		 a1 = last_year_net_profit*0.7
+	  }
+	}
+	if (a1>200){
+	   a1=200
+	}
+
+	def a2=1
+	if(profit_end_month>=6 ){
+	   if(last_year_net_profit>0){
+		   def temp_a = this_year_net_profit/last_year_net_profit
+		   if(temp_a>2){
+			 a2=1.2
+		   }else if(1.5<temp_a && temp_a<=2){
+			 a2=1.35
+		   }else if(1.2<temp_a && temp_a<=1.5){
+			 a2=1.2
+		   }else if(0.8<temp_a && temp_a<=1.2){
+			 a2=1
+		   }else if(0.5<temp_a && temp_a<=0.8){
+			 a2=0.75
+		   }else{
+			 a2=0.5
+		   }
+	   }else{
+			a2=0.5
+	   }
+	   
+	}else{
+	   if(before_last_year_net_profit>0){
+		   def temp_a = last_year_net_profit/before_last_year_net_profit
+		   if(temp_a>2){
+			 a2=1.2
+		   }else if(1.5<temp_a && temp_a<=2){
+			 a2=1.35
+		   }else if(1.2<temp_a && temp_a<=1.5){
+			 a2=1.2
+		   }else if(0.8<temp_a && temp_a<=1.2){
+			 a2=1
+		   }else if(0.5<temp_a && temp_a<=0.8){
+			 a2=0.75
+		   }else{
+			 a2=0.5
+		   }
+	   }else{
+		a2=0.8
+	   }
+	}
+	def a = a1*a2
+	if (a > 200){
+		a=200
+	}
+	
+	//营业额b
+	def b1 = 0
+	if(0<=weight_year_sale_amt && weight_year_sale_amt<=500){
+		b1 = weight_year_sale_amt*0.05
+	}else if(500<weight_year_sale_amt && weight_year_sale_amt<=1000){
+		b1 = weight_year_sale_amt*0.05
+		if(b1>40){
+			b1=40
+		}
+	}else if(1000<weight_year_sale_amt && weight_year_sale_amt<=2000){
+		b1 = weight_year_sale_amt*0.04
+		if(b1>70){
+			b1=70
+		}
+	}else{
+		b1 = weight_year_sale_amt*0.035
+		if(b1>200){
+			b1=200
+		}
+	}
+	def b2=0
+	if(sale_end_month>=6){
+		if(last_year_sale_amt>0){
+			def temp_b = this_year_sale_amt/last_year_sale_amt
+			if(temp_b>2){
+			  b2=1.2
+			}else if(1.5<temp_b && temp_b<=2){
+			  b2=1.35
+			}else if(1.2<temp_b && temp_b<=1.5){
+			  b2=1.2
+			}else if(0.8<temp_b && temp_b<=1.2){
+			  b2=1
+			}else if(0.5<temp_b && temp_b<=0.8){
+			  b2=0.75
+			}else{
+			  b2=0.5
+			}
+		}else{
+			b2=0.3
+		}
+		
+	}else{
+		if(before_last_year_sale_amt>0){
+			def temp_b = last_year_sale_amt/before_last_year_sale_amt
+			if(temp_b>2){
+				b2=1.2
+		    }else if(1.5<temp_b && temp_b<=2){
+			    b2=1.35
+		    }else if(1.2<temp_b && temp_b<=1.5){
+				b2=1.2
+		    }else if(0.8<temp_b && temp_b<=1.2){
+				b2=1
+		    }else if(0.5<temp_b && temp_b<=0.8){
+				b2=0.75
+		    }else{
+				b2=0.5
+		    }
+		}else{
+			b2=0.8
+		}
+	}
+	def b = b1*b2
+	if(b>200){
+		b=200
+	}
+	
+	//不动产净值c
+	def c1 = 0
+	if(!real_estate_net_worth || real_estate_net_worth<=0){
+		c1=0
+	}else{
+		c1=real_estate_net_worth*0.3
+		if(c1>200){
+			c1=200
+		}
+	}
+	def c2 = 0
+	if(!real_estate_prop || real_estate_prop<0){
+		c2=0.7
+	}else if(0<=real_estate_prop && real_estate_prop<0.3){
+		c2=0.7
+	}else if(0.3<=real_estate_prop && real_estate_prop<=0.6){
+		c2=1
+	}else{
+		c2=1.2
+	}
+	def c3 = 0
+	if(0<=asset_debt_ratio && asset_debt_ratio<=0.3){
+		c3=1.5
+	}else if(0.3<asset_debt_ratio && asset_debt_ratio<=0.5){
+		c3=1.2
+	}else if(0.5<asset_debt_ratio && asset_debt_ratio<=0.7){
+		c3=0.8
+	}
+	def c=Math.min(c1*(0.5*c2+0.5*c3),200.0)
+	
+	def amt_1=0.35*a+0.3*b+0.35*c
+	
+	//流水日均调额系数d
+	if(!interest_daily_amt || interest_daily_amt==0){
+		d=0.5
+	}else if(3*interest_daily_amt>amt_1){
+		d=1.3
+	}else if(3*interest_daily_amt<=amt_1 && amt_1<5*interest_daily_amt){
+		d=1.1
+	}else if(5*interest_daily_amt<=amt_1 && amt_1<8*interest_daily_amt){
+		d=1
+	}else if(8*interest_daily_amt<=amt_1 && amt_1<10*interest_daily_amt){
+		d=0.8
+	}else{
+		d=0.7
+	}
+	
+	def A=Math.min(amt_1*d, 200.0)
+	execution.setVariable("A",A)
+	execution.setVariable("amt_1",amt_1)
+	execution.setVariable("d",d)
+	execution.setVariable("a1",a1)
+	execution.setVariable("a2",a2)
+	execution.setVariable("a",a)
+	execution.setVariable("b1",b1)
+	execution.setVariable("b2",b2)
+	execution.setVariable("b",b)
+	execution.setVariable("c1",c1)
+	execution.setVariable("c2",c2)
+	execution.setVariable("c3",c3)
+	execution.setVariable("c",c)
+}]]></script>
+    </scriptTask>
+    <sequenceFlow id="sid-D3F8F4A2-C598-4ABC-9E7C-82BC678ABE2B" sourceRef="sid-BB4D6628-EE17-47C4-A5C2-AD4E2F59DA20" targetRef="sid-F1F96D68-1A61-4109-B824-502CFD4F82EA"></sequenceFlow>
+    <scriptTask id="sid-354368C0-4E28-4860-97E0-64A101EF50E8" name="调额系数coef" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def unsettled_business_loan_org_avg=
+execution.getVariable("unsettled_business_loan_org_avg");
+
+def unsettled_business_loan_org_cnt=
+execution.getVariable("unsettled_business_loan_org_cnt");
+
+def unsettled_consume_loan_org_cnt=
+execution.getVariable("unsettled_consume_loan_org_cnt");
+
+def loan_credit_query_3month_cnt=
+execution.getVariable("loan_credit_query_3month_cnt");
+
+def total_credit_used_rate=
+execution.getVariable("total_credit_used_rate");
+
+def credit_overdrawn_min_payed_cnt=
+execution.getVariable("credit_overdrawn_min_payed_cnt");
+
+def main_business=
+execution.getVariable("main_business");
+
+def business_years=
+execution.getVariable("business_years");
+
+def owner_type=
+execution.getVariable("owner_type");
+
+def invest_amt=
+execution.getVariable("invest_amt");
+
+def invested_capital=
+execution.getVariable("invested_capital");
+
+def invest_bonus=
+execution.getVariable("invest_bonus");
+
+def this_year_net_profit=
+execution.getVariable("this_year_net_profit");
+
+def main_age=
+execution.getVariable("main_age");
+
+//无法授信
+def can_credit = execution.getVariable("can_credit")
+
+if(can_credit==0){
+	//s11
+	def s11=0
+	if(unsettled_business_loan_org_avg>80){
+		s11=30
+	}else if(unsettled_business_loan_org_avg>60 && unsettled_business_loan_org_avg<=80){
+		s11=25
+	}else if(unsettled_business_loan_org_avg>40 && unsettled_business_loan_org_avg<=60){
+		s11=15
+	}else if(unsettled_business_loan_org_avg>=20 && unsettled_business_loan_org_avg<=40){
+		s11=8
+	}else{
+		s11=0
+	}
+	//s12
+	def s12=0
+	if(unsettled_business_loan_org_cnt>=0 && unsettled_business_loan_org_cnt<=2){
+		s12=20
+	}else if(unsettled_business_loan_org_cnt>=3 && unsettled_business_loan_org_cnt<=4){
+		s12=15
+	}else if(unsettled_business_loan_org_cnt>=5 && unsettled_business_loan_org_cnt<=6){
+		s12=5
+	}
+	//s13
+	def s13=0
+	if(unsettled_consume_loan_org_cnt>=0 && unsettled_consume_loan_org_cnt<=1){
+		s13=10
+	}else if(unsettled_consume_loan_org_cnt>=2 && unsettled_consume_loan_org_cnt<=3){
+		s13=8
+	}else if(unsettled_consume_loan_org_cnt>=4 && unsettled_consume_loan_org_cnt<=5){
+		s13=4
+	}
+
+	def s1=s11+s12+s13
+
+	//s31
+	def s31=0
+	if(loan_credit_query_3month_cnt<3){
+		s31=20
+	}else if(loan_credit_query_3month_cnt>=3 && loan_credit_query_3month_cnt<=4){
+		s31=10
+	}
+	//s32
+	def s32=0
+	if(total_credit_used_rate<=0.5){
+		s32=10
+	}else if(total_credit_used_rate>0.5 && total_credit_used_rate<0.7){
+		s32=5
+	}else{
+		s32=0
+	}
+	//s33
+	def s33=0
+	if(credit_overdrawn_min_payed_cnt==0){
+		s33=10
+	}else if(credit_overdrawn_min_payed_cnt>0 && credit_overdrawn_min_payed_cnt<2){
+		s33=5
+	}
+
+	def s3=s31+s32+s33
+	def s=s1+s3
+	
+	//征信系数t
+	def t=1
+	if(s>=90 && s<=100){
+		t=1.1
+	}else if(s>=80 && s<90){
+		t=1.05
+	}else if(s>=70 && s<80){
+		t=1
+	}else if(s>=60 && s<70){
+		t=0.9
+	}else if(s>=50 && s<60){
+		t=0.75
+	}else if(s>=40 && s<50){
+		t=0.6
+	}else if(s>=30 && s<40){
+		t=0.5
+	}else if(s>=20 && s<30){
+		t=0.4
+	}else{
+		t=0.3
+	}
+
+	//经营系数L
+	//a2a
+	def a2a=1
+	if(!main_business){
+		a2a=1
+	}else{
+		//截取二类行业代码
+	def main_business_2=main_business.substring(1,3)
+	def main_business_2_list_1=["33","34","35","36"]
+	def main_business_2_list_2=["50","1","41","13","30","54","14","49"]
+	def main_business_2_list_3=["17","3","62","18","21","72"]
+	def main_business_2_list_4=["26","29","47","70","83"]
+	if(main_business_2 in main_business_2_list_1){
+		a2a=1.1
+	}else if(main_business_2 in main_business_2_list_2){
+		a2a=1
+	}else if(main_business_2 in main_business_2_list_3){
+		a2a=0.8
+	}else if(main_business_2 in main_business_2_list_4){
+		a2a=0.7
+	}
+	//截取三类行业代码
+	def main_business_3=main_business.substring(1,4)
+	def main_business_3_list_1=["516","512","517","521","522","511"]
+	def main_business_3_list_2=["519","518","528","524"]
+	def main_business_3_list_3=["514"]
+	def main_business_3_list_4=["513","515","523","529","527","525","526"]
+	if(main_business_3 in main_business_3_list_1){
+		a2a=1.1
+	}else if(main_business_3 in main_business_3_list_2){
+		a2a=1
+	}else if(main_business_3 in main_business_3_list_3){
+		a2a=0.9
+	}else if(main_business_3 in main_business_3_list_4){
+		a2a=0.8
+	}
+	}
+	
+	//a2b
+	def a2b=1
+	if(business_years>1 && business_years<=2){
+		a2b=0.85
+	}else if(business_years>2 && business_years<=3){
+		a2b=1
+	}else if(business_years>3 && business_years<=5){
+		a2b=1.1
+	}else if(business_years>5 && business_years<=10){
+		a2b=1.2
+	}else if(business_years>10){
+		a2b=1.1
+	}
+	//a2c
+	def a2c=0
+	if(owner_type=="自有"){
+		a2c=1
+	}else if(owner_type=="租赁" || !owner_type){
+		a2c=0.8
+	}
+	
+	def a2=0.4*a2a+0.3*a2b+0.3*a2c
+	
+	//a3
+	def a3=0
+	if(invest_amt==0){
+		a3=1
+	}else{
+		if(invested_capital==0 && invest_bonus==0){
+			a3=1
+		}
+		if(invested_capital==0 && invest_bonus>0){
+			if(invest_bonus<20){
+				a3=1
+			}else if(invest_bonus>=20 && invest_bonus<50){
+				a3=1.05
+			}else if(invest_bonus>=50 && invest_bonus<80){
+				a3=1.1
+			}else if(invest_bonus>=80 && invest_bonus<120){
+				a3=1.15
+			}else{
+				a3=1.2
+			}
+		}
+		if(invested_capital>0){
+			if(this_year_net_profit>0){
+				if(invested_capital<=0.5*this_year_net_profit){
+					a3=0.9
+				}else if(invested_capital<=0.7*this_year_net_profit && invested_capital>0.5*this_year_net_profit){
+					a3=0.85
+				}else if(invested_capital<=this_year_net_profit && invested_capital>0.7*this_year_net_profit){
+					a3=0.8
+				}else if(invested_capital<=2*this_year_net_profit && invested_capital>this_year_net_profit){
+					a3=0.7
+				}else{
+					a3=0.5
+				}
+			}else{
+				a3=0.5
+			}
+		}
+	}
+	
+	def L=0.6*a2+0.4*a3
+	
+	//借款人年龄m
+	def m=1
+	if(main_age>18 && main_age<=24){
+		m=0.7
+	}else if(main_age>24 && main_age<=30){
+		m=1
+	}else if(main_age>30 && main_age<=45){
+		m=1.2
+	}else if(main_age>45 && main_age<=55){
+		m=1.1
+	}else if(main_age>55 && main_age<=65){
+		m=0.8
+	}
+	
+	def coef=0.5*t+0.25*L+0.25*m
+	execution.setVariable("coef",coef)
+	execution.setVariable("s11",s11)
+	execution.setVariable("s12",s12)
+	execution.setVariable("s13",s13)
+	execution.setVariable("s31",s31)
+	execution.setVariable("s32",s32)
+	execution.setVariable("s33",s33)
+	execution.setVariable("s",s)
+	execution.setVariable("t",t)
+	execution.setVariable("a2a",a2a)
+	execution.setVariable("a2b",a2b)
+	execution.setVariable("a2c",a2c)
+	execution.setVariable("a3",a3)
+	execution.setVariable("L",L)
+	execution.setVariable("m",m)
+    execution.setVariable("final_score",s)
+}]]></script>
+    </scriptTask>
+    <scriptTask id="sid-DEE9E7EC-8403-4B87-9F54-58B102E19B39" name="资产负债综合B" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def A=
+execution.getVariable("A");
+
+def coef=
+execution.getVariable("coef");
+
+def net_asset_amt=
+execution.getVariable("net_asset_amt");
+
+//无法授信
+def can_credit = execution.getVariable("can_credit")
+
+if(can_credit==0){
+	//amt_2
+	def amt_2=0
+	if(A*coef<=30){
+		amt_2=Math.min(net_asset_amt*0.35,A*coef)
+	}else{
+		amt_2=Math.min(net_asset_amt*0.3,A*coef)
+	}
+	
+	//B
+	def B=Math.min(amt_2,200)
+	execution.setVariable("B",B)
+}]]></script>
+    </scriptTask>
+    <scriptTask id="sid-94133B53-A616-415A-93D8-F3180F1BBB60" name="信用风险D" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def B=
+execution.getVariable("B");
+
+def s=
+execution.getVariable("s");
+
+//k
+def k=1
+
+
+def D=Math.min(B*k,200)
+execution.setVariable("D",D)]]></script>
+    </scriptTask>
+    <scriptTask id="sid-EDFE2354-60E4-4B32-B10B-53E5A7DC4996" name="初步额度E" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def D=
+execution.getVariable("D");
+
+def regular_customer=
+execution.getVariable("regular_customer");
+
+def loan_non_mortage_car_balance=
+execution.getVariable("loan_non_mortage_car_balance");
+
+def fixed_term_deposit_balance=
+execution.getVariable("fixed_term_deposit_balance");
+
+def m=1
+if(regular_customer==1){
+	if(!crm_client_rating){
+		m=1
+	}else if(crm_client_rating=="钻石客户"){
+		m=1.2
+	}else if(crm_client_rating=="白金客户"){
+		m=1.15
+	}else if(crm_client_rating=="黄金客户"){
+		m=1.1
+	}else if(crm_client_rating=="三星客户"){
+		m=1.05
+	}else if(crm_client_rating=="二星客户"){
+		m=1
+	}else if(crm_client_rating=="一星客户"){
+		m=1
+	}
+}else{
+	m=1
+}
+
+//e2
+def e2=Math.min(fixed_term_deposit_balance*0.1,10.0)
+def e1=loan_non_mortage_car_balance
+def p= e2-e1
+
+def E=Math.min(D*m+p,200.0)
+execution.setVariable("E",E)]]></script>
+    </scriptTask>
+    <scriptTask id="sid-7A66A20C-EB11-485B-90C9-ACE7F4F493FC" name="最终额度G" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def E=
+execution.getVariable("E");
+
+def ff=
+execution.getVariable("ff");
+
+def G=Math.round(Math.min(E+E*ff,200.0))
+
+execution.setVariable("final_limit",G)]]></script>
+    </scriptTask>
+    <endEvent id="sid-7F78AE5C-DC50-4EA5-84F1-21A3B1911077"></endEvent>
+    <exclusiveGateway id="sid-E3072D6A-345E-4AE4-8A2A-4AE544CD8FC7"></exclusiveGateway>
+    <sequenceFlow id="sid-D988ECF7-E94D-4409-86A5-DD38B2605426" sourceRef="sid-F1F96D68-1A61-4109-B824-502CFD4F82EA" targetRef="sid-E3072D6A-345E-4AE4-8A2A-4AE544CD8FC7"></sequenceFlow>
+    <sequenceFlow id="sid-50F5F3B8-9B1A-440A-B54E-BE99C6472D81" sourceRef="sid-E3072D6A-345E-4AE4-8A2A-4AE544CD8FC7" targetRef="sid-354368C0-4E28-4860-97E0-64A101EF50E8">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${can_credit==0}]]></conditionExpression>
+    </sequenceFlow>
+    <exclusiveGateway id="sid-F77F8714-D54F-4443-8C78-546C836DCC12"></exclusiveGateway>
+    <sequenceFlow id="sid-43353206-13DC-4023-8F50-A1B20AC02FE3" sourceRef="sid-354368C0-4E28-4860-97E0-64A101EF50E8" targetRef="sid-F77F8714-D54F-4443-8C78-546C836DCC12"></sequenceFlow>
+    <endEvent id="sid-B2E0BAE8-5CA8-48A8-95A6-575EAAD666AD"></endEvent>
+    <sequenceFlow id="sid-BDDFC25F-956B-4BDD-B414-CCEBCD971797" sourceRef="sid-F77F8714-D54F-4443-8C78-546C836DCC12" targetRef="sid-DEE9E7EC-8403-4B87-9F54-58B102E19B39">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${can_credit==0}]]></conditionExpression>
+    </sequenceFlow>
+    <exclusiveGateway id="sid-97ABD2A1-F480-4217-8102-392E2EE28547"></exclusiveGateway>
+    <sequenceFlow id="sid-D84B7CF8-204F-44B9-A84B-012B23CC94AF" sourceRef="sid-DEE9E7EC-8403-4B87-9F54-58B102E19B39" targetRef="sid-97ABD2A1-F480-4217-8102-392E2EE28547"></sequenceFlow>
+    <endEvent id="sid-5AA437AD-3CFE-4306-B268-D3A4AC572C64"></endEvent>
+    <sequenceFlow id="sid-295C754F-841A-449F-AB4B-E7383CE250BF" sourceRef="sid-F77F8714-D54F-4443-8C78-546C836DCC12" targetRef="sid-B2E0BAE8-5CA8-48A8-95A6-575EAAD666AD">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${can_credit==1}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-2AD4917E-293C-4C66-B3BE-4892077EC054" sourceRef="sid-97ABD2A1-F480-4217-8102-392E2EE28547" targetRef="sid-5AA437AD-3CFE-4306-B268-D3A4AC572C64">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${can_credit==1}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-F92E9DC2-F10C-4C28-B8ED-A71C2018165B" sourceRef="sid-97ABD2A1-F480-4217-8102-392E2EE28547" targetRef="sid-94133B53-A616-415A-93D8-F3180F1BBB60">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${can_credit==0}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-7F578E17-C0A9-4B26-9B99-50197E2918B0" sourceRef="sid-E3072D6A-345E-4AE4-8A2A-4AE544CD8FC7" targetRef="sid-7F78AE5C-DC50-4EA5-84F1-21A3B1911077">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${can_credit==1}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-42A93E99-ED72-48DA-9007-FA0ADFBA9D2B" sourceRef="sid-DC4EA56F-55C1-415D-84B3-FCCB8DDCF0BE" targetRef="sid-368A0E84-D067-4B8B-A428-7BAB1037E878">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${segment_name=='rules_intercept'}]]></conditionExpression>
+    </sequenceFlow>
+    <businessRuleTask id="sid-57E00FED-9E2D-4987-9DFB-02E1FEAB815D" name="贸易行业交叉验证" flowable:ruleVariablesInput="${inputVar},${outputVar},${varRepo},${codeRepo}" flowable:rules="JXMY001,JXMY002,JXMY004,JXMY005,JXMY006,JXMY007,JXMY008,JXMY009,JXMY010,JXMY011,JXMY012,JXMY013,JXMY014,JXMY015,JXTY001,JXTY002,JXTY003,JD003,JD005,JD008">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.RuleTaskExecutionListener"></flowable:executionListener>
+      </extensionElements>
+    </businessRuleTask>
+    <businessRuleTask id="sid-0623A94F-061E-41BE-8C20-5E0A97EE4102" name="工程行业交叉验证" flowable:ruleVariablesInput="${inputVar},${outputVar},${varRepo},${codeRepo}" flowable:rules="JXGC001,JXGC002,JXGC003,JXGC004,JXGC005,JXGC006,JXGC007,JXGC008,JXGC009,JXGC010,JXGC011,JXGC012,JXTY001,JXTY002,JXTY003,JD003,JD005,JD008">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.RuleTaskExecutionListener"></flowable:executionListener>
+      </extensionElements>
+    </businessRuleTask>
+    <businessRuleTask id="sid-A29D502E-1EA6-4736-A1A7-A7BE9EA255F5" name="服务行业交叉验证" flowable:ruleVariablesInput="${inputVar},${outputVar},${varRepo},${codeRepo}" flowable:rules="JXFW001,JXFW002,JXFW003,JXFW005,JXFW006,JXFW007,JXFW008,JXFW009,JXFW010,JXFW011,JXFW012,JXFW013,JXFW014,JXTY001,JXTY002,JXTY003,JD003,JD005,JD008">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.RuleTaskExecutionListener"></flowable:executionListener>
+      </extensionElements>
+    </businessRuleTask>
+    <businessRuleTask id="sid-17CB1AAD-2776-4532-8D0F-1706135AB4F0" name="制造行业交叉验证" flowable:ruleVariablesInput="${inputVar},${outputVar},${varRepo},${codeRepo}" flowable:rules="JXSZ001,JXSZ002,JXSZ003,JXSZ005,JXSZ006,JXSZ007,JXSZ008,JXSZ009,JXSZ010,JXSZ011,JXSZ012,JXSZ013,JXSZ014,JXSZ015,JXSZ016,JXSZ017,JXSZ018,JXSZ019,JXSZ020,JXTY001,JXTY002,JXTY003,JD003,JD005,JD008">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.RuleTaskExecutionListener"></flowable:executionListener>
+      </extensionElements>
+    </businessRuleTask>
+    <sequenceFlow id="sid-C9FC3490-DC2D-42EB-A63A-F15B517C2B34" sourceRef="sid-7A66A20C-EB11-485B-90C9-ACE7F4F493FC" targetRef="sid-A29D502E-1EA6-4736-A1A7-A7BE9EA255F5">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${template_no=="T_SERVICE"}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-3A2004FF-A505-4D99-ACAB-8B4A16988B72" sourceRef="sid-7A66A20C-EB11-485B-90C9-ACE7F4F493FC" targetRef="sid-17CB1AAD-2776-4532-8D0F-1706135AB4F0">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${template_no=="T_MANUFACTURE"}]]></conditionExpression>
+    </sequenceFlow>
+    <serviceTask id="sid-7B816EAF-1C0D-4EC2-9395-AAB308874A0B" name="cross_decision" flowable:class="cn.magfin.stratgy.delegate.CodeTranslateService">
+      <extensionElements>
+        <flowable:field name="decisionName">
+          <flowable:string><![CDATA[xj_sunstreaker_decision_yellow]]></flowable:string>
+        </flowable:field>
+      </extensionElements>
+    </serviceTask>
+    <sequenceFlow id="sid-C4134471-FBB5-4820-84E4-898D2701D03F" sourceRef="sid-57E00FED-9E2D-4987-9DFB-02E1FEAB815D" targetRef="sid-7B816EAF-1C0D-4EC2-9395-AAB308874A0B"></sequenceFlow>
+    <sequenceFlow id="sid-48B4320D-292E-40BF-957B-066968509010" sourceRef="sid-0623A94F-061E-41BE-8C20-5E0A97EE4102" targetRef="sid-7B816EAF-1C0D-4EC2-9395-AAB308874A0B"></sequenceFlow>
+    <sequenceFlow id="sid-6F7FD4D1-AE73-46EF-A1FA-23057EBDD67F" sourceRef="sid-A29D502E-1EA6-4736-A1A7-A7BE9EA255F5" targetRef="sid-7B816EAF-1C0D-4EC2-9395-AAB308874A0B"></sequenceFlow>
+    <sequenceFlow id="sid-C553ED9E-BB5D-42C6-BE69-8FC0E5743C86" sourceRef="sid-17CB1AAD-2776-4532-8D0F-1706135AB4F0" targetRef="sid-7B816EAF-1C0D-4EC2-9395-AAB308874A0B"></sequenceFlow>
+    <endEvent id="sid-C47CB9BC-1B13-4B00-ACD1-D14514AE71F1"></endEvent>
+    <scriptTask id="sid-C6B86A01-72AE-40B1-AA77-EFFA3A5280C0" name="担保人增信系数ff" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def guar_is_join_model_T1=
+execution.getVariable("guar_is_join_model_T1");
+
+def guar_is_join_model_T2=
+execution.getVariable("guar_is_join_model_T2");
+
+def guar_is_join_model_T3=
+execution.getVariable("guar_is_join_model_T3");
+
+def E = execution.getVariable("E");
+
+def ff=0
+
+if(guar_is_join_model_T1==1){
+	def guar_type_T1 = execution.getVariable("guar_type_T1");
+	if (guar_type_T1=="是"){
+		def guar_last_year_net_profit_T1 = execution.getVariable("guar_last_year_net_profit_T1");
+		def guar_real_estate_net_worth_T1 = execution.getVariable("guar_real_estate_net_worth_T1");
+		def guar_interest_daily_amt_T1 = execution.getVariable("guar_interest_daily_amt_T1");
+		def guar_age_T1 = execution.getVariable("guar_age_T1");
+		def guar_unsettled_business_loan_org_avg_T1 = execution.getVariable("guar_unsettled_business_loan_org_avg_T1");
+		def guar_unsettled_business_loan_org_cnt_T1 = execution.getVariable("guar_unsettled_business_loan_org_cnt_T1");
+		def guar_unsettled_consume_loan_org_cnt_T1 = execution.getVariable("guar_unsettled_consume_loan_org_cnt_T1");
+		def guar_loan_credit_query_3month_cnt_T1 = execution.getVariable("guar_loan_credit_query_3month_cnt_T1");
+		def guar_total_credit_used_rate_T1 = execution.getVariable("guar_total_credit_used_rate_T1");
+		def guar_credit_overdrawn_min_payed_cnt_T1 = execution.getVariable("guar_credit_overdrawn_min_payed_cnt_T1");
+		
+		def a1=0
+		if(guar_last_year_net_profit_T1>0 & guar_last_year_net_profit_T1<=0.5*E){
+			a1=0.1
+		}else if(guar_last_year_net_profit_T1>0.5*E & guar_last_year_net_profit_T1<=E){
+			a1=0.3
+		}else if(guar_last_year_net_profit_T1>E & guar_last_year_net_profit_T1<=1.5*E){
+			a1=0.4
+		}else if(guar_last_year_net_profit_T1>1.5*E){
+			a1=0.5
+		}
+		
+		
+		def coef_a = a1
+		
+		def coef_b = 0
+		if(guar_real_estate_net_worth_T1>0 & guar_real_estate_net_worth_T1<=0.75*E){
+			coef_b=0.1
+		}else if(guar_real_estate_net_worth_T1>0.75*E & guar_real_estate_net_worth_T1<=E){
+			coef_b=0.3
+		}else if(guar_real_estate_net_worth_T1>E & guar_real_estate_net_worth_T1<=1.5*E){
+			coef_b=0.4
+		}else if(guar_real_estate_net_worth_T1>1.5*E){
+			coef_b=0.5
+		}
+		
+		def coef_h=0
+		if(5*guar_interest_daily_amt_T1>E){
+			coef_h=0.5
+		}else if(5*guar_interest_daily_amt_T1<=E & 8*guar_interest_daily_amt_T1>E){
+			coef_h=0.4
+		}else if(8*guar_interest_daily_amt_T1<=E & 10*guar_interest_daily_amt_T1>E){
+			coef_h=0.2
+		}else if(10*guar_interest_daily_amt_T1<=E & 15*guar_interest_daily_amt_T1>=E){
+			coef_h=0.1
+		}
+		
+		def coef_m=0
+		if(guar_age_T1>24 & guar_age_T1<=30){
+			coef_m=0.3
+		}else if(guar_age_T1>30 & guar_age_T1<=55){
+			coef_m=0.5
+		}else if(guar_age_T1>55 & guar_age_T1<=60){
+			coef_m=0.2
+		}
+		
+		def s11=0
+		if(guar_unsettled_business_loan_org_avg_T1>80){
+			s11=30
+		}else if(guar_unsettled_business_loan_org_avg_T1>60 & guar_unsettled_business_loan_org_avg_T1<=80){
+			s11=25
+		}else if(guar_unsettled_business_loan_org_avg_T1>40 & guar_unsettled_business_loan_org_avg_T1<=60){
+			s11=15
+		}else if(guar_unsettled_business_loan_org_avg_T1>20 & guar_unsettled_business_loan_org_avg_T1<=40){
+			s11=8
+		}
+		
+		def s12=0
+		if(guar_unsettled_business_loan_org_cnt_T1>1 & guar_unsettled_business_loan_org_cnt_T1<=2){
+			s12=20
+		}else if(guar_unsettled_business_loan_org_cnt_T1>3 & guar_unsettled_business_loan_org_cnt_T1<=4){
+			s12=15
+		}else if(guar_unsettled_business_loan_org_cnt_T1>5 & guar_unsettled_business_loan_org_cnt_T1<=6){
+			s12=5
+		}
+		
+		def s13=0
+		if(guar_unsettled_consume_loan_org_cnt_T1>0 & guar_unsettled_consume_loan_org_cnt_T1<=1){
+			s13=10
+		}else if(guar_unsettled_consume_loan_org_cnt_T1>2 & guar_unsettled_consume_loan_org_cnt_T1<=3){
+			s13=8
+		}else if(guar_unsettled_consume_loan_org_cnt_T1>4 & guar_unsettled_consume_loan_org_cnt_T1<=5){
+			s13=4
+		}
+		
+		def s1=s11+s12+s13
+		
+		def s31=0
+		if(guar_loan_credit_query_3month_cnt_T1<3){
+			s31=20
+		}else if(guar_loan_credit_query_3month_cnt_T1>=3 & guar_loan_credit_query_3month_cnt_T1<=4){
+			s31=10
+		}
+		
+		def s32=0
+		if(guar_total_credit_used_rate_T1<=0.5){
+			s32=10
+		}else if(guar_total_credit_used_rate_T1>0.5 & guar_total_credit_used_rate_T1<0.7){
+			s32=5
+		}
+		
+		def s33=0
+		if (guar_credit_overdrawn_min_payed_cnt_T1==0){
+			s33=10
+		}else if(guar_credit_overdrawn_min_payed_cnt_T1<=2 & guar_credit_overdrawn_min_payed_cnt_T1>0){
+			s33=5
+		}
+		def s3=s31 + s32 + s33
+		
+		def s=s1+s3
+		
+		//征信系数t
+		def t=1
+		if(s>=90 && s<=100){
+			t=1.1
+		}else if(s>=80 && s<=90){
+			t=1.05
+		}else if(s>=70 && s<=80){
+			t=1
+		}else if(s>=60 && s<=70){
+			t=0.9
+		}else if(s>=50 && s<=60){
+			t=0.75
+		}else if(s>=40 && s<=50){
+			t=0.6
+		}else if(s>=30 && s<=40){
+			t=0.5
+		}else if(s>=20 && s<=30){
+			t=0.4
+		}else{
+			t=0.3
+		}
+		
+		def coef_t = t
+		
+		ff = ff + 0.2*coef_a + 0.3*coef_b + 0.2*coef_h+0.1*coef_m+0.2*coef_t
+		execution.setVariable("ff_T1",0.2*coef_a + 0.3*coef_b + 0.2*coef_h+0.1*coef_m+0.2*coef_t)
+		
+	}else{
+		def guar_real_estate_net_worth_T1 = execution.getVariable("guar_real_estate_net_worth_T1");
+		def guar_work_type_T1 = execution.getVariable("guar_work_type_T1");
+		def guar_age_T1 = execution.getVariable("guar_age_T1");
+		def guar_house_loan_T1 = execution.getVariable("guar_house_loan_T1");
+		def guar_unsettled_loan_org_cnt_T1 = execution.getVariable("guar_unsettled_loan_org_cnt_T1");
+		def guar_loan_credit_query_3month_cnt_T1 = execution.getVariable("guar_loan_credit_query_3month_cnt_T1");
+		def guar_total_credit_used_rate_T1 = execution.getVariable("guar_total_credit_used_rate_T1");
+		def guar_credit_overdrawn_min_payed_cnt_T1 = execution.getVariable("guar_credit_overdrawn_min_payed_cnt_T1");
+		def guar_annual_income_T1 = execution.getVariable("guar_annual_income_T1");
+		
+		if(guar_real_estate_net_worth_T1>0){
+			def coef_a=0
+			if(guar_real_estate_net_worth<=0.5*E){
+				coef_a=0.1
+			}else if(guar_real_estate_net_worth>0.5*E & guar_real_estate_net_worth<E){
+				coef_a=0.3
+			}else if(guar_real_estate_net_worth>E & guar_real_estate_net_worth<2*E){
+				coef_a=0.4
+			}else if(guar_real_estate_net_worth>2*E){
+				coef_a=0.5
+			}
+			
+			def coef_w=0
+			if(guar_work_type_T1 in ["公务员","事业单位","国企"]){
+				coef_w=0.5
+			}else {
+				def z1=0
+				if(guar_work_type_T1=="上市公司"){
+					z1=0.4
+				}else{
+					z1=0.3
+				}
+				def z2=0.5
+				if(guar_annual_income_T1/E>=1){
+					z2=1
+				}else if(guar_annual_income_T1>0.5 & guar_annual_income_T1<1){
+					z2=0.8
+				}else if(guar_annual_income_T1>0.3 & guar_annual_income_T1<=0.5){
+					z2=0.7
+				}
+				coef_w=z1*z2
+			}
+			
+			def coef_m=0
+			if(guar_age_T1>24 & guar_age_T1<=30){
+				coef_m=0.3
+			}else if(guar_age_T1>30 & guar_age_T1<=55){
+				coef_m=0.5
+			}else if(guar_age_T1>55 & guar_age_T1<=60){
+				coef_m=0.2
+			}
+			
+			def s11=0
+			if(guar_house_loan_T1>105){
+				s11=30
+			}else if(guar_house_loan_T1>80 & guar_house_loan_T1<=105){
+				s11=25
+			}else if(guar_house_loan_T1>40 & guar_house_loan_T1<=80){
+				s11=15
+			}else if(guar_house_loan_T1>=20 & guar_house_loan_T1<=40){
+				s11=8
+			}else if(guar_house_loan_T1<20){
+				s11=5
+			}
+			
+			def s12=0
+			if(guar_unsettled_loan_org_cnt_T1>1 & guar_unsettled_loan_org_cnt_T1<=2){
+				s12=30
+			}else if(guar_unsettled_loan_org_cnt_T1>=3 & guar_unsettled_loan_org_cnt_T1<=4){
+				s12=20
+			}else if(guar_unsettled_loan_org_cnt_T1>=5 & guar_unsettled_loan_org_cnt_T1<=6){
+				s12=5
+			}
+			
+			def s1=s11+s12
+			
+			def s31=0
+			if(guar_loan_credit_query_3month_cnt_T1<3){
+				s31=20
+			}else if(guar_loan_credit_query_3month_cnt_T1>=3 & guar_loan_credit_query_3month_cnt_T1<=4){
+				s31=10
+			}
+			
+			def s32=0
+			if(guar_total_credit_used_rate_T1<=0.5){
+				s32=10
+			}else if(guar_total_credit_used_rate_T1>0.5 & guar_total_credit_used_rate_T1<0.7){
+				s32=5
+			}
+			
+			def s33=0
+			if (guar_credit_overdrawn_min_payed_cnt_T1==0){
+				s33=10
+			}else if(guar_credit_overdrawn_min_payed_cnt_T1<=2 & guar_credit_overdrawn_min_payed_cnt_T1>0){
+				s33=5
+			}
+			def s3=s31 + s32 + s33
+			
+			def s=s1+s3
+			
+			//征信系数t
+			def t=1
+			if(s>=90 && s<=100){
+				t=1.1
+			}else if(s>=80 && s<=90){
+				t=1.05
+			}else if(s>=70 && s<=80){
+				t=1
+			}else if(s>=60 && s<=70){
+				t=0.9
+			}else if(s>=50 && s<=60){
+				t=0.75
+			}else if(s>=40 && s<=50){
+				t=0.6
+			}else if(s>=30 && s<=40){
+				t=0.5
+			}else if(s>=20 && s<=30){
+				t=0.4
+			}else{
+				t=0.3
+			}
+			
+			def coef_t = t
+			
+			ff=ff+(0.35*coef_a + 0.25*coef_w+0.15*coef_m+0.25*coef_t)*0.8
+			execution.setVariable("ff_T1",(0.35*coef_a + 0.25*coef_w+0.15*coef_m+0.25*coef_t)*0.8)
+		}
+		
+	}
+}
+
+if(guar_is_join_model_T2==1){
+	def guar_type_T2 = execution.getVariable("guar_type_T2");
+	if (guar_type_T2=="是"){
+		def guar_last_year_net_profit_T2 = execution.getVariable("guar_last_year_net_profit_T2");
+		def guar_real_estate_net_worth_T2 = execution.getVariable("guar_real_estate_net_worth_T2");
+		def guar_interest_daily_amt_T2 = execution.getVariable("guar_interest_daily_amt_T2");
+		def guar_age_T2 = execution.getVariable("guar_age_T2");
+		def guar_unsettled_business_loan_org_avg_T2 = execution.getVariable("guar_unsettled_business_loan_org_avg_T2");
+		def guar_unsettled_business_loan_org_cnt_T2 = execution.getVariable("guar_unsettled_business_loan_org_cnt_T2");
+		def guar_unsettled_consume_loan_org_cnt_T2 = execution.getVariable("guar_unsettled_consume_loan_org_cnt_T2");
+		def guar_loan_credit_query_3month_cnt_T2 = execution.getVariable("guar_loan_credit_query_3month_cnt_T2");
+		def guar_total_credit_used_rate_T2 = execution.getVariable("guar_total_credit_used_rate_T2");
+		def guar_credit_overdrawn_min_payed_cnt_T2 = execution.getVariable("guar_credit_overdrawn_min_payed_cnt_T2");
+		
+		def a1=0
+		if(guar_last_year_net_profit_T2>0 & guar_last_year_net_profit_T2<=0.5*E){
+			a1=0.1
+		}else if(guar_last_year_net_profit_T2>0.5*E & guar_last_year_net_profit_T2<=E){
+			a1=0.3
+		}else if(guar_last_year_net_profit_T2>E & guar_last_year_net_profit_T2<=1.5*E){
+			a1=0.4
+		}else if(guar_last_year_net_profit_T2>1.5*E){
+			a1=0.5
+		}
+		
+
+		
+		def coef_a = a1
+		
+		def coef_b = 0
+		if(guar_real_estate_net_worth_T2>0 & guar_real_estate_net_worth_T2<=0.75*E){
+			coef_b=0.1
+		}else if(guar_real_estate_net_worth_T2>0.75*E & guar_real_estate_net_worth_T2<=E){
+			coef_b=0.3
+		}else if(guar_real_estate_net_worth_T2>E & guar_real_estate_net_worth_T2<=1.5*E){
+			coef_b=0.4
+		}else if(guar_real_estate_net_worth_T2>1.5*E){
+			coef_b=0.5
+		}
+		
+		def coef_h=0
+		if(5*guar_interest_daily_amt_T2>E){
+			coef_h=0.5
+		}else if(5*guar_interest_daily_amt_T2<=E & 8*guar_interest_daily_amt_T2>E){
+			coef_h=0.4
+		}else if(8*guar_interest_daily_amt_T2<=E & 10*guar_interest_daily_amt_T2>E){
+			coef_h=0.2
+		}else if(10*guar_interest_daily_amt_T2<=E & 15*guar_interest_daily_amt_T2>=E){
+			coef_h=0.1
+		}
+		
+		def coef_m=0
+		if(guar_age_T2>24 & guar_age_T2<=30){
+			coef_m=0.3
+		}else if(guar_age_T2>30 & guar_age_T2<=55){
+			coef_m=0.5
+		}else if(guar_age_T2>55 & guar_age_T2<=60){
+			coef_m=0.2
+		}
+		
+		def s11=0
+		if(guar_unsettled_business_loan_org_avg_T2>80){
+			s11=30
+		}else if(guar_unsettled_business_loan_org_avg_T2>60 & guar_unsettled_business_loan_org_avg_T2<=80){
+			s11=25
+		}else if(guar_unsettled_business_loan_org_avg_T2>40 & guar_unsettled_business_loan_org_avg_T2<=60){
+			s11=15
+		}else if(guar_unsettled_business_loan_org_avg_T2>20 & guar_unsettled_business_loan_org_avg_T2<=40){
+			s11=8
+		}
+		
+		def s12=0
+		if(guar_unsettled_business_loan_org_cnt_T2>1 & guar_unsettled_business_loan_org_cnt_T2<=2){
+			s12=20
+		}else if(guar_unsettled_business_loan_org_cnt_T2>3 & guar_unsettled_business_loan_org_cnt_T2<=4){
+			s12=15
+		}else if(guar_unsettled_business_loan_org_cnt_T2>5 & guar_unsettled_business_loan_org_cnt_T2<=6){
+			s12=5
+		}
+		
+		def s13=0
+		if(guar_unsettled_consume_loan_org_cnt_T2>0 & guar_unsettled_consume_loan_org_cnt_T2<=1){
+			s13=10
+		}else if(guar_unsettled_consume_loan_org_cnt_T2>2 & guar_unsettled_consume_loan_org_cnt_T2<=3){
+			s13=8
+		}else if(guar_unsettled_consume_loan_org_cnt_T2>4 & guar_unsettled_consume_loan_org_cnt_T2<=5){
+			s13=4
+		}
+		
+		def s1=s11+s12+s13
+		
+		def s31=0
+		if(guar_loan_credit_query_3month_cnt_T2<3){
+			s31=20
+		}else if(guar_loan_credit_query_3month_cnt_T2>=3 & guar_loan_credit_query_3month_cnt_T2<=4){
+			s31=10
+		}
+		
+		def s32=0
+		if(guar_total_credit_used_rate_T2<=0.5){
+			s32=10
+		}else if(guar_total_credit_used_rate_T2>0.5 & guar_total_credit_used_rate_T2<0.7){
+			s32=5
+		}
+		
+		def s33=0
+		if (guar_credit_overdrawn_min_payed_cnt_T2==0){
+			s33=10
+		}else if(guar_credit_overdrawn_min_payed_cnt_T2<=2 & guar_credit_overdrawn_min_payed_cnt_T2>0){
+			s33=5
+		}
+		def s3=s31 + s32 + s33
+		
+		def s=s1+s3
+		
+		//征信系数t
+		def t=1
+		if(s>=90 && s<=100){
+			t=1.1
+		}else if(s>=80 && s<=90){
+			t=1.05
+		}else if(s>=70 && s<=80){
+			t=1
+		}else if(s>=60 && s<=70){
+			t=0.9
+		}else if(s>=50 && s<=60){
+			t=0.75
+		}else if(s>=40 && s<=50){
+			t=0.6
+		}else if(s>=30 && s<=40){
+			t=0.5
+		}else if(s>=20 && s<=30){
+			t=0.4
+		}else{
+			t=0.3
+		}
+		
+		def coef_t = t
+		
+		ff = ff + 0.2*coef_a + 0.3*coef_b + 0.2*coef_h+0.1*coef_m+0.2*coef_t
+		execution.setVariable("ff_T2",0.2*coef_a + 0.3*coef_b + 0.2*coef_h+0.1*coef_m+0.2*coef_t)
+		
+	}else{
+		def guar_real_estate_net_worth_T2 = execution.getVariable("guar_real_estate_net_worth_T2");
+		def guar_work_type_T2 = execution.getVariable("guar_work_type_T2");
+		def guar_age_T2 = execution.getVariable("guar_age_T2");
+		def guar_house_loan_T2 = execution.getVariable("guar_house_loan_T2");
+		def guar_unsettled_loan_org_cnt_T2 = execution.getVariable("guar_unsettled_loan_org_cnt_T2");
+		def guar_loan_credit_query_3month_cnt_T2 = execution.getVariable("guar_loan_credit_query_3month_cnt_T2");
+		def guar_total_credit_used_rate_T2 = execution.getVariable("guar_total_credit_used_rate_T2");
+		def guar_credit_overdrawn_min_payed_cnt_T2 = execution.getVariable("guar_credit_overdrawn_min_payed_cnt_T2");
+		def guar_annual_income_T2 = execution.getVariable("guar_annual_income_T2");
+		
+		if(guar_real_estate_net_worth_T2>0){
+			def coef_a=0
+			if(guar_real_estate_net_worth<=0.5*E){
+				coef_a=0.1
+			}else if(guar_real_estate_net_worth>0.5*E & guar_real_estate_net_worth<E){
+				coef_a=0.3
+			}else if(guar_real_estate_net_worth>E & guar_real_estate_net_worth<2*E){
+				coef_a=0.4
+			}else if(guar_real_estate_net_worth>2*E){
+				coef_a=0.5
+			}
+			
+			def coef_w=0
+			if(guar_work_type_T2 in ["公务员","事业单位","国企"]){
+				coef_w=0.5
+			}else {
+				def z1=0
+				if(guar_work_type_T2=="上市公司"){
+					z1=0.4
+				}else{
+					z1=0.3
+				}
+				def z2=0.5
+				if(guar_annual_income_T2/E>=1){
+					z2=1
+				}else if(guar_annual_income_T2>0.5 & guar_annual_income_T2<1){
+					z2=0.8
+				}else if(guar_annual_income_T2>0.3 & guar_annual_income_T2<=0.5){
+					z2=0.7
+				}
+				coef_w=z1*z2
+			}
+			
+			def coef_m=0
+			if(guar_age_T2>24 & guar_age_T2<=30){
+				coef_m=0.3
+			}else if(guar_age_T2>30 & guar_age_T2<=55){
+				coef_m=0.5
+			}else if(guar_age_T2>55 & guar_age_T2<=60){
+				coef_m=0.2
+			}
+			
+			def s11=0
+			if(guar_house_loan_T2>105){
+				s11=30
+			}else if(guar_house_loan_T2>80 & guar_house_loan_T2<=105){
+				s11=25
+			}else if(guar_house_loan_T2>40 & guar_house_loan_T2<=80){
+				s11=15
+			}else if(guar_house_loan_T2>=20 & guar_house_loan_T2<=40){
+				s11=8
+			}else if(guar_house_loan_T2<20){
+				s11=5
+			}
+			
+			def s12=0
+			if(guar_unsettled_loan_org_cnt_T2>1 & guar_unsettled_loan_org_cnt_T2<=2){
+				s12=30
+			}else if(guar_unsettled_loan_org_cnt_T2>=3 & guar_unsettled_loan_org_cnt_T2<=4){
+				s12=20
+			}else if(guar_unsettled_loan_org_cnt_T2>=5 & guar_unsettled_loan_org_cnt_T2<=6){
+				s12=5
+			}
+			
+			def s1=s11+s12
+			
+			def s31=0
+			if(guar_loan_credit_query_3month_cnt_T2<3){
+				s31=20
+			}else if(guar_loan_credit_query_3month_cnt_T2>=3 & guar_loan_credit_query_3month_cnt_T2<=4){
+				s31=10
+			}
+			
+			def s32=0
+			if(guar_total_credit_used_rate_T2<=0.5){
+				s32=10
+			}else if(guar_total_credit_used_rate_T2>0.5 & guar_total_credit_used_rate_T2<0.7){
+				s32=5
+			}
+			
+			def s33=0
+			if (guar_credit_overdrawn_min_payed_cnt_T2==0){
+				s33=10
+			}else if(guar_credit_overdrawn_min_payed_cnt_T2<=2 & guar_credit_overdrawn_min_payed_cnt_T2>0){
+				s33=5
+			}
+			def s3=s31 + s32 + s33
+			
+			def s=s1+s3
+			
+			//征信系数t
+			def t=1
+			if(s>=90 && s<=100){
+				t=1.1
+			}else if(s>=80 && s<=90){
+				t=1.05
+			}else if(s>=70 && s<=80){
+				t=1
+			}else if(s>=60 && s<=70){
+				t=0.9
+			}else if(s>=50 && s<=60){
+				t=0.75
+			}else if(s>=40 && s<=50){
+				t=0.6
+			}else if(s>=30 && s<=40){
+				t=0.5
+			}else if(s>=20 && s<=30){
+				t=0.4
+			}else{
+				t=0.3
+			}
+			
+			def coef_t = t
+			
+			ff=ff+(0.35*coef_a + 0.25*coef_w+0.15*coef_m+0.25*coef_t)*0.8
+			execution.setVariable("ff_T2",(0.35*coef_a + 0.25*coef_w+0.15*coef_m+0.25*coef_t)*0.8)
+		}
+		
+	}
+}
+
+if(guar_is_join_model_T3==1){
+	def guar_type_T3 = execution.getVariable("guar_type_T3");
+	if (guar_type_T3=="是"){
+		def guar_last_year_net_profit_T3 = execution.getVariable("guar_last_year_net_profit_T3");
+		def guar_last_year_sale_amt_T3 = execution.getVariable("guar_last_year_sale_amt_T3");
+		def guar_real_estate_net_worth_T3 = execution.getVariable("guar_real_estate_net_worth_T3");
+		def guar_interest_daily_amt_T3 = execution.getVariable("guar_interest_daily_amt_T3");
+		def guar_age_T3 = execution.getVariable("guar_age_T3");
+		def guar_unsettled_business_loan_org_avg_T3 = execution.getVariable("guar_unsettled_business_loan_org_avg_T3");
+		def guar_unsettled_business_loan_org_cnt_T3 = execution.getVariable("guar_unsettled_business_loan_org_cnt_T3");
+		def guar_unsettled_consume_loan_org_cnt_T3 = execution.getVariable("guar_unsettled_consume_loan_org_cnt_T3");
+		def guar_loan_credit_query_3month_cnt_T3 = execution.getVariable("guar_loan_credit_query_3month_cnt_T3");
+		def guar_total_credit_used_rate_T3 = execution.getVariable("guar_total_credit_used_rate_T3");
+		def guar_credit_overdrawn_min_payed_cnt_T3 = execution.getVariable("guar_credit_overdrawn_min_payed_cnt_T3");
+		
+		def a1=0
+		if(guar_last_year_net_profit_T3>0 & guar_last_year_net_profit_T3<=0.5*E){
+			a1=0.1
+		}else if(guar_last_year_net_profit_T3>0.5*E & guar_last_year_net_profit_T3<=E){
+			a1=0.3
+		}else if(guar_last_year_net_profit_T3>E & guar_last_year_net_profit_T3<=1.5*E){
+			a1=0.4
+		}else if(guar_last_year_net_profit_T3>1.5*E){
+			a1=0.5
+		}
+		
+		
+		
+		def coef_a = a1
+		
+		def coef_b = 0
+		if(guar_real_estate_net_worth_T3>0 & guar_real_estate_net_worth_T3<=0.75*E){
+			coef_b=0.1
+		}else if(guar_real_estate_net_worth_T3>0.75*E & guar_real_estate_net_worth_T3<=E){
+			coef_b=0.3
+		}else if(guar_real_estate_net_worth_T3>E & guar_real_estate_net_worth_T3<=1.5*E){
+			coef_b=0.4
+		}else if(guar_real_estate_net_worth_T3>1.5*E){
+			coef_b=0.5
+		}
+		
+		def coef_h=0
+		if(5*guar_interest_daily_amt_T3>E){
+			coef_h=0.5
+		}else if(5*guar_interest_daily_amt_T3<=E & 8*guar_interest_daily_amt_T3>E){
+			coef_h=0.4
+		}else if(8*guar_interest_daily_amt_T3<=E & 10*guar_interest_daily_amt_T3>E){
+			coef_h=0.2
+		}else if(10*guar_interest_daily_amt_T3<=E & 15*guar_interest_daily_amt_T3>=E){
+			coef_h=0.1
+		}
+		
+		def coef_m=0
+		if(guar_age_T3>24 & guar_age_T3<=30){
+			coef_m=0.3
+		}else if(guar_age_T3>30 & guar_age_T3<=55){
+			coef_m=0.5
+		}else if(guar_age_T3>55 & guar_age_T3<=60){
+			coef_m=0.2
+		}
+		
+		def s11=0
+		if(guar_unsettled_business_loan_org_avg_T3>80){
+			s11=30
+		}else if(guar_unsettled_business_loan_org_avg_T3>60 & guar_unsettled_business_loan_org_avg_T3<=80){
+			s11=25
+		}else if(guar_unsettled_business_loan_org_avg_T3>40 & guar_unsettled_business_loan_org_avg_T3<=60){
+			s11=15
+		}else if(guar_unsettled_business_loan_org_avg_T3>20 & guar_unsettled_business_loan_org_avg_T3<=40){
+			s11=8
+		}
+		
+		def s12=0
+		if(guar_unsettled_business_loan_org_cnt_T3>1 & guar_unsettled_business_loan_org_cnt_T3<=2){
+			s12=20
+		}else if(guar_unsettled_business_loan_org_cnt_T3>3 & guar_unsettled_business_loan_org_cnt_T3<=4){
+			s12=15
+		}else if(guar_unsettled_business_loan_org_cnt_T3>5 & guar_unsettled_business_loan_org_cnt_T3<=6){
+			s12=5
+		}
+		
+		def s13=0
+		if(guar_unsettled_consume_loan_org_cnt_T3>0 & guar_unsettled_consume_loan_org_cnt_T3<=1){
+			s13=10
+		}else if(guar_unsettled_consume_loan_org_cnt_T3>2 & guar_unsettled_consume_loan_org_cnt_T3<=3){
+			s13=8
+		}else if(guar_unsettled_consume_loan_org_cnt_T3>4 & guar_unsettled_consume_loan_org_cnt_T3<=5){
+			s13=4
+		}
+		
+		def s1=s11+s12+s13
+		
+		def s31=0
+		if(guar_loan_credit_query_3month_cnt_T3<3){
+			s31=20
+		}else if(guar_loan_credit_query_3month_cnt_T3>=3 & guar_loan_credit_query_3month_cnt_T3<=4){
+			s31=10
+		}
+		
+		def s32=0
+		if(guar_total_credit_used_rate_T3<=0.5){
+			s32=10
+		}else if(guar_total_credit_used_rate_T3>0.5 & guar_total_credit_used_rate_T3<0.7){
+			s32=5
+		}
+		
+		def s33=0
+		if (guar_credit_overdrawn_min_payed_cnt_T3==0){
+			s33=10
+		}else if(guar_credit_overdrawn_min_payed_cnt_T3<=2 & guar_credit_overdrawn_min_payed_cnt_T3>0){
+			s33=5
+		}
+		def s3=s31 + s32 + s33
+		
+		def s=s1+s3
+		
+		//征信系数t
+		def t=1
+		if(s>=90 && s<=100){
+			t=1.1
+		}else if(s>=80 && s<=90){
+			t=1.05
+		}else if(s>=70 && s<=80){
+			t=1
+		}else if(s>=60 && s<=70){
+			t=0.9
+		}else if(s>=50 && s<=60){
+			t=0.75
+		}else if(s>=40 && s<=50){
+			t=0.6
+		}else if(s>=30 && s<=40){
+			t=0.5
+		}else if(s>=20 && s<=30){
+			t=0.4
+		}else{
+			t=0.3
+		}
+		
+		def coef_t = t
+		
+		ff = ff + 0.2*coef_a + 0.3*coef_b + 0.2*coef_h+0.1*coef_m+0.2*coef_t
+		execution.setVariable("ff_T3",0.2*coef_a + 0.3*coef_b + 0.2*coef_h+0.1*coef_m+0.2*coef_t)
+		
+		
+	}else{
+		def guar_real_estate_net_worth_T3 = execution.getVariable("guar_real_estate_net_worth_T3");
+		def guar_work_type_T3 = execution.getVariable("guar_work_type_T3");
+		def guar_age_T3 = execution.getVariable("guar_age_T3");
+		def guar_house_loan_T3 = execution.getVariable("guar_house_loan_T3");
+		def guar_unsettled_loan_org_cnt_T3 = execution.getVariable("guar_unsettled_loan_org_cnt_T3");
+		def guar_loan_credit_query_3month_cnt_T3 = execution.getVariable("guar_loan_credit_query_3month_cnt_T3");
+		def guar_total_credit_used_rate_T3 = execution.getVariable("guar_total_credit_used_rate_T3");
+		def guar_credit_overdrawn_min_payed_cnt_T3 = execution.getVariable("guar_credit_overdrawn_min_payed_cnt_T3");
+		def guar_annual_income_T3 = execution.getVariable("guar_annual_income_T3");
+		
+		if(guar_real_estate_net_worth_T3>0){
+			def coef_a=0
+			if(guar_real_estate_net_worth<=0.5*E){
+				coef_a=0.1
+			}else if(guar_real_estate_net_worth>0.5*E & guar_real_estate_net_worth<E){
+				coef_a=0.3
+			}else if(guar_real_estate_net_worth>E & guar_real_estate_net_worth<2*E){
+				coef_a=0.4
+			}else if(guar_real_estate_net_worth>2*E){
+				coef_a=0.5
+			}
+			
+			def coef_w=0
+			if(guar_work_type_T3 in ["公务员","事业单位","国企"]){
+				coef_w=0.5
+			}else {
+				def z1=0
+				if(guar_work_type_T3=="上市公司"){
+					z1=0.4
+				}else{
+					z1=0.3
+				}
+				def z2=0.5
+				if(guar_annual_income_T3/E>=1){
+					z2=1
+				}else if(guar_annual_income_T3>0.5 & guar_annual_income_T3<1){
+					z2=0.8
+				}else if(guar_annual_income_T3>0.3 & guar_annual_income_T3<=0.5){
+					z2=0.7
+				}
+				coef_w=z1*z2
+			}
+			
+			def coef_m=0
+			if(guar_age_T3>24 & guar_age_T3<=30){
+				coef_m=0.3
+			}else if(guar_age_T3>30 & guar_age_T3<=55){
+				coef_m=0.5
+			}else if(guar_age_T3>55 & guar_age_T3<=60){
+				coef_m=0.2
+			}
+			
+			def s11=0
+			if(guar_house_loan_T3>105){
+				s11=30
+			}else if(guar_house_loan_T3>80 & guar_house_loan_T3<=105){
+				s11=25
+			}else if(guar_house_loan_T3>40 & guar_house_loan_T3<=80){
+				s11=15
+			}else if(guar_house_loan_T3>=20 & guar_house_loan_T3<=40){
+				s11=8
+			}else if(guar_house_loan_T3<20){
+				s11=5
+			}
+			
+			def s12=0
+			if(guar_unsettled_loan_org_cnt_T3>1 & guar_unsettled_loan_org_cnt_T3<=2){
+				s12=30
+			}else if(guar_unsettled_loan_org_cnt_T3>=3 & guar_unsettled_loan_org_cnt_T3<=4){
+				s12=20
+			}else if(guar_unsettled_loan_org_cnt_T3>=5 & guar_unsettled_loan_org_cnt_T3<=6){
+				s12=5
+			}
+			
+			def s1=s11+s12
+			
+			def s31=0
+			if(guar_loan_credit_query_3month_cnt_T3<3){
+				s31=20
+			}else if(guar_loan_credit_query_3month_cnt_T3>=3 & guar_loan_credit_query_3month_cnt_T3<=4){
+				s31=10
+			}
+			
+			def s32=0
+			if(guar_total_credit_used_rate_T3<=0.5){
+				s32=10
+			}else if(guar_total_credit_used_rate_T3>0.5 & guar_total_credit_used_rate_T3<0.7){
+				s32=5
+			}
+			
+			def s33=0
+			if (guar_credit_overdrawn_min_payed_cnt_T3==0){
+				s33=10
+			}else if(guar_credit_overdrawn_min_payed_cnt_T3<=2 & guar_credit_overdrawn_min_payed_cnt_T3>0){
+				s33=5
+			}
+			def s3=s31 + s32 + s33
+			
+			def s=s1+s3
+			
+			//征信系数t
+			def t=1
+			if(s>=90 && s<=100){
+				t=1.1
+			}else if(s>=80 && s<=90){
+				t=1.05
+			}else if(s>=70 && s<=80){
+				t=1
+			}else if(s>=60 && s<=70){
+				t=0.9
+			}else if(s>=50 && s<=60){
+				t=0.75
+			}else if(s>=40 && s<=50){
+				t=0.6
+			}else if(s>=30 && s<=40){
+				t=0.5
+			}else if(s>=20 && s<=30){
+				t=0.4
+			}else{
+				t=0.3
+			}
+			
+			def coef_t = t
+			
+			ff=ff+(0.35*coef_a + 0.25*coef_w+0.15*coef_m+0.25*coef_t)*0.8
+			execution.setVariable("ff_T3",(0.35*coef_a + 0.25*coef_w+0.15*coef_m+0.25*coef_t)*0.8)
+			
+		}
+		
+	}
+}
+
+if(ff>0.5){
+	ff=0.5
+}
+execution.setVariable("ff",ff)]]></script>
+    </scriptTask>
+    <sequenceFlow id="sid-BEA7325F-9454-4940-831D-43A88F5C4009" sourceRef="sid-C6B86A01-72AE-40B1-AA77-EFFA3A5280C0" targetRef="sid-7A66A20C-EB11-485B-90C9-ACE7F4F493FC"></sequenceFlow>
+    <sequenceFlow id="sid-6E9F4705-E193-4286-A7A0-FB52852D37FF" sourceRef="sid-7A66A20C-EB11-485B-90C9-ACE7F4F493FC" targetRef="sid-57E00FED-9E2D-4987-9DFB-02E1FEAB815D">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${template_no=="T_TRADE"}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-ECCB5EEB-36C6-42AB-A3AA-4DACA2718743" sourceRef="sid-DC4EA56F-55C1-415D-84B3-FCCB8DDCF0BE" targetRef="sid-C5213B6E-01DE-4DF6-99FB-7FEE18D61128">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${segment_name=='HAND_SHAKE'}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-A5CE8C9A-3D4E-4AB9-8935-9B6836585E12" sourceRef="sid-DC4EA56F-55C1-415D-84B3-FCCB8DDCF0BE" targetRef="sid-BB4D6628-EE17-47C4-A5C2-AD4E2F59DA20">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${segment_name=='quota_model'}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-76F66041-115C-43B2-A978-2BC678376F61" sourceRef="sid-94133B53-A616-415A-93D8-F3180F1BBB60" targetRef="sid-EDFE2354-60E4-4B32-B10B-53E5A7DC4996"></sequenceFlow>
+    <sequenceFlow id="sid-A904BB38-4919-467B-B5A1-5D786FA5F31C" sourceRef="sid-EDFE2354-60E4-4B32-B10B-53E5A7DC4996" targetRef="sid-C6B86A01-72AE-40B1-AA77-EFFA3A5280C0"></sequenceFlow>
+    <sequenceFlow id="sid-825B94EA-D9E2-498D-BA4F-9D544B77F40E" sourceRef="sid-7A66A20C-EB11-485B-90C9-ACE7F4F493FC" targetRef="sid-0623A94F-061E-41BE-8C20-5E0A97EE4102">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${template_no=="T_INDUSTRY"}]]></conditionExpression>
+    </sequenceFlow>
+    <scriptTask id="sid-2ECECAFC-818B-449D-9B26-65DD54155C31" name="定价模型" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def overall_interest_left=
+execution.getVariable("overall_interest_left");
+
+def overall_interest_right=
+execution.getVariable("overall_interest_right");
+
+def X2=execution.getVariable("suggested_interest");
+
+def X_left=overall_interest_left*0.5+X2*0.5
+
+def X_right=overall_interest_right*0.5+X2*0.5
+
+def main_age=execution.getVariable("main_age");
+
+def score = 0
+
+if((main_age>=22 && main_age<=30) || (main_age>49 && main_age<55)){
+	score=score+10
+}else if(main_age>30 && main_age<=49){
+	score=score+15
+}else{
+	score=score+5
+}
+
+def marriage_status=execution.getVariable("marriage_status");
+
+if (marriage_status=="MARRIED"){
+	score=score+15
+}else if(marriage_status=="UNMARRIED"){
+	score=score+10
+}else{
+	score=score+5
+}
+
+def asset_debt_ratio=execution.getVariable("asset_debt_ratio");
+
+if (asset_debt_ratio>=0 && asset_debt_ratio<=0.1){
+	score=score+30
+}else if(asset_debt_ratio>0.1 && asset_debt_ratio<=0.2){
+	score=score+25
+}else if(asset_debt_ratio>0.2 && asset_debt_ratio<=0.4){
+	score=score+20
+}else if(asset_debt_ratio>0.4 && asset_debt_ratio<=0.6){
+	score=score+10
+}else if(asset_debt_ratio>0.6){
+	score=score+0
+}
+
+def loan_credit_query_3month_cnt=execution.getVariable("loan_credit_query_3month_cnt");
+def total_credit_used_rate=execution.getVariable("total_credit_used_rate");
+def credit_overdrawn_min_payed_cnt=execution.getVariable("credit_overdrawn_min_payed_cnt");
+def unsettled_business_loan_org_avg=execution.getVariable("unsettled_business_loan_org_avg");
+def unsettled_business_loan_org_cnt=execution.getVariable("unsettled_business_loan_org_cnt");
+def unsettled_consume_loan_org_cnt=execution.getVariable("unsettled_consume_loan_org_cnt");
+
+def credit_score=0
+
+if(loan_credit_query_3month_cnt<3){
+	credit_score=credit_score+20
+}else if(loan_credit_query_3month_cnt>=3 && loan_credit_query_3month_cnt<=4){
+	credit_score=credit_score+10
+}
+
+if(total_credit_used_rate<=0.5){
+	credit_score=credit_score+10
+}else if(total_credit_used_rate>0.5 && total_credit_used_rate<0.7){
+	credit_score=credit_score+5
+}
+
+if(credit_overdrawn_min_payed_cnt==0){
+	credit_score=credit_score+10
+}else if(credit_overdrawn_min_payed_cnt>0 && credit_overdrawn_min_payed_cnt<=2){
+	credit_score=credit_score+5
+}
+
+
+if(unsettled_business_loan_org_avg>=20 && unsettled_business_loan_org_avg<=40){
+	credit_score=credit_score+8
+}else if(unsettled_business_loan_org_avg>40 && unsettled_business_loan_org_avg<=60){
+	credit_score=credit_score+15
+}else if(unsettled_business_loan_org_avg>60 && unsettled_business_loan_org_avg<=80){
+	credit_score=credit_score+25
+}else if(unsettled_business_loan_org_avg>80) {
+	credit_score=credit_score+30
+}
+
+if(unsettled_business_loan_org_cnt>=0 && unsettled_business_loan_org_cnt<=2){
+	credit_score=credit_score+20
+}else if(unsettled_business_loan_org_cnt>=3 && unsettled_business_loan_org_cnt<=4){
+	credit_score=credit_score+15
+}else if(unsettled_business_loan_org_cnt>=5 && unsettled_business_loan_org_cnt<=6){
+	credit_score=credit_score+5
+}
+
+if(unsettled_consume_loan_org_cnt>=0 && unsettled_consume_loan_org_cnt<=1){
+	credit_score=credit_score+10
+}else if(unsettled_consume_loan_org_cnt>=2 && unsettled_consume_loan_org_cnt<=3){
+	credit_score=credit_score+8
+}else if(unsettled_consume_loan_org_cnt>=4 && unsettled_consume_loan_org_cnt<=5){
+	credit_score=credit_score+4
+}
+
+if(credit_score>=80 && credit_score<=100){
+	score=score+40
+}else if(credit_score>=60 && credit_score<80){
+	score=score+30
+}else if(credit_score>=40 && credit_score<60){
+	score=score+20
+}else if(credit_score>=20 && credit_score<40){
+	score=score+10
+}
+
+def k1=0
+if(score>=10 && score<=50){
+	k1=1.2
+}else if(score>50 && score<=60){
+	k1=1.1
+}else if(score>60 && score<=70){
+	k1=1.0
+}else if(score>70 && score<=80){
+	k1=0.95
+}else if(score>80 && score<=95){
+	k1=0.85
+}else{
+	k1=0.8
+}
+
+def provincial_guar_label=execution.getVariable("provincial_guar_label")
+def k2=0
+if(provincial_guar_label==0){
+	k2=0.8
+}else{
+	k2=1
+}
+
+def loan_period_fixed=execution.getVariable("loan_period_fixed")
+def Y=0
+if(loan_period_fixed==12){
+	Y=1
+}else if(loan_period_fixed==24){
+	Y=1.02
+}else if(loan_period_fixed==36){
+	Y=1.06
+}else {
+	Y=1.1
+}
+
+def industry_subject=execution.getVariable("industry_subject")
+def W_left=0
+if(industry_subject=="I-CONSTRUCTION"){
+	W_left=Math.max(Math.min(X_left * (0.7 * k1 + 0.3 * k2), 0.15), 0.06) * Y
+}else if(industry_subject=="I-TRADE"){
+	W_left=Math.max(Math.min(X_left * (0.7 * k1 + 0.3 * k2), 0.10), 0.055) * Y
+}else if(industry_subject=="I-MANUFACTURING"){
+	W_left=Math.max(Math.min(X_left * (0.7 * k1 + 0.3 * k2), 0.09), 0.055) * Y
+}else if(industry_subject=="I-SERVICE"){
+	W_left=Math.max(Math.min(X_left * (0.7 * k1 + 0.3 * k2), 0.11), 0.055) * Y
+}else if(industry_subject=="I-AGRICULTURE"){
+	W_left=Math.max(Math.min(X_left * (0.7 * k1 + 0.3 * k2), 0.08), 0.055) * Y
+}else{
+	W_left=Math.max(Math.min(X_left * (0.7 * k1 + 0.3 * k2), 0.105), 0.055) * Y
+}
+
+def W_right=0
+if(industry_subject=="I-CONSTRUCTION"){
+	W_right=Math.max(Math.min(X_right * (0.7 * k1 + 0.3 * k2), 0.15), 0.06) * Y
+}else if(industry_subject=="I-TRADE"){
+	W_right=Math.max(Math.min(X_right * (0.7 * k1 + 0.3 * k2), 0.10), 0.055) * Y
+}else if(industry_subject=="I-MANUFACTURING"){
+	W_right=Math.max(Math.min(X_right * (0.7 * k1 + 0.3 * k2), 0.09), 0.055) * Y
+}else if(industry_subject=="I-SERVICE"){
+	W_right=Math.max(Math.min(X_right * (0.7 * k1 + 0.3 * k2), 0.11), 0.055) * Y
+}else if(industry_subject=="I-AGRICULTURE"){
+	W_right=Math.max(Math.min(X_right * (0.7 * k1 + 0.3 * k2), 0.08), 0.06) * Y
+}else{
+	W_right=Math.max(Math.min(X_right * (0.7 * k1 + 0.3 * k2), 0.105), 0.055) * Y
+}
+
+execution.setVariable("final_interest_left",Math.round(W_left*10000)/10000)
+execution.setVariable("final_interest_right",Math.round(W_right*10000)/10000)]]></script>
+    </scriptTask>
+    <sequenceFlow id="sid-030D2702-8FD7-476E-9D32-3CC7D2E147F6" sourceRef="sid-7B816EAF-1C0D-4EC2-9395-AAB308874A0B" targetRef="sid-2ECECAFC-818B-449D-9B26-65DD54155C31"></sequenceFlow>
+    <sequenceFlow id="sid-976F92E6-F231-4A95-8E49-F9B6958A52ED" sourceRef="sid-2ECECAFC-818B-449D-9B26-65DD54155C31" targetRef="sid-C47CB9BC-1B13-4B00-ACD1-D14514AE71F1"></sequenceFlow>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_sunstreaker_aks0001">
+    <bpmndi:BPMNPlane bpmnElement="sunstreaker_aks0001" id="BPMNPlane_sunstreaker_aks0001">
+      <bpmndi:BPMNShape bpmnElement="startEvent1" id="BPMNShape_startEvent1">
+        <omgdc:Bounds height="30.0" width="30.0" x="100.0" y="163.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-74BFD77E-49A2-476B-A977-1CBE53338A9B" id="BPMNShape_sid-74BFD77E-49A2-476B-A977-1CBE53338A9B">
+        <omgdc:Bounds height="80.0" width="100.0" x="195.0" y="138.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-DC4EA56F-55C1-415D-84B3-FCCB8DDCF0BE" id="BPMNShape_sid-DC4EA56F-55C1-415D-84B3-FCCB8DDCF0BE">
+        <omgdc:Bounds height="40.0" width="40.0" x="425.5" y="158.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-C5213B6E-01DE-4DF6-99FB-7FEE18D61128" id="BPMNShape_sid-C5213B6E-01DE-4DF6-99FB-7FEE18D61128">
+        <omgdc:Bounds height="80.0" width="100.0" x="600.5" y="55.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-4ACD0166-19C8-4A98-AD64-7560B746FFB6" id="BPMNShape_sid-4ACD0166-19C8-4A98-AD64-7560B746FFB6">
+        <omgdc:Bounds height="28.0" width="28.0" x="865.5" y="81.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-368A0E84-D067-4B8B-A428-7BAB1037E878" id="BPMNShape_sid-368A0E84-D067-4B8B-A428-7BAB1037E878">
+        <omgdc:Bounds height="80.0" width="100.0" x="600.0" y="195.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-02D3AD0B-8D45-45AB-B0C1-40509B8D529E" id="BPMNShape_sid-02D3AD0B-8D45-45AB-B0C1-40509B8D529E">
+        <omgdc:Bounds height="80.0" width="100.0" x="780.0" y="195.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-1F507636-4CE7-46BC-9DFD-8726C732DD85" id="BPMNShape_sid-1F507636-4CE7-46BC-9DFD-8726C732DD85">
+        <omgdc:Bounds height="80.0" width="100.0" x="960.0" y="195.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-182228FD-6E0D-4612-A66D-8D6DDBAA1A1D" id="BPMNShape_sid-182228FD-6E0D-4612-A66D-8D6DDBAA1A1D">
+        <omgdc:Bounds height="28.0" width="28.0" x="1140.0" y="221.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-BB4D6628-EE17-47C4-A5C2-AD4E2F59DA20" id="BPMNShape_sid-BB4D6628-EE17-47C4-A5C2-AD4E2F59DA20">
+        <omgdc:Bounds height="80.0" width="100.0" x="600.5" y="336.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-F1F96D68-1A61-4109-B824-502CFD4F82EA" id="BPMNShape_sid-F1F96D68-1A61-4109-B824-502CFD4F82EA">
+        <omgdc:Bounds height="80.0" width="100.0" x="780.0" y="336.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-354368C0-4E28-4860-97E0-64A101EF50E8" id="BPMNShape_sid-354368C0-4E28-4860-97E0-64A101EF50E8">
+        <omgdc:Bounds height="80.0" width="100.0" x="975.0" y="450.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-DEE9E7EC-8403-4B87-9F54-58B102E19B39" id="BPMNShape_sid-DEE9E7EC-8403-4B87-9F54-58B102E19B39">
+        <omgdc:Bounds height="80.0" width="100.0" x="802.4999880418184" y="569.9999915063382"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-94133B53-A616-415A-93D8-F3180F1BBB60" id="BPMNShape_sid-94133B53-A616-415A-93D8-F3180F1BBB60">
+        <omgdc:Bounds height="80.0" width="100.0" x="977.5" y="705.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-EDFE2354-60E4-4B32-B10B-53E5A7DC4996" id="BPMNShape_sid-EDFE2354-60E4-4B32-B10B-53E5A7DC4996">
+        <omgdc:Bounds height="80.0" width="100.0" x="809.9999879300597" y="704.9999894946815"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-7A66A20C-EB11-485B-90C9-ACE7F4F493FC" id="BPMNShape_sid-7A66A20C-EB11-485B-90C9-ACE7F4F493FC">
+        <omgdc:Bounds height="80.0" width="100.0" x="614.999990835786" y="839.9999874830248"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-7F78AE5C-DC50-4EA5-84F1-21A3B1911077" id="BPMNShape_sid-7F78AE5C-DC50-4EA5-84F1-21A3B1911077">
+        <omgdc:Bounds height="28.0" width="28.0" x="1140.0" y="362.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-E3072D6A-345E-4AE4-8A2A-4AE544CD8FC7" id="BPMNShape_sid-E3072D6A-345E-4AE4-8A2A-4AE544CD8FC7">
+        <omgdc:Bounds height="40.0" width="40.0" x="1005.0" y="356.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-F77F8714-D54F-4443-8C78-546C836DCC12" id="BPMNShape_sid-F77F8714-D54F-4443-8C78-546C836DCC12">
+        <omgdc:Bounds height="40.0" width="40.0" x="832.5" y="470.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-B2E0BAE8-5CA8-48A8-95A6-575EAAD666AD" id="BPMNShape_sid-B2E0BAE8-5CA8-48A8-95A6-575EAAD666AD">
+        <omgdc:Bounds height="28.0" width="28.0" x="651.0" y="476.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-97ABD2A1-F480-4217-8102-392E2EE28547" id="BPMNShape_sid-97ABD2A1-F480-4217-8102-392E2EE28547">
+        <omgdc:Bounds height="40.0" width="40.0" x="1007.5" y="590.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-5AA437AD-3CFE-4306-B268-D3A4AC572C64" id="BPMNShape_sid-5AA437AD-3CFE-4306-B268-D3A4AC572C64">
+        <omgdc:Bounds height="28.0" width="28.0" x="1144.5" y="596.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-57E00FED-9E2D-4987-9DFB-02E1FEAB815D" id="BPMNShape_sid-57E00FED-9E2D-4987-9DFB-02E1FEAB815D">
+        <omgdc:Bounds height="80.0" width="100.0" x="375.74999179081505" y="670.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-0623A94F-061E-41BE-8C20-5E0A97EE4102" id="BPMNShape_sid-0623A94F-061E-41BE-8C20-5E0A97EE4102">
+        <omgdc:Bounds height="80.0" width="100.0" x="375.74999179081505" y="760.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-A29D502E-1EA6-4736-A1A7-A7BE9EA255F5" id="BPMNShape_sid-A29D502E-1EA6-4736-A1A7-A7BE9EA255F5">
+        <omgdc:Bounds height="80.0" width="100.0" x="375.74999179081505" y="865.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-17CB1AAD-2776-4532-8D0F-1706135AB4F0" id="BPMNShape_sid-17CB1AAD-2776-4532-8D0F-1706135AB4F0">
+        <omgdc:Bounds height="80.0" width="100.0" x="375.74999179081505" y="970.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-7B816EAF-1C0D-4EC2-9395-AAB308874A0B" id="BPMNShape_sid-7B816EAF-1C0D-4EC2-9395-AAB308874A0B">
+        <omgdc:Bounds height="80.0" width="100.0" x="153.9999977052212" y="823.6363443485966"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-C47CB9BC-1B13-4B00-ACD1-D14514AE71F1" id="BPMNShape_sid-C47CB9BC-1B13-4B00-ACD1-D14514AE71F1">
+        <omgdc:Bounds height="28.0" width="28.0" x="45.0" y="976.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-C6B86A01-72AE-40B1-AA77-EFFA3A5280C0" id="BPMNShape_sid-C6B86A01-72AE-40B1-AA77-EFFA3A5280C0">
+        <omgdc:Bounds height="80.0" width="100.0" x="810.0" y="840.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-2ECECAFC-818B-449D-9B26-65DD54155C31" id="BPMNShape_sid-2ECECAFC-818B-449D-9B26-65DD54155C31">
+        <omgdc:Bounds height="80.0" width="100.0" x="151.75" y="950.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="sid-1BB4069B-D90C-4018-BA2E-164654E55D10" id="BPMNEdge_sid-1BB4069B-D90C-4018-BA2E-164654E55D10">
+        <omgdi:waypoint x="129.94999891869114" y="178.0"></omgdi:waypoint>
+        <omgdi:waypoint x="194.99999999999022" y="178.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-D6860888-426F-4970-9E85-3A2FCDFDFD9A" id="BPMNEdge_sid-D6860888-426F-4970-9E85-3A2FCDFDFD9A">
+        <omgdi:waypoint x="879.9499999999431" y="235.0"></omgdi:waypoint>
+        <omgdi:waypoint x="960.0" y="235.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-ECCB5EEB-36C6-42AB-A3AA-4DACA2718743" id="BPMNEdge_sid-ECCB5EEB-36C6-42AB-A3AA-4DACA2718743">
+        <omgdi:waypoint x="460.16588541666664" y="172.70138888888889"></omgdi:waypoint>
+        <omgdi:waypoint x="600.5" y="115.39523227383864"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-50F5F3B8-9B1A-440A-B54E-BE99C6472D81" id="BPMNEdge_sid-50F5F3B8-9B1A-440A-B54E-BE99C6472D81">
+        <omgdi:waypoint x="1025.41592920354" y="395.5253978779841"></omgdi:waypoint>
+        <omgdi:waypoint x="1025.1759911894274" y="450.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-C4134471-FBB5-4820-84E4-898D2701D03F" id="BPMNEdge_sid-C4134471-FBB5-4820-84E4-898D2701D03F">
+        <omgdi:waypoint x="375.7499917908149" y="744.6071504166545"></omgdi:waypoint>
+        <omgdi:waypoint x="253.94999770522122" y="828.9945521397334"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-7F578E17-C0A9-4B26-9B99-50197E2918B0" id="BPMNEdge_sid-7F578E17-C0A9-4B26-9B99-50197E2918B0">
+        <omgdi:waypoint x="1044.5165690866322" y="376.42578125"></omgdi:waypoint>
+        <omgdi:waypoint x="1140.0001009915923" y="376.054279921789"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-C553ED9E-BB5D-42C6-BE69-8FC0E5743C86" id="BPMNEdge_sid-C553ED9E-BB5D-42C6-BE69-8FC0E5743C86">
+        <omgdi:waypoint x="375.749991790815" y="976.9980474509262"></omgdi:waypoint>
+        <omgdi:waypoint x="253.94999770522122" y="896.6052949451214"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-976F92E6-F231-4A95-8E49-F9B6958A52ED" id="BPMNEdge_sid-976F92E6-F231-4A95-8E49-F9B6958A52ED">
+        <omgdi:waypoint x="151.74999999985585" y="990.0"></omgdi:waypoint>
+        <omgdi:waypoint x="72.94992754909092" y="990.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-5CEFB983-197C-4D89-94B2-2154C359781F" id="BPMNEdge_sid-5CEFB983-197C-4D89-94B2-2154C359781F">
+        <omgdi:waypoint x="294.95000000000005" y="178.0"></omgdi:waypoint>
+        <omgdi:waypoint x="425.5" y="178.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-C9FC3490-DC2D-42EB-A63A-F15B517C2B34" id="BPMNEdge_sid-C9FC3490-DC2D-42EB-A63A-F15B517C2B34">
+        <omgdi:waypoint x="614.9999908357855" y="885.2194258537984"></omgdi:waypoint>
+        <omgdi:waypoint x="475.69999179081503" y="899.7753369661923"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-D988ECF7-E94D-4409-86A5-DD38B2605426" id="BPMNEdge_sid-D988ECF7-E94D-4409-86A5-DD38B2605426">
+        <omgdi:waypoint x="879.9499999999999" y="376.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1005.0" y="376.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-BEA7325F-9454-4940-831D-43A88F5C4009" id="BPMNEdge_sid-BEA7325F-9454-4940-831D-43A88F5C4009">
+        <omgdi:waypoint x="809.9999990580066" y="879.9999967905193"></omgdi:waypoint>
+        <omgdi:waypoint x="714.9499880415674" y="879.9999906892958"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-295C754F-841A-449F-AB4B-E7383CE250BF" id="BPMNEdge_sid-295C754F-841A-449F-AB4B-E7383CE250BF">
+        <omgdi:waypoint x="832.9466666666422" y="490.4466666666666"></omgdi:waypoint>
+        <omgdi:waypoint x="678.9497566382207" y="490.03710095502726"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-C0912300-6BD7-43BD-A9D9-A9DDBE003C40" id="BPMNEdge_sid-C0912300-6BD7-43BD-A9D9-A9DDBE003C40">
+        <omgdi:waypoint x="699.9499999999431" y="235.0"></omgdi:waypoint>
+        <omgdi:waypoint x="780.0" y="235.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-D84B7CF8-204F-44B9-A84B-012B23CC94AF" id="BPMNEdge_sid-D84B7CF8-204F-44B9-A84B-012B23CC94AF">
+        <omgdi:waypoint x="902.4499880417676" y="609.9999939306718"></omgdi:waypoint>
+        <omgdi:waypoint x="1007.5" y="609.9999990292961"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-A5CE8C9A-3D4E-4AB9-8935-9B6836585E12" id="BPMNEdge_sid-A5CE8C9A-3D4E-4AB9-8935-9B6836585E12">
+        <omgdi:waypoint x="455.63994653071376" y="187.81001243781097"></omgdi:waypoint>
+        <omgdi:waypoint x="609.0808656036446" y="336.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-030D2702-8FD7-476E-9D32-3CC7D2E147F6" id="BPMNEdge_sid-030D2702-8FD7-476E-9D32-3CC7D2E147F6">
+        <omgdi:waypoint x="203.28776832451123" y="903.5863443485965"></omgdi:waypoint>
+        <omgdi:waypoint x="202.4613390939841" y="950.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-6E9F4705-E193-4286-A7A0-FB52852D37FF" id="BPMNEdge_sid-6E9F4705-E193-4286-A7A0-FB52852D37FF">
+        <omgdi:waypoint x="614.999990835786" y="844.47229925698"></omgdi:waypoint>
+        <omgdi:waypoint x="475.6999917908149" y="745.4921605378187"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-BDDFC25F-956B-4BDD-B414-CCEBCD971797" id="BPMNEdge_sid-BDDFC25F-956B-4BDD-B414-CCEBCD971797">
+        <omgdi:waypoint x="852.9201661442168" y="509.5216014111832"></omgdi:waypoint>
+        <omgdi:waypoint x="852.6671468631502" y="569.9999915063382"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-A904BB38-4919-467B-B5A1-5D786FA5F31C" id="BPMNEdge_sid-A904BB38-4919-467B-B5A1-5D786FA5F31C">
+        <omgdi:waypoint x="859.9999915018676" y="784.9499894946814"></omgdi:waypoint>
+        <omgdi:waypoint x="859.9999964237217" y="840.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-43353206-13DC-4023-8F50-A1B20AC02FE3" id="BPMNEdge_sid-43353206-13DC-4023-8F50-A1B20AC02FE3">
+        <omgdi:waypoint x="974.999999999911" y="490.0"></omgdi:waypoint>
+        <omgdi:waypoint x="872.405756960479" y="490.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-42A93E99-ED72-48DA-9007-FA0ADFBA9D2B" id="BPMNEdge_sid-42A93E99-ED72-48DA-9007-FA0ADFBA9D2B">
+        <omgdi:waypoint x="460.8378645433613" y="182.6100767754319"></omgdi:waypoint>
+        <omgdi:waypoint x="600.0" y="221.15196078431373"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-D3F8F4A2-C598-4ABC-9E7C-82BC678ABE2B" id="BPMNEdge_sid-D3F8F4A2-C598-4ABC-9E7C-82BC678ABE2B">
+        <omgdi:waypoint x="700.4499999999999" y="376.0"></omgdi:waypoint>
+        <omgdi:waypoint x="780.0" y="376.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-794C62C8-BCD1-40B8-9B78-F3B339CA43A9" id="BPMNEdge_sid-794C62C8-BCD1-40B8-9B78-F3B339CA43A9">
+        <omgdi:waypoint x="1059.95" y="235.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1140.0" y="235.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-6F7FD4D1-AE73-46EF-A1FA-23057EBDD67F" id="BPMNEdge_sid-6F7FD4D1-AE73-46EF-A1FA-23057EBDD67F">
+        <omgdi:waypoint x="375.74999179081505" y="895.6733581162042"></omgdi:waypoint>
+        <omgdi:waypoint x="253.94999770522094" y="872.9536595905086"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-2AD4917E-293C-4C66-B3BE-4892077EC054" id="BPMNEdge_sid-2AD4917E-293C-4C66-B3BE-4892077EC054">
+        <omgdi:waypoint x="1047.0155457340445" y="610.4269230769231"></omgdi:waypoint>
+        <omgdi:waypoint x="1144.5000978287444" y="610.0534480390407"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-3A2004FF-A505-4D99-ACAB-8B4A16988B72" id="BPMNEdge_sid-3A2004FF-A505-4D99-ACAB-8B4A16988B72">
+        <omgdi:waypoint x="614.9999908357858" y="907.1410560353485"></omgdi:waypoint>
+        <omgdi:waypoint x="475.6999917908149" y="982.8317632108875"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-F7BDCC49-3473-4EAD-90B3-1C72ACD45059" id="BPMNEdge_sid-F7BDCC49-3473-4EAD-90B3-1C72ACD45059">
+        <omgdi:waypoint x="700.4499999999999" y="95.0"></omgdi:waypoint>
+        <omgdi:waypoint x="865.5" y="95.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-76F66041-115C-43B2-A978-2BC678376F61" id="BPMNEdge_sid-76F66041-115C-43B2-A978-2BC678376F61">
+        <omgdi:waypoint x="977.4999994000925" y="744.9999968640842"></omgdi:waypoint>
+        <omgdi:waypoint x="909.9499879295278" y="744.9999926274613"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-825B94EA-D9E2-498D-BA4F-9D544B77F40E" id="BPMNEdge_sid-825B94EA-D9E2-498D-BA4F-9D544B77F40E">
+        <omgdi:waypoint x="614.999990835786" y="863.2810767615273"></omgdi:waypoint>
+        <omgdi:waypoint x="475.6999917908148" y="816.702191810776"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-F92E9DC2-F10C-4C28-B8ED-A71C2018165B" id="BPMNEdge_sid-F92E9DC2-F10C-4C28-B8ED-A71C2018165B">
+        <omgdi:waypoint x="1027.9291044776119" y="629.5135906040268"></omgdi:waypoint>
+        <omgdi:waypoint x="1027.6485130111523" y="705.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-48B4320D-292E-40BF-957B-066968509010" id="BPMNEdge_sid-48B4320D-292E-40BF-957B-066968509010">
+        <omgdi:waypoint x="375.74999179081505" y="814.3343201127008"></omgdi:waypoint>
+        <omgdi:waypoint x="253.9499977052209" y="849.2876755671143"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

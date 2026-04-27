@@ -1,0 +1,164 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+
+
+/**
+ * @Author liujinhao
+ * @Description //TODO 智能微贷征信拦截规则
+ * @Date 10:31 2022/5/31
+ * @Param
+ * @return
+ **/
+
+rule "DEC001"
+when
+    $inputVar: InputVariable(get("post_abnorm_status") ==1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DEC001 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DEC001");
+end
+
+rule "DEC002"
+when
+    $inputVar: InputVariable(get("post_on_loan_cnt") >6)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DEC002 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DEC002");
+end
+
+rule "DEC003"
+when
+    $inputVar: InputVariable(get("post_asset_dispose_amt") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DEC003 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DEC003");
+end
+
+rule "DEC004"
+when
+    $inputVar: InputVariable(get("post_advance_amt") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DEC004 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DEC004");
+end
+
+rule "DEC005"
+when
+    $inputVar: InputVariable(get("post_overdue_prin") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DEC005 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DEC005");
+end
+
+rule "DEC006"
+when
+    $inputVar: InputVariable(get("post_overdue_interest") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DEC006 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DEC006");
+end
+
+rule "DEC007"
+when
+    $inputVar: InputVariable(get("post_history_prin_overdue") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DEC007 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DEC007");
+end
+
+rule "DEC008"
+when
+    $inputVar: InputVariable(get("post_on_five_level_abnorm") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DEC008 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DEC008");
+end
+
+rule "DEC009"
+when
+    $inputVar: InputVariable(get("post_on_advance_amt") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DEC009 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DEC009");
+end
+
+rule "DEC010"
+when
+    $inputVar: InputVariable(get("post_rr_five_level_abnorm") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DEC010 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DEC010");
+end
+
+rule "DEC011"
+when
+    $inputVar: InputVariable(get("post_done_five_level_abnorm") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DEC011 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DEC011");
+end
+
+rule "DEC012"
+when
+    $inputVar: InputVariable(get("post_postpone_cnt") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DEC012 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DEC012");
+end
+
+
+
+
+

@@ -1,0 +1,1929 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:flowable="http://flowable.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://www.flowable.org/processdef">
+  <process id="ZJ_S_QUICK_LOAN_DH" name="ZJ_S_QUICK_LOAN_DH" isExecutable="true">
+    <documentation>中金快易宝贷后中金部分</documentation>
+    <startEvent id="startEvent1" flowable:formFieldValidation="true"></startEvent>
+    <scriptTask id="sid-BA66BD60-EE8A-4975-9070-3E612A195845" name="init" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def segment_name= execution.getVariable("segment_name ");
+
+execution.setVariable("risk_level", 1);]]></script>
+    </scriptTask>
+    <sequenceFlow id="sid-014C713E-F367-4F67-A779-A129F65B02BD" sourceRef="startEvent1" targetRef="sid-BA66BD60-EE8A-4975-9070-3E612A195845"></sequenceFlow>
+    <exclusiveGateway id="sid-8DDE46FB-C96F-4809-B0BC-2464A3ACB704"></exclusiveGateway>
+    <sequenceFlow id="sid-16EF1CF3-5B2F-41F5-BBEC-32B0CAF1CAAF" sourceRef="sid-BA66BD60-EE8A-4975-9070-3E612A195845" targetRef="sid-8DDE46FB-C96F-4809-B0BC-2464A3ACB704"></sequenceFlow>
+    <scriptTask id="sid-DE2FDA32-396C-464B-9215-1D28D97E06CD" name="shake_hand" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def user_type = execution.getVariable("user_type");
+
+if (user_type=="PERSONAL"){
+	execution.setVariable("desc", "征信策略");
+	execution.setVariable("segment_name", "credit");
+	execution.setVariable("segment_value", "0X20");
+	execution.setVariable("strategy_branch", "credit");
+	execution.setVariable("out_strategyBranch", "41001");
+}else{
+	execution.setVariable("desc", "/");
+	execution.setVariable("segment_name", "/");
+	execution.setVariable("segment_value", "/");
+	execution.setVariable("strategy_branch", "/");
+	execution.setVariable("out_strategyBranch", "fffff");
+}]]></script>
+    </scriptTask>
+    <endEvent id="sid-6E538A69-6282-4DD1-B143-1C1855C6C481"></endEvent>
+    <sequenceFlow id="sid-0870C9E1-138B-4368-8C6A-07E74503B54F" sourceRef="sid-DE2FDA32-396C-464B-9215-1D28D97E06CD" targetRef="sid-6E538A69-6282-4DD1-B143-1C1855C6C481"></sequenceFlow>
+    <businessRuleTask id="sid-6985CF83-FA80-4BCE-9737-F1410202490E" name="credit_rule" flowable:ruleVariablesInput="${inputVar},${outputVar},${varRepo},${codeRepo}" flowable:rules="UB01,UB02,UB03,UB04,ZX068,ZX069,ZX002,ZX004,ZX070,ZX007,ZX071,ZX072,ZX058,ZX073,ZX062,ZX063,ZX024,ZX025,ZX074,ZX046,ZX047,ZX048,ZX061,ZX050,ZX013,ZX075,ZX018,ZX020,ZX076,ZX041,ZX032,ZX077,ZX078,ZX079,ZX080,ZX082,ZX083,ZX084,ZX085,ZX086,ZX087,ZX088,ZX089">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.RuleTaskExecutionListener"></flowable:executionListener>
+      </extensionElements>
+    </businessRuleTask>
+    <serviceTask id="sid-BAC2E4B9-9736-4A38-9601-4F8BFEAD562C" name="per_decision" flowable:class="cn.magfin.stratgy.delegate.CodeTranslateService">
+      <extensionElements>
+        <flowable:field name="decisionName">
+          <flowable:string><![CDATA[s_quick_loan_dh_per]]></flowable:string>
+        </flowable:field>
+      </extensionElements>
+    </serviceTask>
+    <sequenceFlow id="sid-F8422615-BFD4-4C55-AA09-B8E3229796A8" sourceRef="sid-6985CF83-FA80-4BCE-9737-F1410202490E" targetRef="sid-BAC2E4B9-9736-4A38-9601-4F8BFEAD562C"></sequenceFlow>
+    <scriptTask id="sid-214CF6C1-C90C-46CC-94B5-AFBC8AD0A863" name="credit_next_step" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[execution.setVariable("desc", "多头");
+execution.setVariable("segment_name", "bull_credit");
+execution.setVariable("segment_value", "0X20");
+execution.setVariable("strategy_branch", "union");
+execution.setVariable("out_strategyBranch", "17003,32001,33001,12002,34001");]]></script>
+    </scriptTask>
+    <sequenceFlow id="sid-59C994CA-2CEF-4043-9089-B3068BD1BD84" sourceRef="sid-BAC2E4B9-9736-4A38-9601-4F8BFEAD562C" targetRef="sid-214CF6C1-C90C-46CC-94B5-AFBC8AD0A863"></sequenceFlow>
+    <endEvent id="sid-63AC0A63-0BEC-4ED3-8FE4-8F3AEB22F14C"></endEvent>
+    <sequenceFlow id="sid-DB2BD428-F8CB-4D7E-80A9-BE208EEED02C" sourceRef="sid-214CF6C1-C90C-46CC-94B5-AFBC8AD0A863" targetRef="sid-63AC0A63-0BEC-4ED3-8FE4-8F3AEB22F14C"></sequenceFlow>
+    <scriptTask id="sid-53159169-ED76-4C44-9083-B41DB87FB356" name="init" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def unsettled_house_loan_monthly_repay_amt= execution.getVariable("unsettled_house_loan_monthly_repay_amt");
+
+def unsettled_mortgage_loan_limit=
+execution.getVariable("unsettled_mortgage_loan_limit")
+
+def unsettled_bank_business_loan_org_avg_amt=
+execution.getVariable("unsettled_bank_business_loan_org_avg_amt")]]></script>
+    </scriptTask>
+    <scriptTask id="sid-6BBF848D-4850-4152-9422-22D95AF40DF1" name="A1额度模型" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def risk_level =
+execution.getVariable("main_age");
+print("risk_level"+risk_level )
+
+def main_age=
+execution.getVariable("main_age");
+
+def marriage_status=
+execution.getVariable("marriage_status");
+
+def opera_year=
+execution.getVariable("opera_year");
+
+def unsettled_business_loan_org_avg_amt=
+execution.getVariable("unsettled_business_loan_org_avg_amt");
+
+def unsettled_business_loan_org_cnt=
+execution.getVariable("unsettled_business_loan_org_cnt");
+
+def total_overdue_cnt_3y=
+execution.getVariable("total_overdue_cnt_3y");
+
+def query_cnt_3m=
+execution.getVariable("query_cnt_3m");
+
+def total_credit_used_rate=
+execution.getVariable("total_credit_used_rate");
+
+def credit_min_payed_number=
+execution.getVariable("credit_min_payed_number");
+
+def unsettled_house_loan_monthly_repay_amt=
+execution.getVariable("unsettled_house_loan_monthly_repay_amt");
+
+def unsettled_mortgage_loan_limit=
+execution.getVariable("unsettled_mortgage_loan_limit");
+
+
+def couple_signment=
+execution.getVariable("couple_signment");
+
+def unsettled_loan_org_cnt=
+execution.getVariable("unsettled_loan_org_cnt");
+
+def unsettled_consume_loan_org_cnt=
+execution.getVariable("unsettled_consume_loan_org_cnt");
+
+def unsettled_small_loan_org_cnt=
+execution.getVariable("unsettled_small_loan_org_cnt");
+
+def total_credit_limit=
+execution.getVariable("total_credit_limit");
+
+def unsettled_loan_org_cnt_10w=
+execution.getVariable("unsettled_loan_org_cnt_10w");
+
+def total_overdue_cnt_2y=
+execution.getVariable("total_overdue_cnt_2y");
+
+def unbank_query_cnt_6m=
+execution.getVariable("unbank_query_cnt_6m");
+
+def unbank_query_cnt_3m=
+execution.getVariable("unbank_query_cnt_3m");
+
+
+
+//credit_model_score
+def credit_model_score=0
+
+if((main_age>=22 && main_age<=30) || (main_age>49 && main_age<55)){
+	credit_model_score = credit_model_score + 5
+}else if(main_age>30 && main_age<=49){
+	credit_model_score = credit_model_score + 9
+}else if(main_age>=55 && main_age<=60){
+	credit_model_score = credit_model_score + 0
+}
+
+if(!marriage_status){
+	credit_model_score = credit_model_score + 2
+}else if(marriage_status==2){
+	credit_model_score = credit_model_score + 18
+}else if(marriage_status==1){
+	credit_model_score = credit_model_score + 5
+}else if(marriage_status==3 || marriage_status==4){
+	credit_model_score = credit_model_score + 0
+}
+
+if(opera_year>=1 && opera_year<=3){
+	credit_model_score = credit_model_score + 2
+}else{
+	credit_model_score = credit_model_score + 5
+}
+
+if(unsettled_business_loan_org_avg_amt>500000){
+	credit_model_score = credit_model_score + 11
+}else if(unsettled_business_loan_org_avg_amt>300000 && unsettled_business_loan_org_avg_amt<=500000){
+	credit_model_score = credit_model_score + 9
+}else if(unsettled_business_loan_org_avg_amt>=100000 && unsettled_business_loan_org_avg_amt<=300000){
+	credit_model_score = credit_model_score + 5
+}
+
+if(unsettled_business_loan_org_cnt>=0 && unsettled_business_loan_org_cnt<=2){
+	credit_model_score = credit_model_score + 14
+}else if(unsettled_business_loan_org_cnt>=3 && unsettled_business_loan_org_cnt<=4){
+	credit_model_score = credit_model_score + 10
+}
+
+if(total_overdue_cnt_3y==0){
+	credit_model_score = credit_model_score + 14
+}else if(total_overdue_cnt_3y>0 && total_overdue_cnt_3y<=5){
+	credit_model_score = credit_model_score + 9
+}
+
+if(query_cnt_3m>=0 && query_cnt_3m<=2){
+	credit_model_score = credit_model_score + 15
+}else if(query_cnt_3m>=3 && query_cnt_3m<=4){
+	credit_model_score = credit_model_score + 7
+}
+
+if(total_credit_used_rate>=0 && total_credit_used_rate<=0.5){
+	credit_model_score = credit_model_score + 8
+}else if(total_credit_used_rate>0.5 && total_credit_used_rate<=0.7){
+	credit_model_score = credit_model_score + 4
+}
+
+if(credit_min_payed_number==0){
+	credit_model_score = credit_model_score + 6
+}else if(credit_min_payed_number>=1 && credit_min_payed_number<=2){
+	credit_model_score = credit_model_score + 2
+}
+
+//credit_coefficient
+def credit_coefficient = 0
+
+
+if(credit_model_score>90 && credit_model_score<=100){
+	credit_coefficient=1.2
+}else if(credit_model_score>80 && credit_model_score<=90){
+	credit_coefficient=1.15
+}else if(credit_model_score>70 && credit_model_score<=80){
+	credit_coefficient=1.1
+}else if(credit_model_score>60 && credit_model_score<=70){
+	credit_coefficient=0.85
+}else if(credit_model_score>50 && credit_model_score<=60){
+	credit_coefficient=0.85
+}else if(credit_model_score>40 && credit_model_score<=50){
+	credit_coefficient=0.7
+}else if(credit_model_score>30 && credit_model_score<=40){
+	credit_coefficient=0.6
+}else if(credit_model_score>20 && credit_model_score<=30){
+	credit_coefficient=0.5
+}else if(credit_model_score>10 && credit_model_score<=20){
+	credit_coefficient=0.35
+}else{
+	credit_coefficient=0.2
+}
+
+//base_limit
+def base_limit1=unsettled_house_loan_monthly_repay_amt*60
+def base_limit2=unsettled_mortgage_loan_limit/10
+def base_limit=0
+if(base_limit2>0){
+	base_limit=Math.min(0.7*base_limit1 + 0.3*base_limit2,450000.0)
+}else{
+	base_limit=Math.min(base_limit1,450000.0)
+}
+
+//credit_limit
+def credit_limit=Math.round(base_limit*credit_coefficient/10000)
+credit_limit=Math.min(credit_limit*10000,300000)
+if(credit_limit==40000 || credit_limit==140000 || credit_limit==240000 ||
+credit_limit==340000 || credit_limit==440000 || credit_limit==90000 ||
+credit_limit==190000 || credit_limit==290000 || credit_limit==390000 || credit_limit==490000){
+	credit_limit = credit_limit + 10000
+}
+
+//rule_limit
+def rule_limit=credit_limit
+if(unsettled_loan_org_cnt_10w>=6 && unsettled_loan_org_cnt_10w<=7){
+	rule_limit = Math.min(credit_limit,50000)
+}else if(unsettled_loan_org_cnt_10w>=4 && unsettled_loan_org_cnt_10w<=5){
+	rule_limit = Math.min(credit_limit,100000)
+}else if(total_overdue_cnt_2y>10){
+	rule_limit = Math.min(credit_limit,100000)
+}else if(unbank_query_cnt_6m==6){
+	rule_limit = Math.min(credit_limit,100000)
+}else if(total_overdue_cnt_2y>=5 && total_overdue_cnt_2y<=10){
+	rule_limit = Math.min(credit_limit,150000)
+}else if(unsettled_small_loan_org_cnt>=3 && unsettled_small_loan_org_cnt<=4){
+	rule_limit = Math.min(credit_limit,150000)
+}else if(main_age>=50 && couple_signment==0){
+	rule_limit = Math.min(credit_limit,150000)
+}else if(unbank_query_cnt_3m==3){
+	rule_limit = Math.min(credit_limit,150000)
+}else if(credit_min_payed_number>3){
+	rule_limit = Math.min(credit_limit,200000)
+}else if(total_credit_limit>=300000 && total_credit_used_rate>=0.7){
+	rule_limit = Math.min(credit_limit,200000)
+}else if(unsettled_consume_loan_org_cnt>=5 && unsettled_consume_loan_org_cnt<=6){
+	rule_limit = Math.min(credit_limit,200000)
+}else if(total_overdue_cnt_3y>8){
+	rule_limit = Math.min(credit_limit,200000)
+}else if(query_cnt_3m>4 && query_cnt_3m<=6){
+	rule_limit = Math.min(credit_limit,200000)
+}else if(unsettled_loan_org_cnt>=6 && unsettled_loan_org_cnt<=7){
+	rule_limit = Math.min(credit_limit,200000)
+}else if(couple_signment==0){
+	rule_limit = Math.min(credit_limit,200000)
+}else if(main_age>=50){
+	rule_limit = Math.min(credit_limit,200000)
+}else if(credit_min_payed_number>=3 && total_credit_used_rate>=0.7 && total_credit_used_rate<0.8){
+	rule_limit = Math.min(credit_limit,200000)
+}else if(credit_min_payed_number>=3 && total_credit_used_rate>=0.6 && total_credit_used_rate<0.7){
+	rule_limit = Math.min(credit_limit,250000)
+}
+
+
+//final_limit
+def final_limit=Math.min(rule_limit,300000)
+
+
+//还款方式及利率
+def rule_count = 0
+if(unsettled_loan_org_cnt_10w>=6 && unsettled_loan_org_cnt_10w<=7){
+	rule_count = rule_count + 1
+}
+if(unsettled_loan_org_cnt_10w>=4 && unsettled_loan_org_cnt_10w<=5){
+	rule_count = rule_count + 1
+}
+if(unbank_query_cnt_6m==6){
+	rule_count = rule_count + 1
+}
+if(unsettled_small_loan_org_cnt>=3 && unsettled_small_loan_org_cnt<=4){
+	rule_count = rule_count + 1
+}
+if(unbank_query_cnt_3m==3){
+	rule_count = rule_count + 1
+}
+if(credit_min_payed_number>3){
+	rule_count = rule_count + 1
+}
+if(total_credit_limit>=300000 && total_credit_used_rate>=0.7){
+	rule_count = rule_count + 1
+}
+if(unsettled_consume_loan_org_cnt>=5 && unsettled_consume_loan_org_cnt<=6){
+	rule_count = rule_count + 1
+}
+if(total_overdue_cnt_3y>8){
+	rule_count = rule_count + 1
+}
+if(query_cnt_3m>4 && query_cnt_3m<=6){
+	rule_count = rule_count + 1
+}
+if(unsettled_loan_org_cnt>=6 && unsettled_loan_org_cnt<=7){
+	rule_count = rule_count + 1
+}
+if(credit_min_payed_number>=3 && total_credit_used_rate>=0.7 && total_credit_used_rate<0.8){
+	rule_count = rule_count + 1
+}
+if(credit_min_payed_number>=3 && total_credit_used_rate>=0.6 && total_credit_used_rate<0.7){
+	rule_count = rule_count + 1
+}
+
+
+def interestPeriod=""
+def interestRate=""
+def periods=""
+def paymentMethod=""
+
+if(credit_model_score>90 && rule_count==0 && final_limit>=200000){
+	interestPeriod="M,M"
+	interestRate="0.0830,0.0880"
+	periods="12,24"
+	paymentMethod="02,02"
+}else if(credit_model_score>70 && rule_count>0){
+	interestPeriod="M,M"
+	interestRate="0.1173,0.1247"
+	periods="12,24"
+	paymentMethod="02,02"
+}else if(credit_model_score>70 && rule_count==0){
+	interestPeriod="M,M"
+	interestRate="0.1010,0.1048"
+	periods="12,24"
+	paymentMethod="02,02"
+}else if(credit_model_score>60 && rule_count==0){
+	interestPeriod="M,M"
+	interestRate="0.1173,0.1247"
+	periods="12,6"
+	paymentMethod="02,02"
+}else{
+	interestPeriod="M,M"
+	interestRate="0.1347,0.1344"
+	periods="12,24"
+	paymentMethod="02,02"
+}
+
+execution.setVariable("credit_model_score_A1",credit_model_score)
+execution.setVariable("credit_coefficient_A1",credit_coefficient)
+execution.setVariable("base_limit_A1",base_limit)
+execution.setVariable("credit_limit_A1",credit_limit)
+execution.setVariable("rule_limit_A1",rule_limit)
+execution.setVariable("cus_level_A1","A1")
+execution.setVariable("final_limit_A1",final_limit)
+execution.setVariable("interestPeriod_A1",interestPeriod)
+execution.setVariable("interestRate_A1",interestRate)
+execution.setVariable("periods_A1",periods)
+execution.setVariable("paymentMethod_A1",paymentMethod)]]></script>
+    </scriptTask>
+    <scriptTask id="sid-E93ED046-5B38-4E52-9756-F01A448A9877" name="A2额度模型" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def main_age=
+execution.getVariable("main_age");
+
+def marriage_status=
+execution.getVariable("marriage_status");
+
+def opera_year=
+execution.getVariable("opera_year");
+
+def unsettled_business_loan_org_avg_amt=
+execution.getVariable("unsettled_business_loan_org_avg_amt");
+
+def unsettled_business_loan_org_cnt=
+execution.getVariable("unsettled_business_loan_org_cnt");
+
+def total_overdue_cnt_3y=
+execution.getVariable("total_overdue_cnt_3y");
+
+def query_cnt_3m=
+execution.getVariable("query_cnt_3m");
+
+def total_credit_used_rate=
+execution.getVariable("total_credit_used_rate");
+
+def credit_min_payed_number=
+execution.getVariable("credit_min_payed_number");
+
+
+def unsettled_mortgage_loan_limit=
+execution.getVariable("unsettled_mortgage_loan_limit");
+
+
+def couple_signment=
+execution.getVariable("couple_signment");
+
+def unsettled_loan_org_cnt=
+execution.getVariable("unsettled_loan_org_cnt");
+
+def unsettled_consume_loan_org_cnt=
+execution.getVariable("unsettled_consume_loan_org_cnt");
+
+def unsettled_small_loan_org_cnt=
+execution.getVariable("unsettled_small_loan_org_cnt");
+
+def total_credit_limit=
+execution.getVariable("total_credit_limit");
+
+
+def unsettled_bank_consume_loan_org_avg_amt=
+execution.getVariable("unsettled_bank_consume_loan_org_avg_amt");
+
+def unsettled_loan_org_avg_amt=
+execution.getVariable("unsettled_loan_org_avg_amt");
+
+def activated_credit_card_org_avg_amt=
+execution.getVariable("activated_credit_card_org_avg_amt");
+
+def activated_credit_card_org_cnt=
+execution.getVariable("activated_credit_card_org_cnt");
+
+def total_loan_overdue_cnt_3y=
+execution.getVariable("total_loan_overdue_cnt_3y");
+
+def unsettled_car_loan_total_limit=
+execution.getVariable("unsettled_car_loan_total_limit");
+
+def unsettled_loan_org_cnt_10w=
+execution.getVariable("unsettled_loan_org_cnt_10w");
+
+def total_overdue_cnt_2y=
+execution.getVariable("total_overdue_cnt_2y");
+
+def unbank_query_cnt_6m=
+execution.getVariable("unbank_query_cnt_6m");
+
+def unbank_query_cnt_3m=
+execution.getVariable("unbank_query_cnt_3m");
+
+//其它额度模型credit_model_score
+def credit_model_score_other=0
+if((main_age>=22 && main_age<=30) || (main_age>49 && main_age<55)){
+	credit_model_score_other = credit_model_score_other + 0.5
+}else if(main_age>30 && main_age<=49){
+	credit_model_score_other = credit_model_score_other + 1
+}
+
+if(marriage_status==2){
+	credit_model_score_other = credit_model_score_other + 2
+}else if(marriage_status==1){
+	credit_model_score_other = credit_model_score_other + 0.5
+}
+
+if(opera_year>=3 && opera_year<=7){
+	credit_model_score_other = credit_model_score_other + 1
+}else if(opera_year>7){
+	credit_model_score_other = credit_model_score_other + 0.5
+}
+
+if(unsettled_loan_org_avg_amt>=150000){
+	credit_model_score_other = credit_model_score_other + 1.5
+}else if(unsettled_loan_org_avg_amt>=100000 && unsettled_loan_org_avg_amt<150000){
+	credit_model_score_other = credit_model_score_other + 1
+}else if(unsettled_loan_org_avg_amt>=50000 && unsettled_loan_org_avg_amt<100000){
+	credit_model_score_other = credit_model_score_other + 0.5
+}
+
+if(unsettled_loan_org_cnt>=1 && unsettled_loan_org_cnt<=2){
+	credit_model_score_other = credit_model_score_other + 1.5
+}else if(unsettled_loan_org_cnt>=3 && unsettled_loan_org_cnt<=4){
+	credit_model_score_other = credit_model_score_other + 1
+}else if(unsettled_loan_org_cnt>=5 && unsettled_loan_org_cnt<=6){
+	credit_model_score_other = credit_model_score_other + 0.5
+}
+
+if(activated_credit_card_org_avg_amt>=100000){
+	credit_model_score_other = credit_model_score_other + 1.5
+}else if(activated_credit_card_org_avg_amt>=50000 && activated_credit_card_org_avg_amt<100000){
+	credit_model_score_other = credit_model_score_other + 1
+}else if(activated_credit_card_org_avg_amt>=30000 && activated_credit_card_org_avg_amt<50000){
+	credit_model_score_other = credit_model_score_other + 0.6
+}
+
+if(activated_credit_card_org_cnt>=1 && activated_credit_card_org_cnt<=2){
+	credit_model_score_other = credit_model_score_other + 1.5
+}else if(activated_credit_card_org_cnt>=3 && activated_credit_card_org_cnt<=4){
+	credit_model_score_other = credit_model_score_other + 1
+}else if(activated_credit_card_org_cnt>=5 && activated_credit_card_org_cnt<=6){
+	credit_model_score_other = credit_model_score_other + 0.5
+}
+
+if(total_loan_overdue_cnt_3y==0){
+	credit_model_score_other = credit_model_score_other + 2
+}else if(total_loan_overdue_cnt_3y>=1 && total_loan_overdue_cnt_3y<=2){
+	credit_model_score_other = credit_model_score_other + 1.5
+}else if(total_loan_overdue_cnt_3y>=3 && total_loan_overdue_cnt_3y<=5){
+	credit_model_score_other = credit_model_score_other + 1
+}else if(total_loan_overdue_cnt_3y>=6 && total_loan_overdue_cnt_3y<=8){
+	credit_model_score_other = credit_model_score_other + 0.5
+}
+
+if(total_overdue_cnt_3y>=0 && total_overdue_cnt_3y<=1){
+	credit_model_score_other = credit_model_score_other + 3
+}else if(total_overdue_cnt_3y>=2 && total_overdue_cnt_3y<=4){
+	credit_model_score_other = credit_model_score_other + 2.5
+}else if(total_overdue_cnt_3y>=5 && total_overdue_cnt_3y<=7){
+	credit_model_score_other = credit_model_score_other + 1
+}else if(total_overdue_cnt_3y>=8 && total_overdue_cnt_3y<=10){
+	credit_model_score_other = credit_model_score_other + 0.5
+}
+
+if(query_cnt_3m>=0 && query_cnt_3m<=1){
+	credit_model_score_other = credit_model_score_other + 4
+}else if(query_cnt_3m==2){
+	credit_model_score_other = credit_model_score_other + 2
+}else if(query_cnt_3m>=3 && query_cnt_3m<=4){
+	credit_model_score_other = credit_model_score_other + 1
+}
+
+if(total_credit_used_rate>=0 && total_credit_used_rate<=0.3){
+	credit_model_score_other = credit_model_score_other + 2
+}else if(total_credit_used_rate>0.3 && total_credit_used_rate<=0.5){
+	credit_model_score_other = credit_model_score_other + 1.5
+}else if(total_credit_used_rate>0.5 && total_credit_used_rate<=0.7){
+	credit_model_score_other = credit_model_score_other + 0.5
+}
+
+if(credit_min_payed_number==0){
+	credit_model_score_other = credit_model_score_other + 1
+}else if(credit_min_payed_number>=1 && credit_min_payed_number<=2){
+	credit_model_score_other = credit_model_score_other + 0.5
+}
+
+if(unsettled_car_loan_total_limit>=150000){
+	credit_model_score_other = credit_model_score_other + 3
+}else if(unsettled_car_loan_total_limit>=100000 && unsettled_car_loan_total_limit<150000){
+	credit_model_score_other = credit_model_score_other + 2.5
+}else if(unsettled_car_loan_total_limit>=70000 && unsettled_car_loan_total_limit<100000){
+	credit_model_score_other = credit_model_score_other + 2
+}else if(unsettled_car_loan_total_limit>0 && unsettled_car_loan_total_limit<70000){
+	credit_model_score_other = credit_model_score_other + 1.5
+}
+
+
+
+//抵押额度模型credit_model_score
+def credit_model_score=0
+
+if((main_age>=22 && main_age<=30) || (main_age>49 && main_age<55)){
+	credit_model_score = credit_model_score + 5
+}else if(main_age>30 && main_age<=49){
+	credit_model_score = credit_model_score + 9
+}
+
+if(!marriage_status){
+	credit_model_score = credit_model_score + 2
+}else if(marriage_status==2){
+	credit_model_score = credit_model_score + 18
+}else if(marriage_status==1){
+	credit_model_score = credit_model_score + 5
+}
+
+if(opera_year>=1 && opera_year<=3){
+	credit_model_score = credit_model_score + 2
+}else{
+	credit_model_score = credit_model_score + 5
+}
+
+if(unsettled_business_loan_org_avg_amt>500000){
+	credit_model_score = credit_model_score + 11
+}else if(unsettled_business_loan_org_avg_amt>300000 && unsettled_business_loan_org_avg_amt<=500000){
+	credit_model_score = credit_model_score + 9
+}else if(unsettled_business_loan_org_avg_amt>=100000 && unsettled_business_loan_org_avg_amt<=300000){
+	credit_model_score = credit_model_score + 5
+}
+
+if(unsettled_business_loan_org_cnt>=0 && unsettled_business_loan_org_cnt<=2){
+	credit_model_score = credit_model_score + 14
+}else if(unsettled_business_loan_org_cnt>=3 && unsettled_business_loan_org_cnt<=4){
+	credit_model_score = credit_model_score + 10
+}
+
+if(total_overdue_cnt_3y==0){
+	credit_model_score = credit_model_score + 14
+}else if(total_overdue_cnt_3y>0 && total_overdue_cnt_3y<=5){
+	credit_model_score = credit_model_score + 9
+}
+
+if(query_cnt_3m>=0 && query_cnt_3m<=2){
+	credit_model_score = credit_model_score + 15
+}else if(query_cnt_3m>=3 && query_cnt_3m<=4){
+	credit_model_score = credit_model_score + 7
+}
+
+if(total_credit_used_rate>=0 && total_credit_used_rate<=0.5){
+	credit_model_score = credit_model_score + 8
+}else if(total_credit_used_rate>0.5 && total_credit_used_rate<=0.7){
+	credit_model_score = credit_model_score + 4
+}
+
+if(credit_min_payed_number==0){
+	credit_model_score = credit_model_score + 6
+}else if(credit_min_payed_number>=1 && credit_min_payed_number<=2){
+	credit_model_score = credit_model_score + 2
+}
+
+//credit_coefficient
+def credit_coefficient = 0
+
+
+if(credit_model_score>90 && credit_model_score<=100){
+	credit_coefficient=1.2
+}else if(credit_model_score>80 && credit_model_score<=90){
+	credit_coefficient=1.15
+}else if(credit_model_score>70 && credit_model_score<=80){
+	credit_coefficient=1.1
+}else if(credit_model_score>60 && credit_model_score<=70){
+	credit_coefficient=0.85
+}else if(credit_model_score>50 && credit_model_score<=60){
+	credit_coefficient=0.85
+}else if(credit_model_score>40 && credit_model_score<=50){
+	credit_coefficient=0.7
+}else if(credit_model_score>30 && credit_model_score<=40){
+	credit_coefficient=0.6
+}else if(credit_model_score>20 && credit_model_score<=30){
+	credit_coefficient=0.5
+}else if(credit_model_score>10 && credit_model_score<=20){
+	credit_coefficient=0.35
+}else{
+	credit_coefficient=0.2
+}
+
+//base_limit
+def diya_base_limit_temp1=Math.min(unsettled_mortgage_loan_limit/10,450000.0)
+def diya_base_limit_temp2=Math.min(credit_model_score_other*10000.0,200000.0)
+def base_limit=Math.max(diya_base_limit_temp1,diya_base_limit_temp2)
+
+
+//credit_limit
+def credit_limit=Math.round(base_limit*credit_coefficient/10000)
+credit_limit=Math.min(credit_limit*10000,300000)
+
+if(credit_limit==40000 || credit_limit==140000 || credit_limit==240000 ||
+credit_limit==340000 || credit_limit==440000 || credit_limit==90000 ||
+credit_limit==190000 || credit_limit==290000 || credit_limit==390000 || credit_limit==490000){
+	credit_limit = credit_limit + 10000
+}
+
+//rule_limit
+def rule_limit=credit_limit
+if(unsettled_loan_org_cnt_10w>=6 && unsettled_loan_org_cnt_10w<=7){
+	rule_limit=Math.min(credit_limit,50000)
+}else if(total_overdue_cnt_2y>10){
+	rule_limit=Math.min(credit_limit,100000)
+}else if(unsettled_loan_org_cnt_10w>=4 && unsettled_loan_org_cnt_10w<=5){
+	rule_limit=Math.min(credit_limit,100000)
+}else if(unsettled_small_loan_org_cnt>=3 && unsettled_small_loan_org_cnt<=4){
+	rule_limit=Math.min(credit_limit,100000)
+}else if(main_age>=50 && couple_signment==0){
+	rule_limit=Math.min(credit_limit,100000)
+}else if(unbank_query_cnt_6m==6){
+	rule_limit=Math.min(credit_limit,100000)
+}else if(unbank_query_cnt_3m==3){
+	rule_limit=Math.min(credit_limit,150000)
+}else if(credit_min_payed_number>3){
+	rule_limit=Math.min(credit_limit,150000)
+}else if(total_overdue_cnt_2y>=5 && total_overdue_cnt_2y<=10){
+	rule_limit=Math.min(credit_limit,150000)
+}else if(total_credit_limit>=300000 && total_credit_used_rate>=0.7){
+	rule_limit=Math.min(credit_limit,150000)
+}else if(query_cnt_3m>4 && query_cnt_3m<=6){
+	rule_limit=Math.min(credit_limit,150000)
+}else if(total_overdue_cnt_3y>8){
+	rule_limit=Math.min(credit_limit,150000)
+}else if(unsettled_consume_loan_org_cnt>=5 && unsettled_consume_loan_org_cnt<=6){
+	rule_limit=Math.min(credit_limit,150000)
+}else if(unsettled_loan_org_cnt>=6 && unsettled_loan_org_cnt<=7){
+	rule_limit=Math.min(credit_limit,150000)
+}else if(couple_signment==0){
+	rule_limit=Math.min(credit_limit,150000)
+}else if(main_age>=50){
+	rule_limit=Math.min(credit_limit,150000)
+}else if(credit_min_payed_number>=3 && total_credit_used_rate>=0.7 && total_credit_used_rate<0.8){
+	rule_limit=Math.min(credit_limit,150000)
+}else if(credit_min_payed_number>=3 && total_credit_used_rate>=0.6 && total_credit_used_rate<0.7){
+	rule_limit=Math.min(credit_limit,200000)
+}
+
+
+//final_limit
+def final_limit=Math.min(rule_limit,300000)
+
+//还款方式及利率
+def rule_count = 0
+if(unsettled_loan_org_cnt_10w>=6 && unsettled_loan_org_cnt_10w<=7){
+	rule_count=rule_count+1
+}
+if(unsettled_loan_org_cnt_10w>=4 && unsettled_loan_org_cnt_10w<=5){
+	rule_count=rule_count+1
+}
+if(unsettled_small_loan_org_cnt>=3 && unsettled_small_loan_org_cnt<=4){
+	rule_count=rule_count+1
+}
+if(unbank_query_cnt_6m==6){
+	rule_count=rule_count+1
+}
+if(unbank_query_cnt_3m==3){
+	rule_count=rule_count+1
+}
+if(credit_min_payed_number>3){
+	rule_count=rule_count+1
+}
+if(total_credit_limit>=300000 && total_credit_used_rate>=0.7){
+	rule_count=rule_count+1
+}
+if(query_cnt_3m>4 && query_cnt_3m<=6){
+	rule_count=rule_count+1
+}
+if(unsettled_consume_loan_org_cnt>=5 && unsettled_consume_loan_org_cnt<=6){
+	rule_count=rule_count+1
+}
+if(unsettled_loan_org_cnt>=6 && unsettled_loan_org_cnt<=7){
+	rule_count=rule_count+1
+}
+if(credit_min_payed_number>=3 && total_credit_used_rate>=0.7 && total_credit_used_rate<0.8){
+	rule_count=rule_count+1
+}
+if(credit_min_payed_number>=3 && total_credit_used_rate>=0.6 && total_credit_used_rate<0.7){
+	rule_count=rule_count+1
+}
+
+def interestPeriod=""
+def interestRate=""
+def periods=""
+def paymentMethod=""
+
+if(credit_model_score>90 && rule_count==0 && final_limit>=200000){
+	interestPeriod="M,M"
+	interestRate="0.0887,0.099"
+	periods="12,24"
+	paymentMethod="02,02"
+}else if(credit_model_score>70 && rule_count>0){
+	interestPeriod="M,M"
+	interestRate="0.1231,0.1284"
+	periods="12,24"
+	paymentMethod="02,02"
+}else if(credit_model_score>70 && rule_count==0){
+	interestPeriod="M,M"
+	interestRate="0.1058,0.1167"
+	periods="12,24"
+	paymentMethod="02,02"
+}else if(credit_model_score>60 && rule_count==0){
+	interestPeriod="M,M"
+	interestRate="0.1231,0.1284"
+	periods="12,24"
+	paymentMethod="02,02"
+}else{
+	interestPeriod="M,M"
+	interestRate="0.1347,0.1344"
+	periods="12,24"
+	paymentMethod="02,02"
+}
+
+execution.setVariable("credit_model_score_A2",credit_model_score)
+execution.setVariable("credit_coefficient_A2",credit_coefficient)
+execution.setVariable("base_limit_A2",base_limit)
+execution.setVariable("credit_limit_A2",credit_limit)
+execution.setVariable("rule_limit_A2",rule_limit)
+execution.setVariable("cus_level_A2","A2")
+execution.setVariable("final_limit_A2",final_limit)
+execution.setVariable("interestPeriod_A2",interestPeriod)
+execution.setVariable("interestRate_A2",interestRate)
+execution.setVariable("periods_A2",periods)
+execution.setVariable("paymentMethod_A2",paymentMethod)]]></script>
+    </scriptTask>
+    <scriptTask id="sid-65FDC7F1-92BE-4F3D-90EB-8E0445DA5FF5" name="B额度模型" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def main_age=
+execution.getVariable("main_age");
+
+def marriage_status=
+execution.getVariable("marriage_status");
+
+def opera_year=
+execution.getVariable("opera_year");
+
+def unsettled_business_loan_org_avg_amt=
+execution.getVariable("unsettled_business_loan_org_avg_amt");
+
+def unsettled_business_loan_org_cnt=
+execution.getVariable("unsettled_business_loan_org_cnt");
+
+def total_overdue_cnt_3y=
+execution.getVariable("total_overdue_cnt_3y");
+
+def query_cnt_3m=
+execution.getVariable("query_cnt_3m");
+
+def total_credit_used_rate=
+execution.getVariable("total_credit_used_rate");
+
+def credit_min_payed_number=
+execution.getVariable("credit_min_payed_number");
+
+def unsettled_house_loan_monthly_repay_amt=
+execution.getVariable("unsettled_house_loan_monthly_repay_amt");
+
+def unsettled_mortgage_loan_limit=
+execution.getVariable("unsettled_mortgage_loan_limit");
+
+
+def couple_signment=
+execution.getVariable("couple_signment");
+
+def unsettled_loan_org_cnt=
+execution.getVariable("unsettled_loan_org_cnt");
+
+def unsettled_consume_loan_org_cnt=
+execution.getVariable("unsettled_consume_loan_org_cnt");
+
+def unsettled_small_loan_org_cnt=
+execution.getVariable("unsettled_small_loan_org_cnt");
+
+def total_credit_limit=
+execution.getVariable("total_credit_limit");
+
+
+def unsettled_bank_consume_loan_org_avg_amt=
+execution.getVariable("unsettled_bank_consume_loan_org_avg_amt");
+
+def unsettled_bank_business_loan_max_limit=
+execution.getVariable("unsettled_bank_business_loan_max_limit");
+
+def unsettled_bank_business_loan_org_avg_amt=
+execution.getVariable("unsettled_bank_business_loan_org_avg_amt");
+
+def unsettled_loan_org_cnt_10w=
+execution.getVariable("unsettled_loan_org_cnt_10w");
+
+def total_overdue_cnt_2y=
+execution.getVariable("total_overdue_cnt_2y");
+
+def unbank_query_cnt_6m=
+execution.getVariable("unbank_query_cnt_6m");
+
+def unbank_query_cnt_3m=
+execution.getVariable("unbank_query_cnt_3m");
+
+//credit_model_score
+def credit_model_score=0
+if((main_age>=22 && main_age<=30) || (main_age>49 && main_age<55)){
+	credit_model_score = credit_model_score + 4
+}else if(main_age>30 && main_age<=49){
+	credit_model_score = credit_model_score + 8
+}
+
+
+if(!marriage_status){
+	credit_model_score = credit_model_score + 2
+}else if(marriage_status==2){
+	credit_model_score = credit_model_score + 17
+}else if(marriage_status==1){
+	credit_model_score = credit_model_score + 4
+}
+
+if(opera_year>=2 && opera_year<=7){
+	credit_model_score = credit_model_score + 5
+}
+
+
+if(unsettled_bank_business_loan_org_avg_amt>=200000.0){
+	credit_model_score = credit_model_score + 12
+}else if(unsettled_bank_business_loan_org_avg_amt>=100000.0 && unsettled_bank_business_loan_org_avg_amt<200000.0){
+	credit_model_score = credit_model_score + 9
+}else if(unsettled_bank_business_loan_org_avg_amt>=50000.0 && unsettled_bank_business_loan_org_avg_amt<100000.0){
+	credit_model_score = credit_model_score + 4
+}
+
+
+if(unsettled_loan_org_cnt>=1 && unsettled_loan_org_cnt<=2){
+	credit_model_score = credit_model_score + 13
+}else if(unsettled_loan_org_cnt>=3 && unsettled_loan_org_cnt<=4){
+	credit_model_score = credit_model_score + 10
+}else if(unsettled_loan_org_cnt>=5 && unsettled_loan_org_cnt<=6){
+	credit_model_score = credit_model_score + 3
+}
+
+
+if(total_overdue_cnt_3y==0){
+	credit_model_score = credit_model_score + 15
+}else if(total_overdue_cnt_3y>0 && total_overdue_cnt_3y<=5){
+	credit_model_score = credit_model_score + 10
+}
+
+
+if(query_cnt_3m>=0 && query_cnt_3m<=2){
+	credit_model_score = credit_model_score + 15
+}else if(query_cnt_3m>=3 && query_cnt_3m<=4){
+	credit_model_score = credit_model_score + 7
+}
+
+
+if(total_credit_used_rate>=0 && total_credit_used_rate<=0.5){
+	credit_model_score = credit_model_score + 10
+}else if(total_credit_used_rate>0.5 && total_credit_used_rate<=0.7){
+	credit_model_score = credit_model_score + 5
+}
+
+
+if(credit_min_payed_number==0){
+	credit_model_score = credit_model_score + 5
+}else if(credit_min_payed_number>=1 && credit_min_payed_number<=2){
+	credit_model_score = credit_model_score + 2
+}
+
+
+
+//credit_coefficient
+def credit_coefficient = 0
+
+
+if(credit_model_score>90 && credit_model_score<=100){
+	credit_coefficient=1.1
+}else if(credit_model_score>80 && credit_model_score<=90){
+	credit_coefficient=1.05
+}else if(credit_model_score>70 && credit_model_score<=80){
+	credit_coefficient=1
+}else if(credit_model_score>60 && credit_model_score<=70){
+	credit_coefficient=0.9
+}else if(credit_model_score>50 && credit_model_score<=60){
+	credit_coefficient=0.75
+}else if(credit_model_score>40 && credit_model_score<=50){
+	credit_coefficient=0.6
+}else if(credit_model_score>30 && credit_model_score<=40){
+	credit_coefficient=0.5
+}else if(credit_model_score>20 && credit_model_score<=30){
+	credit_coefficient=0.4
+}else{
+	credit_coefficient=0.3
+}
+
+//base_limit
+def base_limit1=unsettled_bank_business_loan_max_limit*0.4
+def base_limit2=unsettled_bank_business_loan_org_avg_amt*0.6
+def base_limit=Math.min(base_limit1+base_limit2,300000.0)
+
+
+//credit_limit
+def credit_limit=Math.round(base_limit*credit_coefficient/10000)
+credit_limit=Math.min(credit_limit*10000,300000)
+
+
+if(credit_limit==40000 || credit_limit==140000 || credit_limit==240000 ||
+credit_limit==90000 || credit_limit==190000 || credit_limit==290000 ){
+	credit_limit = credit_limit + 10000
+}
+
+//rule_limit
+def  rule_limit=credit_limit
+if(unsettled_loan_org_cnt_10w>=6 && unsettled_loan_org_cnt_10w<=7){
+	rule_limit=Math.min(credit_limit,50000)
+}else if(total_overdue_cnt_2y>10){
+	rule_limit=Math.min(credit_limit,50000)
+}else if(unbank_query_cnt_6m==6){
+	rule_limit=Math.min(credit_limit,50000)
+}else if(total_overdue_cnt_2y>=5 && total_overdue_cnt_2y<=10){
+	rule_limit=Math.min(credit_limit,100000)
+}else if(unsettled_loan_org_cnt_10w>=4 && unsettled_loan_org_cnt_10w<=5){
+	rule_limit=Math.min(credit_limit,100000)
+}else if(unsettled_small_loan_org_cnt>=3 && unsettled_loan_org_cnt_10w<=4){
+	rule_limit=Math.min(credit_limit,100000)
+}else if(query_cnt_3m>4){
+	rule_limit=Math.min(credit_limit,100000)
+}else if(credit_min_payed_number>=3 && total_credit_used_rate>=0.7 && total_credit_used_rate<0.8){
+	rule_limit=Math.min(credit_limit,100000)
+}else if(unbank_query_cnt_3m==3){
+	rule_limit=Math.min(credit_limit,100000)
+}else if(main_age>=50 && couple_signment==0){
+	rule_limit=Math.min(credit_limit,100000)
+}else if(credit_min_payed_number>3){
+	rule_limit=Math.min(credit_limit,150000)
+}else if(total_credit_limit>=300000 && total_credit_used_rate>=0.7){
+	rule_limit=Math.min(credit_limit,150000)
+}else if(total_overdue_cnt_3y>8){
+	rule_limit=Math.min(credit_limit,150000)
+}else if(unsettled_loan_org_cnt>=6 && unsettled_loan_org_cnt<=7){
+	rule_limit=Math.min(credit_limit,150000)
+}else if(couple_signment==0){
+	rule_limit=Math.min(credit_limit,150000)
+}else if(main_age>=50){
+	rule_limit=Math.min(credit_limit,150000)
+}else if(credit_min_payed_number>=3 && total_credit_used_rate>=0.6 && total_credit_used_rate<0.7){
+	rule_limit=Math.min(credit_limit,150000)
+}
+
+
+//final_limit
+def final_limit=Math.min(rule_limit,300000)
+
+//还款方式
+def rule_count = 0
+if(unsettled_loan_org_cnt_10w>=6 && unsettled_loan_org_cnt_10w<=7){
+	rule_count=rule_count+1
+}
+if(unbank_query_cnt_6m==6){
+	rule_count=rule_count+1
+}
+if(unsettled_loan_org_cnt_10w>=4 && unsettled_loan_org_cnt_10w<=5){
+	rule_count=rule_count+1
+}
+if(unsettled_small_loan_org_cnt>=3 && unsettled_loan_org_cnt_10w<=4){
+	rule_count=rule_count+1
+}
+if(query_cnt_3m>4){
+	rule_count=rule_count+1
+}
+if(credit_min_payed_number>=3 && total_credit_used_rate>=0.7 && total_credit_used_rate<0.8){
+	rule_count=rule_count+1
+}
+if(unbank_query_cnt_3m==3){
+	rule_count=rule_count+1
+}
+if(credit_min_payed_number>3){
+	rule_count=rule_count+1
+}
+if(total_credit_limit>=300000 && total_credit_used_rate>=0.7){
+	rule_count=rule_count+1
+}
+if(unsettled_loan_org_cnt>=6 && unsettled_loan_org_cnt<=7){
+	rule_count=rule_count+1
+}
+if(credit_min_payed_number>=3 && total_credit_used_rate>=0.6 && total_credit_used_rate<0.7){
+	rule_count=rule_count+1
+}
+
+def interestPeriod=""
+def interestRate=""
+def periods=""
+def paymentMethod=""
+
+if(credit_model_score>80 && rule_count==0){
+	interestPeriod="M,M"
+	interestRate="0.1231,0.1284"
+	periods="12,24"
+	paymentMethod="02,02"
+}else{
+	interestPeriod="M,M"
+	interestRate="0.1289,0.1344"
+	periods="12,24"
+	paymentMethod="02,02"
+}
+
+
+execution.setVariable("credit_model_score_B",credit_model_score)
+execution.setVariable("credit_coefficient_B",credit_coefficient)
+execution.setVariable("base_limit_B",base_limit)
+execution.setVariable("credit_limit_B",credit_limit)
+execution.setVariable("rule_limit_B",rule_limit)
+execution.setVariable("cus_level_B","B")
+execution.setVariable("final_limit_B",final_limit)
+execution.setVariable("interestPeriod_B",interestPeriod)
+execution.setVariable("interestRate_B",interestRate)
+execution.setVariable("periods_B",periods)
+execution.setVariable("paymentMethod_B",paymentMethod)]]></script>
+    </scriptTask>
+    <scriptTask id="sid-5AADB91F-3B06-4954-9E8C-40A875E53531" name="C额度模型" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def main_age=
+execution.getVariable("main_age");
+
+def marriage_status=
+execution.getVariable("marriage_status");
+
+def opera_year=
+execution.getVariable("opera_year");
+
+def unsettled_business_loan_org_avg_amt=
+execution.getVariable("unsettled_business_loan_org_avg_amt");
+
+def unsettled_business_loan_org_cnt=
+execution.getVariable("unsettled_business_loan_org_cnt");
+
+def total_overdue_cnt_3y=
+execution.getVariable("total_overdue_cnt_3y");
+
+def query_cnt_3m=
+execution.getVariable("query_cnt_3m");
+
+def total_credit_used_rate=
+execution.getVariable("total_credit_used_rate");
+
+def credit_min_payed_number=
+execution.getVariable("credit_min_payed_number");
+
+
+def unsettled_mortgage_loan_limit=
+execution.getVariable("unsettled_mortgage_loan_limit");
+
+
+def couple_signment=
+execution.getVariable("couple_signment");
+
+def unsettled_loan_org_cnt=
+execution.getVariable("unsettled_loan_org_cnt");
+
+def unsettled_consume_loan_org_cnt=
+execution.getVariable("unsettled_consume_loan_org_cnt");
+
+def unsettled_small_loan_org_cnt=
+execution.getVariable("unsettled_small_loan_org_cnt");
+
+def total_credit_limit=
+execution.getVariable("total_credit_limit");
+
+
+def unsettled_bank_consume_loan_org_avg_amt=
+execution.getVariable("unsettled_bank_consume_loan_org_avg_amt");
+
+def unsettled_loan_org_avg_amt=
+execution.getVariable("unsettled_loan_org_avg_amt");
+
+def activated_credit_card_org_avg_amt=
+execution.getVariable("activated_credit_card_org_avg_amt");
+
+def activated_credit_card_org_cnt=
+execution.getVariable("activated_credit_card_org_cnt");
+
+def total_loan_overdue_cnt_3y=
+execution.getVariable("total_loan_overdue_cnt_3y");
+
+def unsettled_car_loan_total_limit=
+execution.getVariable("unsettled_car_loan_total_limit");
+
+def total_overdue_cnt_2y=
+execution.getVariable("total_overdue_cnt_2y");
+
+def unsettled_loan_org_cnt_10w=
+execution.getVariable("unsettled_loan_org_cnt_10w");
+
+def unbank_query_cnt_3m=
+execution.getVariable("unbank_query_cnt_3m");
+
+def unbank_query_cnt_6m=
+execution.getVariable("unbank_query_cnt_6m");
+
+//其它额度模型credit_model_score
+def credit_model_score=0
+if((main_age>=22 && main_age<=30) || (main_age>49 && main_age<55)){
+	credit_model_score = credit_model_score + 0.5
+}else if(main_age>30 && main_age<=49){
+	credit_model_score = credit_model_score + 1
+}
+
+if(marriage_status==2){
+	credit_model_score = credit_model_score + 2
+}else if(marriage_status==1){
+	credit_model_score = credit_model_score + 0.5
+}
+
+if(opera_year>=3 && opera_year<=7){
+	credit_model_score = credit_model_score + 1
+}else if(opera_year>7){
+	credit_model_score = credit_model_score + 0.5
+}
+
+if(unsettled_loan_org_avg_amt>=150000){
+	credit_model_score = credit_model_score + 1.5
+}else if(unsettled_loan_org_avg_amt>=100000 && unsettled_loan_org_avg_amt<150000){
+	credit_model_score = credit_model_score + 1
+}else if(unsettled_loan_org_avg_amt>=50000 && unsettled_loan_org_avg_amt<100000){
+	credit_model_score = credit_model_score + 0.5
+}
+
+if(unsettled_loan_org_cnt>=1 && unsettled_loan_org_cnt<=2){
+	credit_model_score = credit_model_score + 1.5
+}else if(unsettled_loan_org_cnt>=3 && unsettled_loan_org_cnt<=4){
+	credit_model_score = credit_model_score + 1
+}else if(unsettled_loan_org_cnt>=5 && unsettled_loan_org_cnt<=6){
+	credit_model_score = credit_model_score + 0.5
+}
+
+if(activated_credit_card_org_avg_amt>=100000){
+	credit_model_score = credit_model_score + 1.5
+}else if(activated_credit_card_org_avg_amt>=50000 && activated_credit_card_org_avg_amt<100000){
+	credit_model_score = credit_model_score + 1
+}else if(activated_credit_card_org_avg_amt>=30000 && activated_credit_card_org_avg_amt<50000){
+	credit_model_score = credit_model_score + 0.6
+}
+
+if(activated_credit_card_org_cnt>=1 && activated_credit_card_org_cnt<=2){
+	credit_model_score = credit_model_score + 1.5
+}else if(activated_credit_card_org_cnt>=3 && activated_credit_card_org_cnt<=4){
+	credit_model_score = credit_model_score + 1
+}else if(activated_credit_card_org_cnt>=5 && activated_credit_card_org_cnt<=6){
+	credit_model_score = credit_model_score + 0.5
+}
+
+if(total_loan_overdue_cnt_3y==0){
+	credit_model_score = credit_model_score + 2
+}else if(total_loan_overdue_cnt_3y>=1 && total_loan_overdue_cnt_3y<=2){
+	credit_model_score = credit_model_score + 1.5
+}else if(total_loan_overdue_cnt_3y>=3 && total_loan_overdue_cnt_3y<=5){
+	credit_model_score = credit_model_score + 1
+}else if(total_loan_overdue_cnt_3y>=6 && total_loan_overdue_cnt_3y<=8){
+	credit_model_score = credit_model_score + 0.5
+}
+
+if(total_overdue_cnt_3y>=0 && total_overdue_cnt_3y<=1){
+	credit_model_score = credit_model_score + 3
+}else if(total_overdue_cnt_3y>=2 && total_overdue_cnt_3y<=4){
+	credit_model_score = credit_model_score + 2.5
+}else if(total_overdue_cnt_3y>=5 && total_overdue_cnt_3y<=7){
+	credit_model_score = credit_model_score + 1
+}else if(total_overdue_cnt_3y>=8 && total_overdue_cnt_3y<=10){
+	credit_model_score = credit_model_score + 0.5
+}
+
+if(query_cnt_3m>=0 && query_cnt_3m<=1){
+	credit_model_score = credit_model_score + 4
+}else if(query_cnt_3m==2){
+	credit_model_score = credit_model_score + 2
+}else if(query_cnt_3m>=3 && query_cnt_3m<=4){
+	credit_model_score = credit_model_score + 1
+}
+
+if(total_credit_used_rate>=0 && total_credit_used_rate<=0.3){
+	credit_model_score = credit_model_score + 2
+}else if(total_credit_used_rate>0.3 && total_credit_used_rate<=0.5){
+	credit_model_score = credit_model_score + 1.5
+}else if(total_credit_used_rate>0.5 && total_credit_used_rate<=0.7){
+	credit_model_score = credit_model_score + 0.5
+}
+
+if(credit_min_payed_number==0){
+	credit_model_score = credit_model_score + 1
+}else if(credit_min_payed_number>=1 && credit_min_payed_number<=2){
+	credit_model_score = credit_model_score + 0.5
+}
+
+if(unsettled_car_loan_total_limit>=150000){
+	credit_model_score = credit_model_score + 3
+}else if(unsettled_car_loan_total_limit>=100000 && unsettled_car_loan_total_limit<150000){
+	credit_model_score = credit_model_score + 2.5
+}else if(unsettled_car_loan_total_limit>=70000 && unsettled_car_loan_total_limit<100000){
+	credit_model_score = credit_model_score + 2
+}else if(unsettled_car_loan_total_limit>0 && unsettled_car_loan_total_limit<70000){
+	credit_model_score = credit_model_score + 1.5
+}
+
+
+//credit_coefficient
+def credit_coefficient = 10000.0
+
+
+//base_limit
+def base_limit=Math.min(credit_model_score*credit_coefficient,200000.0)
+
+//credit_limit
+def credit_limit=Math.round(base_limit)
+
+//rule_limit
+def rule_limit=credit_limit
+if(total_overdue_cnt_2y>10){
+	rule_limit=Math.min(credit_limit,30000)
+}else if(unsettled_loan_org_cnt_10w>=6 && unsettled_loan_org_cnt_10w<=7){
+	rule_limit=Math.min(credit_limit,50000)
+}else if(main_age>=50 && couple_signment==0){
+	rule_limit=Math.min(credit_limit,50000)
+}else if(unsettled_loan_max_limit>=0 && unsettled_loan_max_limit<=100000 && unsettled_loan_org_avg_amt>=0 && unsettled_loan_org_avg_amt<50000){
+	rule_limit=Math.min(credit_limit,50000)
+}else if(unbank_query_cnt_3m==3){
+	rule_limit=Math.min(credit_limit,50000)
+}else if(unbank_query_cnt_6m==6){
+	rule_limit=Math.min(credit_limit,50000)
+}else if(credit_min_payed_number>=3 && total_credit_used_rate>=0.6 && total_credit_used_rate<0.7){
+	rule_limit=Math.min(credit_limit,50000)
+}else if(total_overdue_cnt_2y>=5 && total_overdue_cnt_2y<=10){
+	rule_limit=Math.min(credit_limit,50000)
+}else if(main_age>=50){
+	rule_limit=Math.min(credit_limit,100000)
+}else if(couple_signment==0){
+	rule_limit=Math.min(credit_limit,100000)
+}else if(unsettled_loan_org_cnt>=6 && unsettled_loan_org_cnt<=7){
+	rule_limit=Math.min(credit_limit,100000)
+}else if(unsettled_loan_max_limit>=0 && unsettled_loan_max_limit<=10 && unsettled_loan_org_avg_amt>=50000 && unsettled_loan_org_avg_amt<=100000){
+	rule_limit=Math.min(credit_limit,100000)
+}else if(total_overdue_cnt_3y>8){
+	rule_limit=Math.min(credit_limit,100000)
+}else if(query_cnt_3m>4){
+	rule_limit=Math.min(credit_limit,100000)
+}else if(total_credit_limit>=250000 && total_credit_used_rate>=0.7){
+	rule_limit=Math.min(credit_limit,100000)
+}else if(credit_min_payed_number>3){
+	rule_limit=Math.min(credit_limit,100000)
+}else if(unsettled_loan_org_cnt_10w>=4 && unsettled_loan_org_cnt_10w<=5){
+	rule_limit=Math.min(credit_limit,100000)
+}
+
+
+
+//final_limit
+def final_limit = Math.min(rule_limit,200000)
+
+if(final_limit==40000 || final_limit==140000 ||final_limit==90000 ||
+final_limit==190000 ){
+	final_limit = final_limit + 10000
+}
+
+//还款方式及利率
+def interestPeriod="M,M"
+def interestRate="0.1347,0.1344"
+def periods="12,24"
+def paymentMethod="02,02"
+
+
+execution.setVariable("credit_model_score_C",credit_model_score)
+execution.setVariable("credit_coefficient_C",credit_coefficient)
+execution.setVariable("base_limit_C",base_limit)
+execution.setVariable("credit_limit_C",credit_limit)
+execution.setVariable("rule_limit_C",rule_limit)
+execution.setVariable("cus_level_C","C")
+execution.setVariable("final_limit_C",final_limit)
+execution.setVariable("interestPeriod_C",interestPeriod)
+execution.setVariable("interestRate_C",interestRate)
+execution.setVariable("periods_C",periods)
+execution.setVariable("paymentMethod_C",paymentMethod)]]></script>
+    </scriptTask>
+    <sequenceFlow id="sid-A1896C45-4B9B-4BF6-9721-63BB9AD22E36" sourceRef="sid-6BBF848D-4850-4152-9422-22D95AF40DF1" targetRef="sid-E93ED046-5B38-4E52-9756-F01A448A9877"></sequenceFlow>
+    <sequenceFlow id="sid-F5B9812F-D9A5-4ACA-A8B8-E53A863513EE" sourceRef="sid-65FDC7F1-92BE-4F3D-90EB-8E0445DA5FF5" targetRef="sid-5AADB91F-3B06-4954-9E8C-40A875E53531"></sequenceFlow>
+    <exclusiveGateway id="sid-44031A16-9AE2-405D-B182-9C31572ABDB4"></exclusiveGateway>
+    <sequenceFlow id="sid-69ADE664-7AB1-4159-951E-41C32FCD655B" sourceRef="sid-5AADB91F-3B06-4954-9E8C-40A875E53531" targetRef="sid-44031A16-9AE2-405D-B182-9C31572ABDB4"></sequenceFlow>
+    <scriptTask id="sid-15216928-CA13-4423-9F3B-3F6873F53BB3" name="A1最终额度" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def credit_model_score_A1 = execution.getVariable("credit_model_score_A1");
+def credit_coefficient_A1 = execution.getVariable("credit_coefficient_A1");
+def base_limit_A1 = execution.getVariable("base_limit_A1");
+def credit_limit_A1 = execution.getVariable("credit_limit_A1");
+def rule_limit_A1 = execution.getVariable("rule_limit_A1");
+def final_limit_A1 = execution.getVariable("final_limit_A1");
+def interestPeriod_A1 = execution.getVariable("interestPeriod_A1");
+def interestRate_A1 = execution.getVariable("interestRate_A1");
+def periods_A1 = execution.getVariable("periods_A1");
+def paymentMethod_A1 = execution.getVariable("paymentMethod_A1");
+def final_limit_A2 = execution.getVariable("final_limit_A2");
+def final_limit_B = execution.getVariable("final_limit_B");
+def unsettled_mortgage_loan_limit = execution.getVariable("unsettled_mortgage_loan_limit");
+def unsettled_bank_business_loan_org_avg_amt = execution.getVariable("unsettled_bank_business_loan_org_avg_amt");
+def opera_year = execution.getVariable("opera_year");
+def sp_credit_coefficient = execution.getVariable("sp_credit_coefficient");
+
+def final_limit = final_limit_A1
+if(unsettled_mortgage_loan_limit>200000){
+	final_limit = Math.max(final_limit,final_limit_A2)
+}
+if(unsettled_bank_business_loan_org_avg_amt>50000 && opera_year>=2){
+	final_limit = Math.max(final_limit,final_limit_B)
+
+}
+final_limit = Math.min(Math.round(final_limit*sp_credit_coefficient/10000)*10000,300000)
+
+
+
+
+execution.setVariable("credit_model_score",credit_model_score_A1)
+execution.setVariable("credit_coefficient",credit_coefficient_A1)
+execution.setVariable("base_limit",base_limit_A1)
+execution.setVariable("credit_limit",credit_limit_A1)
+execution.setVariable("rule_limit",rule_limit_A1)
+execution.setVariable("cus_level","A1")
+execution.setVariable("final_limit",final_limit)
+execution.setVariable("interestPeriod",interestPeriod_A1)
+execution.setVariable("interestRate",interestRate_A1)
+execution.setVariable("periods",periods_A1)
+execution.setVariable("paymentMethod",paymentMethod_A1)
+execution.setVariable("desc", "/");
+execution.setVariable("segment_name", "/");
+execution.setVariable("segment_value", "/");
+execution.setVariable("strategy_branch", "/");
+execution.setVariable("out_strategyBranch", "fffff");]]></script>
+    </scriptTask>
+    <endEvent id="sid-C99C0674-76E6-4853-9C84-ED3F2D2C2822"></endEvent>
+    <exclusiveGateway id="sid-CAEBC355-2468-434E-98A2-32F5CD1D0CBB"></exclusiveGateway>
+    <sequenceFlow id="sid-39B2AD39-0515-4542-8EDF-D06FF172D579" sourceRef="sid-44031A16-9AE2-405D-B182-9C31572ABDB4" targetRef="sid-CAEBC355-2468-434E-98A2-32F5CD1D0CBB">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${unsettled_house_loan_monthly_repay_amt<=0}]]></conditionExpression>
+    </sequenceFlow>
+    <scriptTask id="sid-16AB8430-9941-4562-83FD-94FAED64D83D" name="A2最终额度" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def credit_model_score_A2 = execution.getVariable("credit_model_score_A2");
+def credit_coefficient_A2 = execution.getVariable("credit_coefficient_A2");
+def base_limit_A2 = execution.getVariable("base_limit_A2");
+def credit_limit_A2 = execution.getVariable("credit_limit_A2");
+def rule_limit_A2 = execution.getVariable("rule_limit_A2");
+def final_limit_A2 = execution.getVariable("final_limit_A2");
+def interestPeriod_A2 = execution.getVariable("interestPeriod_A2");
+def interestRate_A2 = execution.getVariable("interestRate_A2");
+def periods_A2 = execution.getVariable("periods_A2");
+def paymentMethod_A2 = execution.getVariable("paymentMethod_A2");
+def final_limit_B = execution.getVariable("final_limit_B");
+def unsettled_mortgage_loan_limit = execution.getVariable("unsettled_mortgage_loan_limit");
+def unsettled_bank_business_loan_org_avg_amt = execution.getVariable("unsettled_bank_business_loan_org_avg_amt");
+def opera_year = execution.getVariable("opera_year");
+def sp_credit_coefficient = execution.getVariable("sp_credit_coefficient");
+
+def final_limit = final_limit_A2
+
+if(unsettled_bank_business_loan_org_avg_amt>50000 && opera_year>=2){
+	final_limit = Math.max(final_limit,final_limit_B)
+}
+final_limit = Math.min(Math.round(final_limit*sp_credit_coefficient/10000)*10000,300000)
+
+
+
+execution.setVariable("credit_model_score",credit_model_score_A2)
+execution.setVariable("credit_coefficient",credit_coefficient_A2)
+execution.setVariable("base_limit",base_limit_A2)
+execution.setVariable("credit_limit",credit_limit_A2)
+execution.setVariable("rule_limit",rule_limit_A2)
+execution.setVariable("cus_level","A2")
+execution.setVariable("final_limit",final_limit)
+execution.setVariable("interestPeriod",interestPeriod_A2)
+execution.setVariable("interestRate",interestRate_A2)
+execution.setVariable("periods",periods_A2)
+execution.setVariable("paymentMethod",paymentMethod_A2)
+execution.setVariable("desc", "/");
+execution.setVariable("segment_name", "/");
+execution.setVariable("segment_value", "/");
+execution.setVariable("strategy_branch", "/");
+execution.setVariable("out_strategyBranch", "fffff");]]></script>
+    </scriptTask>
+    <endEvent id="sid-E32BCAB4-F017-41DE-9552-A7A04F2CA078"></endEvent>
+    <exclusiveGateway id="sid-66E88F43-7B99-49E6-8271-E4DB55DA43DC"></exclusiveGateway>
+    <sequenceFlow id="sid-391F46AC-DE27-4210-AC35-220528BC3A6E" sourceRef="sid-CAEBC355-2468-434E-98A2-32F5CD1D0CBB" targetRef="sid-16AB8430-9941-4562-83FD-94FAED64D83D">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${unsettled_mortgage_loan_limit>200000 && opera_year>=1}]]></conditionExpression>
+    </sequenceFlow>
+    <scriptTask id="sid-05CF5DE8-2822-47D7-B7A1-DA45D0E62985" name="B最终额度" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def credit_model_score_B = execution.getVariable("credit_model_score_B");
+def credit_coefficient_B = execution.getVariable("credit_coefficient_B");
+def base_limit_B = execution.getVariable("base_limit_B");
+def credit_limit_B = execution.getVariable("credit_limit_B");
+def rule_limit_B = execution.getVariable("rule_limit_B");
+def interestPeriod_B = execution.getVariable("interestPeriod_B");
+def interestRate_B = execution.getVariable("interestRate_B");
+def periods_B = execution.getVariable("periods_B");
+def paymentMethod_B = execution.getVariable("paymentMethod_B");
+def final_limit_B = execution.getVariable("final_limit_B");
+def sp_credit_coefficient = execution.getVariable("sp_credit_coefficient");
+
+def final_limit = Math.min(Math.round(final_limit_B*sp_credit_coefficient/10000)*10000,300000)
+
+
+
+
+execution.setVariable("credit_model_score",credit_model_score_B)
+execution.setVariable("credit_coefficient",credit_coefficient_B)
+execution.setVariable("base_limit",base_limit_B)
+execution.setVariable("credit_limit",credit_limit_B)
+execution.setVariable("rule_limit",rule_limit_B)
+execution.setVariable("cus_level","B")
+execution.setVariable("final_limit",final_limit)
+execution.setVariable("interestPeriod",interestPeriod_B)
+execution.setVariable("interestRate",interestRate_B)
+execution.setVariable("periods",periods_B)
+execution.setVariable("paymentMethod",paymentMethod_B)
+execution.setVariable("desc", "/");
+execution.setVariable("segment_name", "/");
+execution.setVariable("segment_value", "/");
+execution.setVariable("strategy_branch", "/");
+execution.setVariable("out_strategyBranch", "fffff");]]></script>
+    </scriptTask>
+    <endEvent id="sid-CD921BC2-783A-4009-AA45-6D72714C7BD2"></endEvent>
+    <exclusiveGateway id="sid-6EA3C711-5E21-4BA7-BAAD-F16DC29C914C"></exclusiveGateway>
+    <scriptTask id="sid-5EF501A2-90BA-41AC-93EA-02337BB37C5F" name="C最终额度" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def credit_model_score_C = execution.getVariable("credit_model_score_C");
+def credit_coefficient_C = execution.getVariable("credit_coefficient_C");
+def base_limit_C = execution.getVariable("base_limit_C");
+def credit_limit_C = execution.getVariable("credit_limit_C");
+def rule_limit_C = execution.getVariable("rule_limit_C");
+def interestPeriod_C = execution.getVariable("interestPeriod_C");
+def interestRate_C = execution.getVariable("interestRate_C");
+def periods_C = execution.getVariable("periods_C");
+def paymentMethod_C = execution.getVariable("paymentMethod_C");
+def final_limit_C = execution.getVariable("final_limit_C");
+def sp_credit_coefficient = execution.getVariable("sp_credit_coefficient");
+
+def final_limit = Math.min(Math.round(final_limit_C*sp_credit_coefficient/10000)*10000,200000)
+
+
+
+execution.setVariable("credit_model_score",credit_model_score_C)
+execution.setVariable("credit_coefficient",credit_coefficient_C)
+execution.setVariable("base_limit",base_limit_C)
+execution.setVariable("credit_limit",credit_limit_C)
+execution.setVariable("rule_limit",rule_limit_C)
+execution.setVariable("cus_level","C")
+execution.setVariable("final_limit",final_limit)
+execution.setVariable("interestPeriod",interestPeriod_C)
+execution.setVariable("interestRate",interestRate_C)
+execution.setVariable("periods",periods_C)
+execution.setVariable("paymentMethod",paymentMethod_C)
+execution.setVariable("desc", "/");
+execution.setVariable("segment_name", "/");
+execution.setVariable("segment_value", "/");
+execution.setVariable("strategy_branch", "/");
+execution.setVariable("out_strategyBranch", "fffff");]]></script>
+    </scriptTask>
+    <sequenceFlow id="sid-3E9575C7-28D1-4E4A-AFF6-085A2DD53943" sourceRef="sid-66E88F43-7B99-49E6-8271-E4DB55DA43DC" targetRef="sid-6EA3C711-5E21-4BA7-BAAD-F16DC29C914C">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${unsettled_bank_business_loan_org_avg_amt<=50000}]]></conditionExpression>
+    </sequenceFlow>
+    <endEvent id="sid-AA03B904-B578-41E1-9583-EC1FF44AB10F"></endEvent>
+    <sequenceFlow id="sid-FA1E0944-1F2C-421E-A042-869C77A4ECA3" sourceRef="sid-5EF501A2-90BA-41AC-93EA-02337BB37C5F" targetRef="sid-AA03B904-B578-41E1-9583-EC1FF44AB10F"></sequenceFlow>
+    <sequenceFlow id="sid-96A979BB-9E3C-41F6-BF09-659461E3F81A" sourceRef="sid-8DDE46FB-C96F-4809-B0BC-2464A3ACB704" targetRef="sid-53159169-ED76-4C44-9083-B41DB87FB356">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${segment_name=='loan_amt'}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-D692DE70-A4C6-4443-B7EE-B1904C35E7CC" sourceRef="sid-8DDE46FB-C96F-4809-B0BC-2464A3ACB704" targetRef="sid-DE2FDA32-396C-464B-9215-1D28D97E06CD">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${segment_name=='HAND_SHAKE'}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-2435DBCB-D50F-46F9-BC0B-C46AD8E6D5C0" sourceRef="sid-6EA3C711-5E21-4BA7-BAAD-F16DC29C914C" targetRef="sid-5EF501A2-90BA-41AC-93EA-02337BB37C5F"></sequenceFlow>
+    <sequenceFlow id="sid-B9C8FF65-2439-4E6A-9313-200B7DD6DBAB" sourceRef="sid-05CF5DE8-2822-47D7-B7A1-DA45D0E62985" targetRef="sid-CD921BC2-783A-4009-AA45-6D72714C7BD2"></sequenceFlow>
+    <sequenceFlow id="sid-1628F6EC-71F1-4721-A627-EEDBC8D1C975" sourceRef="sid-16AB8430-9941-4562-83FD-94FAED64D83D" targetRef="sid-E32BCAB4-F017-41DE-9552-A7A04F2CA078"></sequenceFlow>
+    <sequenceFlow id="sid-56B83913-2E16-4C17-9D4B-2EAADFE911BD" sourceRef="sid-15216928-CA13-4423-9F3B-3F6873F53BB3" targetRef="sid-C99C0674-76E6-4853-9C84-ED3F2D2C2822"></sequenceFlow>
+    <businessRuleTask id="sid-D36DABBC-F250-453E-9D44-C8B88FB90B82" name="policy" flowable:ruleVariablesInput="${inputVar},${outputVar},${varRepo},${codeRepo}" flowable:rules="UB01,UB02,UB03,UB04">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.RuleTaskExecutionListener"></flowable:executionListener>
+      </extensionElements>
+    </businessRuleTask>
+    <serviceTask id="sid-A85C3B90-9334-4763-A786-352DD892DD19" name="policy_risk_tips" flowable:class="cn.magfin.stratgy.delegate.CodeTranslateService">
+      <extensionElements>
+        <flowable:field name="decisionName">
+          <flowable:string><![CDATA[s_quick_loan_policy]]></flowable:string>
+        </flowable:field>
+      </extensionElements>
+    </serviceTask>
+    <scriptTask id="sid-D9FB2912-47CA-4800-B4A1-E2CD64075F09" name="policy_next_step" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[execution.setVariable("desc", "征信策略");
+execution.setVariable("segment_name", "credit");
+execution.setVariable("segment_value", "0X20");
+execution.setVariable("strategy_branch", "credit");
+execution.setVariable("out_strategyBranch", "41001");]]></script>
+    </scriptTask>
+    <sequenceFlow id="sid-C529CCB1-03FD-46E8-9EE7-5CD1C3C11E5A" sourceRef="sid-D36DABBC-F250-453E-9D44-C8B88FB90B82" targetRef="sid-A85C3B90-9334-4763-A786-352DD892DD19"></sequenceFlow>
+    <sequenceFlow id="sid-7572BC96-2C99-474D-9224-F89CA85A6678" sourceRef="sid-A85C3B90-9334-4763-A786-352DD892DD19" targetRef="sid-D9FB2912-47CA-4800-B4A1-E2CD64075F09"></sequenceFlow>
+    <endEvent id="sid-C4BB59FE-0684-446E-8119-5AB8B640CEF0"></endEvent>
+    <sequenceFlow id="sid-A6E6BAC3-3E77-4F79-81E8-8088FBA085E5" sourceRef="sid-D9FB2912-47CA-4800-B4A1-E2CD64075F09" targetRef="sid-C4BB59FE-0684-446E-8119-5AB8B640CEF0"></sequenceFlow>
+    <sequenceFlow id="sid-2EDF7461-AC02-4632-8321-6462F001C7B1" sourceRef="sid-8DDE46FB-C96F-4809-B0BC-2464A3ACB704" targetRef="sid-D36DABBC-F250-453E-9D44-C8B88FB90B82">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${segment_name=='policy'}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-D0E4AA0E-8207-4DFF-9176-3B4113019BF8" sourceRef="sid-8DDE46FB-C96F-4809-B0BC-2464A3ACB704" targetRef="sid-6985CF83-FA80-4BCE-9737-F1410202490E">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${segment_name=='credit'}]]></conditionExpression>
+    </sequenceFlow>
+    <scriptTask id="sid-397E35EA-EC3A-4859-B4EB-B3F68D18D82C" name="配偶评分卡" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def couple_signment = execution.getVariable("couple_signment");
+def sp_age = execution.getVariable("sp_age");
+def sp_marry_status = execution.getVariable("sp_marry_status");
+def sp_exists_children = execution.getVariable("sp_exists_children");
+def sp_paying_public_reserve_funds = execution.getVariable("sp_paying_public_reserve_funds");
+def sp_negative_record_cnt = execution.getVariable("sp_negative_record_cnt");
+def sp_having_loan = execution.getVariable("sp_having_loan");
+def sp_on_loan_business_loan_avg = execution.getVariable("sp_on_loan_business_loan_avg");
+def sp_overdue_cnt_max = execution.getVariable("sp_overdue_cnt_max");
+def sp_total_overdue_cnt_3y = execution.getVariable("sp_total_overdue_cnt_3y");
+def sp_query_cnt_3m = execution.getVariable("sp_query_cnt_3m");
+def sp_total_credit_used_rate = execution.getVariable("sp_total_credit_used_rate");
+def sp_credit_min_payed_number = execution.getVariable("sp_credit_min_payed_number");
+
+if(couple_signment==1){
+	def sp_score = 0
+	if(sp_age>=22 && sp_age<=30){
+		sp_score = sp_score + 5
+	}else if(sp_age>49 && sp_age<55){
+		sp_score = sp_score + 5
+	}else if(sp_age>30 && sp_age<=49){
+		sp_score = sp_score + 8
+	}else if(sp_age>=55 && sp_age<=60){
+		sp_score = sp_score + 2
+	}
+	if(sp_marry_status=="MARRIED" && sp_exists_children=="Y"){
+		sp_score = sp_score + 8
+	}else if(sp_marry_status=="MARRIED" && sp_exists_children=="N"){
+		sp_score = sp_score + 5
+	}else if(sp_marry_status=="ZAIHUN" && sp_exists_children=="Y"){
+		sp_score = sp_score + 4
+	}else if(sp_marry_status=="ZAIHUN" && sp_exists_children=="N"){
+		sp_score = sp_score + 3
+	}
+	if(sp_paying_public_reserve_funds==1){
+		sp_score = sp_score + 6
+	}
+	if(sp_negative_record_cnt==0){
+		sp_score = sp_score + 5
+	}
+	if(sp_having_loan==1){
+		sp_score = sp_score + 10
+	}else if(sp_having_loan==2){
+		sp_score = sp_score + 5
+	}
+	if(sp_on_loan_business_loan_avg>300000){
+		sp_score = sp_score + 12
+	}else if(sp_on_loan_business_loan_avg>100000 && sp_on_loan_business_loan_avg<=300000){
+		sp_score = sp_score + 8
+	}
+	if(sp_overdue_cnt_max==0){
+		sp_score = sp_score + 10
+	}else if(sp_overdue_cnt_max==1){
+		sp_score = sp_score + 6
+	}else if(sp_overdue_cnt_max==2){
+		sp_score = sp_score + 2
+	}
+	if(sp_total_overdue_cnt_3y==0){
+		sp_score = sp_score + 12
+	}else if(sp_total_overdue_cnt_3y>0 && sp_total_overdue_cnt_3y<=5){
+		sp_score = sp_score + 8
+	}
+	if(sp_query_cnt_3m>=0 && sp_query_cnt_3m<=2){
+		sp_score = sp_score + 12
+	}else if(sp_query_cnt_3m>=3 && sp_query_cnt_3m<=4){
+		sp_score = sp_score + 6
+	}
+	if(sp_total_credit_used_rate>=0.0 && sp_total_credit_used_rate<=0.5){
+		sp_score = sp_score + 10
+	}else if(sp_total_credit_used_rate>0.5 && sp_total_credit_used_rate<=0.7){
+		sp_score = sp_score + 5
+	}
+	if(sp_credit_min_payed_number==0){
+		sp_score = sp_score + 7
+	}else if(sp_credit_min_payed_number>=1 && sp_credit_min_payed_number<=2){
+		sp_score = sp_score + 3
+	}
+	
+	if(sp_score<=50){
+		execution.setVariable("sp_credit_coefficient",1.1)
+	}else if(sp_score>50 && sp_score<=60){
+		execution.setVariable("sp_credit_coefficient",1.2)
+	}else if(sp_score>60 && sp_score<=70){
+		execution.setVariable("sp_credit_coefficient",1.3)
+	}else if(sp_score>70 && sp_score<=80){
+		execution.setVariable("sp_credit_coefficient",1.4)
+	}else if(sp_score>80){
+		execution.setVariable("sp_credit_coefficient",1.5)
+	}
+	execution.setVariable("sp_score",sp_score)
+}else{
+	execution.setVariable("sp_credit_coefficient",1)
+}]]></script>
+    </scriptTask>
+    <sequenceFlow id="sid-E4819F63-ACE0-4E4D-88FF-0C157AA22D9F" sourceRef="sid-53159169-ED76-4C44-9083-B41DB87FB356" targetRef="sid-397E35EA-EC3A-4859-B4EB-B3F68D18D82C"></sequenceFlow>
+    <sequenceFlow id="sid-10770B68-B6B5-4FA2-8390-D80907A42FCD" sourceRef="sid-397E35EA-EC3A-4859-B4EB-B3F68D18D82C" targetRef="sid-6BBF848D-4850-4152-9422-22D95AF40DF1"></sequenceFlow>
+    <sequenceFlow id="sid-8E710A55-F703-485B-9D3B-333CEEC6FAEE" sourceRef="sid-CAEBC355-2468-434E-98A2-32F5CD1D0CBB" targetRef="sid-66E88F43-7B99-49E6-8271-E4DB55DA43DC">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${unsettled_mortgage_loan_limit<=200000}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-FBF2C1E0-44F8-4F73-913E-9A7D8DB9AF63" sourceRef="sid-66E88F43-7B99-49E6-8271-E4DB55DA43DC" targetRef="sid-05CF5DE8-2822-47D7-B7A1-DA45D0E62985">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${unsettled_bank_business_loan_org_avg_amt>50000 && opera_year>=2}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-86BB7406-B8C2-43EA-ADA1-A38C0108675D" sourceRef="sid-44031A16-9AE2-405D-B182-9C31572ABDB4" targetRef="sid-15216928-CA13-4423-9F3B-3F6873F53BB3">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${unsettled_house_loan_monthly_repay_amt>0 && opera_year>=1}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-EA0F39DC-833C-43B2-ACCF-961BD2BA602B" sourceRef="sid-E93ED046-5B38-4E52-9756-F01A448A9877" targetRef="sid-65FDC7F1-92BE-4F3D-90EB-8E0445DA5FF5"></sequenceFlow>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_ZJ_S_QUICK_LOAN_DH">
+    <bpmndi:BPMNPlane bpmnElement="ZJ_S_QUICK_LOAN_DH" id="BPMNPlane_ZJ_S_QUICK_LOAN_DH">
+      <bpmndi:BPMNShape bpmnElement="startEvent1" id="BPMNShape_startEvent1">
+        <omgdc:Bounds height="30.0" width="30.0" x="89.99999731779104" y="163.99999488890182"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-BA66BD60-EE8A-4975-9070-3E612A195845" id="BPMNShape_sid-BA66BD60-EE8A-4975-9070-3E612A195845">
+        <omgdc:Bounds height="80.0" width="100.0" x="165.00000232458132" y="137.99999693740514"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-8DDE46FB-C96F-4809-B0BC-2464A3ACB704" id="BPMNShape_sid-8DDE46FB-C96F-4809-B0BC-2464A3ACB704">
+        <omgdc:Bounds height="40.0" width="40.0" x="330.00000464916263" y="157.9999972191726"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-DE2FDA32-396C-464B-9215-1D28D97E06CD" id="BPMNShape_sid-DE2FDA32-396C-464B-9215-1D28D97E06CD">
+        <omgdc:Bounds height="80.0" width="100.0" x="485.7999798089269" y="40.99999879300596"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-6E538A69-6282-4DD1-B143-1C1855C6C481" id="BPMNShape_sid-6E538A69-6282-4DD1-B143-1C1855C6C481">
+        <omgdc:Bounds height="28.0" width="28.0" x="659.9999901652337" y="66.99999779462819"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-6985CF83-FA80-4BCE-9737-F1410202490E" id="BPMNShape_sid-6985CF83-FA80-4BCE-9737-F1410202490E">
+        <omgdc:Bounds height="80.0" width="100.0" x="485.7999580919761" y="138.99999281764053"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-BAC2E4B9-9736-4A38-9601-4F8BFEAD562C" id="BPMNShape_sid-BAC2E4B9-9736-4A38-9601-4F8BFEAD562C">
+        <omgdc:Bounds height="80.0" width="100.0" x="674.9999698251495" y="138.99999281764053"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-214CF6C1-C90C-46CC-94B5-AFBC8AD0A863" id="BPMNShape_sid-214CF6C1-C90C-46CC-94B5-AFBC8AD0A863">
+        <omgdc:Bounds height="80.0" width="100.0" x="854.9999745190149" y="138.99999281764053"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-63AC0A63-0BEC-4ED3-8FE4-8F3AEB22F14C" id="BPMNShape_sid-63AC0A63-0BEC-4ED3-8FE4-8F3AEB22F14C">
+        <omgdc:Bounds height="28.0" width="28.0" x="1034.9999845772984" y="164.99999243021034"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-53159169-ED76-4C44-9083-B41DB87FB356" id="BPMNShape_sid-53159169-ED76-4C44-9083-B41DB87FB356">
+        <omgdc:Bounds height="80.0" width="100.0" x="300.00000887567415" y="390.000004860489"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-6BBF848D-4850-4152-9422-22D95AF40DF1" id="BPMNShape_sid-6BBF848D-4850-4152-9422-22D95AF40DF1">
+        <omgdc:Bounds height="80.0" width="100.0" x="600.0000084530229" y="390.000004860489"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-E93ED046-5B38-4E52-9756-F01A448A9877" id="BPMNShape_sid-E93ED046-5B38-4E52-9756-F01A448A9877">
+        <omgdc:Bounds height="80.0" width="100.0" x="735.0000103549531" y="389.9999993660241"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-65FDC7F1-92BE-4F3D-90EB-8E0445DA5FF5" id="BPMNShape_sid-65FDC7F1-92BE-4F3D-90EB-8E0445DA5FF5">
+        <omgdc:Bounds height="80.0" width="100.0" x="885.0000124682089" y="389.9999993660241"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-5AADB91F-3B06-4954-9E8C-40A875E53531" id="BPMNShape_sid-5AADB91F-3B06-4954-9E8C-40A875E53531">
+        <omgdc:Bounds height="80.0" width="100.00000000000011" x="1020.000014370139" y="389.9999993660241"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-44031A16-9AE2-405D-B182-9C31572ABDB4" id="BPMNShape_sid-44031A16-9AE2-405D-B182-9C31572ABDB4">
+        <omgdc:Bounds height="40.0" width="40.0" x="1050.0000291629294" y="554.9999832172294"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-15216928-CA13-4423-9F3B-3F6873F53BB3" id="BPMNShape_sid-15216928-CA13-4423-9F3B-3F6873F53BB3">
+        <omgdc:Bounds height="80.0" width="100.0" x="836.7999371707466" y="534.9999837577346"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-C99C0674-76E6-4853-9C84-ED3F2D2C2822" id="BPMNShape_sid-C99C0674-76E6-4853-9C84-ED3F2D2C2822">
+        <omgdc:Bounds height="28.0" width="28.0" x="689.9999588727966" y="560.9999753981836"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-CAEBC355-2468-434E-98A2-32F5CD1D0CBB" id="BPMNShape_sid-CAEBC355-2468-434E-98A2-32F5CD1D0CBB">
+        <omgdc:Bounds height="40.0" width="40.0" x="1050.0000291629294" y="674.9999893036764"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-16AB8430-9941-4562-83FD-94FAED64D83D" id="BPMNShape_sid-16AB8430-9941-4562-83FD-94FAED64D83D">
+        <omgdc:Bounds height="80.0" width="100.0" x="836.7999621093282" y="654.9999801814561"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-E32BCAB4-F017-41DE-9552-A7A04F2CA078" id="BPMNShape_sid-E32BCAB4-F017-41DE-9552-A7A04F2CA078">
+        <omgdc:Bounds height="28.0" width="28.0" x="689.9999588727966" y="680.9999797940259"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-66E88F43-7B99-49E6-8271-E4DB55DA43DC" id="BPMNShape_sid-66E88F43-7B99-49E6-8271-E4DB55DA43DC">
+        <omgdc:Bounds height="40.0" width="40.0" x="1050.00004395572" y="779.9999876537116"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-05CF5DE8-2822-47D7-B7A1-DA45D0E62985" id="BPMNShape_sid-05CF5DE8-2822-47D7-B7A1-DA45D0E62985">
+        <omgdc:Bounds height="80.0" width="100.0" x="836.7999496400373" y="759.9999770522123"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-CD921BC2-783A-4009-AA45-6D72714C7BD2" id="BPMNShape_sid-CD921BC2-783A-4009-AA45-6D72714C7BD2">
+        <omgdc:Bounds height="28.0" width="28.0" x="689.9999691545972" y="785.9999766647821"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-6EA3C711-5E21-4BA7-BAAD-F16DC29C914C" id="BPMNShape_sid-6EA3C711-5E21-4BA7-BAAD-F16DC29C914C">
+        <omgdc:Bounds height="40.0" width="40.0" x="1050.0000291629294" y="889.9999862232003"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-5EF501A2-90BA-41AC-93EA-02337BB37C5F" id="BPMNShape_sid-5EF501A2-90BA-41AC-93EA-02337BB37C5F">
+        <omgdc:Bounds height="80.0" width="100.0" x="836.7999621093282" y="869.99998703599"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-AA03B904-B578-41E1-9583-EC1FF44AB10F" id="BPMNShape_sid-AA03B904-B578-41E1-9583-EC1FF44AB10F">
+        <omgdc:Bounds height="28.0" width="28.0" x="689.9999691545972" y="895.9999736845499"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-D36DABBC-F250-453E-9D44-C8B88FB90B82" id="BPMNShape_sid-D36DABBC-F250-453E-9D44-C8B88FB90B82">
+        <omgdc:Bounds height="80.0" width="100.0" x="485.7999580919761" y="268.199988177419"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-A85C3B90-9334-4763-A786-352DD892DD19" id="BPMNShape_sid-A85C3B90-9334-4763-A786-352DD892DD19">
+        <omgdc:Bounds height="80.0" width="100.0" x="680.7999667584904" y="268.199988177419"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-D9FB2912-47CA-4800-B4A1-E2CD64075F09" id="BPMNShape_sid-D9FB2912-47CA-4800-B4A1-E2CD64075F09">
+        <omgdc:Bounds height="80.0" width="100.0" x="854.9999617785227" y="268.1999841809278"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-C4BB59FE-0684-446E-8119-5AB8B640CEF0" id="BPMNShape_sid-C4BB59FE-0684-446E-8119-5AB8B640CEF0">
+        <omgdc:Bounds height="28.0" width="28.0" x="1034.999969154597" y="294.1999877899888"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-397E35EA-EC3A-4859-B4EB-B3F68D18D82C" id="BPMNShape_sid-397E35EA-EC3A-4859-B4EB-B3F68D18D82C">
+        <omgdc:Bounds height="80.0" width="100.0" x="450.0000063397672" y="390.000010354954"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="sid-A6E6BAC3-3E77-4F79-81E8-8088FBA085E5" id="BPMNEdge_sid-A6E6BAC3-3E77-4F79-81E8-8088FBA085E5">
+        <omgdi:waypoint x="954.9499590710201" y="308.1999854328207"></omgdi:waypoint>
+        <omgdi:waypoint x="1034.999969154597" y="308.19998743910793"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-8E710A55-F703-485B-9D3B-333CEEC6FAEE" id="BPMNEdge_sid-8E710A55-F703-485B-9D3B-333CEEC6FAEE">
+        <omgdi:waypoint x="1070.4086857231557" y="714.5319030270198"></omgdi:waypoint>
+        <omgdi:waypoint x="1070.095041159966" y="780.095222946189"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-0870C9E1-138B-4368-8C6A-07E74503B54F" id="BPMNEdge_sid-0870C9E1-138B-4368-8C6A-07E74503B54F">
+        <omgdi:waypoint x="585.7499798089269" y="80.99999843179839"></omgdi:waypoint>
+        <omgdi:waypoint x="659.9999901652337" y="80.9999978954051"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-3E9575C7-28D1-4E4A-AFF6-085A2DD53943" id="BPMNEdge_sid-3E9575C7-28D1-4E4A-AFF6-085A2DD53943">
+        <omgdi:waypoint x="1070.412885400885" y="819.5281524712319"></omgdi:waypoint>
+        <omgdi:waypoint x="1070.0907136529695" y="890.0908979926639"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-69ADE664-7AB1-4159-951E-41C32FCD655B" id="BPMNEdge_sid-69ADE664-7AB1-4159-951E-41C32FCD655B">
+        <omgdi:waypoint x="1070.0000184458083" y="469.94999936602414"></omgdi:waypoint>
+        <omgdi:waypoint x="1070.0000271225445" y="554.9999832172294"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-56B83913-2E16-4C17-9D4B-2EAADFE911BD" id="BPMNEdge_sid-56B83913-2E16-4C17-9D4B-2EAADFE911BD">
+        <omgdi:waypoint x="836.7999371707313" y="574.9999814712052"></omgdi:waypoint>
+        <omgdi:waypoint x="717.9498832202352" y="574.9999760361254"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-86BB7406-B8C2-43EA-ADA1-A38C0108675D" id="BPMNEdge_sid-86BB7406-B8C2-43EA-ADA1-A38C0108675D">
+        <omgdi:waypoint x="1050.4454440966686" y="575.4453981509686"></omgdi:waypoint>
+        <omgdi:waypoint x="936.7499371707057" y="575.135938904686"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-A1896C45-4B9B-4BF6-9721-63BB9AD22E36" id="BPMNEdge_sid-A1896C45-4B9B-4BF6-9721-63BB9AD22E36">
+        <omgdi:waypoint x="699.9500084530229" y="430.00000282550207"></omgdi:waypoint>
+        <omgdi:waypoint x="735.0000096505346" y="430.0000013989761"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-FA1E0944-1F2C-421E-A042-869C77A4ECA3" id="BPMNEdge_sid-FA1E0944-1F2C-421E-A042-869C77A4ECA3">
+        <omgdi:waypoint x="836.799961727117" y="909.9999833840642"></omgdi:waypoint>
+        <omgdi:waypoint x="717.9498935009669" y="909.9999747034373"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-D0E4AA0E-8207-4DFF-9176-3B4113019BF8" id="BPMNEdge_sid-D0E4AA0E-8207-4DFF-9176-3B4113019BF8">
+        <omgdi:waypoint x="369.39393999371373" y="178.55099247853548"></omgdi:waypoint>
+        <omgdi:waypoint x="485.79995809196487" y="178.86507761955818"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-391F46AC-DE27-4210-AC35-220528BC3A6E" id="BPMNEdge_sid-391F46AC-DE27-4210-AC35-220528BC3A6E">
+        <omgdi:waypoint x="1050.4454430314568" y="695.4454031722236"></omgdi:waypoint>
+        <omgdi:waypoint x="936.7499621092618" y="695.135937974262"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-1628F6EC-71F1-4721-A627-EEDBC8D1C975" id="BPMNEdge_sid-1628F6EC-71F1-4721-A627-EEDBC8D1C975">
+        <omgdi:waypoint x="836.7999231944644" y="694.9999800754849"></omgdi:waypoint>
+        <omgdi:waypoint x="717.9498832219414" y="694.9999798235918"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-EA0F39DC-833C-43B2-ACCF-961BD2BA602B" id="BPMNEdge_sid-EA0F39DC-833C-43B2-ACCF-961BD2BA602B">
+        <omgdi:waypoint x="834.9500103549531" y="429.9999993660241"></omgdi:waypoint>
+        <omgdi:waypoint x="885.0000124681231" y="429.9999993660241"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-F8422615-BFD4-4C55-AA09-B8E3229796A8" id="BPMNEdge_sid-F8422615-BFD4-4C55-AA09-B8E3229796A8">
+        <omgdi:waypoint x="585.7499580919762" y="178.99999281764053"></omgdi:waypoint>
+        <omgdi:waypoint x="674.9999698251495" y="178.99999281764053"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-96A979BB-9E3C-41F6-BF09-659461E3F81A" id="BPMNEdge_sid-96A979BB-9E3C-41F6-BF09-659461E3F81A">
+        <omgdi:waypoint x="350.4621563653096" y="197.4839574720781"></omgdi:waypoint>
+        <omgdi:waypoint x="350.0794316611373" y="390.000004860489"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-C529CCB1-03FD-46E8-9EE7-5CD1C3C11E5A" id="BPMNEdge_sid-C529CCB1-03FD-46E8-9EE7-5CD1C3C11E5A">
+        <omgdi:waypoint x="585.7499580918907" y="308.199988177419"></omgdi:waypoint>
+        <omgdi:waypoint x="680.7999667584904" y="308.199988177419"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-E4819F63-ACE0-4E4D-88FF-0C157AA22D9F" id="BPMNEdge_sid-E4819F63-ACE0-4E4D-88FF-0C157AA22D9F">
+        <omgdi:waypoint x="399.95000578105385" y="430.00000669014577"></omgdi:waypoint>
+        <omgdi:waypoint x="450.0000063397375" y="430.0000085234657"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-B9C8FF65-2439-4E6A-9313-200B7DD6DBAB" id="BPMNEdge_sid-B9C8FF65-2439-4E6A-9313-200B7DD6DBAB">
+        <omgdi:waypoint x="836.7999496400373" y="799.9999769462413"></omgdi:waypoint>
+        <omgdi:waypoint x="717.9498935039757" y="799.9999766943481"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-FBF2C1E0-44F8-4F73-913E-9A7D8DB9AF63" id="BPMNEdge_sid-FBF2C1E0-44F8-4F73-913E-9A7D8DB9AF63">
+        <omgdi:waypoint x="1050.4454576704443" y="800.4454013684477"></omgdi:waypoint>
+        <omgdi:waypoint x="936.749949640015" y="800.135935227073"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-2435DBCB-D50F-46F9-BC0B-C46AD8E6D5C0" id="BPMNEdge_sid-2435DBCB-D50F-46F9-BC0B-C46AD8E6D5C0">
+        <omgdi:waypoint x="1050.4454441190437" y="910.4454011793154"></omgdi:waypoint>
+        <omgdi:waypoint x="936.7499621093282" y="910.1359421273612"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-39B2AD39-0515-4542-8EDF-D06FF172D579" id="BPMNEdge_sid-39B2AD39-0515-4542-8EDF-D06FF172D579">
+        <omgdi:waypoint x="1070.4201972342394" y="594.521582709792"></omgdi:waypoint>
+        <omgdi:waypoint x="1070.0831541587133" y="675.083322632783"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-16EF1CF3-5B2F-41F5-BBEC-32B0CAF1CAAF" id="BPMNEdge_sid-16EF1CF3-5B2F-41F5-BBEC-32B0CAF1CAAF">
+        <omgdi:waypoint x="264.9500022314607" y="177.9999970416591"></omgdi:waypoint>
+        <omgdi:waypoint x="330.00000077435175" y="177.99999717742926"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-D692DE70-A4C6-4443-B7EE-B1904C35E7CC" id="BPMNEdge_sid-D692DE70-A4C6-4443-B7EE-B1904C35E7CC">
+        <omgdi:waypoint x="350.50000464916263" y="158.4999972191726"></omgdi:waypoint>
+        <omgdi:waypoint x="350.50000464916263" y="80.99999879300596"></omgdi:waypoint>
+        <omgdi:waypoint x="485.79997980890187" y="80.99999879300596"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-2EDF7461-AC02-4632-8321-6462F001C7B1" id="BPMNEdge_sid-2EDF7461-AC02-4632-8321-6462F001C7B1">
+        <omgdi:waypoint x="350.50000464916263" y="197.44269752683053"></omgdi:waypoint>
+        <omgdi:waypoint x="350.50000464916263" y="308.199988177419"></omgdi:waypoint>
+        <omgdi:waypoint x="485.79995809189137" y="308.199988177419"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-F5B9812F-D9A5-4ACA-A8B8-E53A863513EE" id="BPMNEdge_sid-F5B9812F-D9A5-4ACA-A8B8-E53A863513EE">
+        <omgdi:waypoint x="984.9500124682088" y="429.9999993660241"></omgdi:waypoint>
+        <omgdi:waypoint x="1020.000014370139" y="429.9999993660241"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-DB2BD428-F8CB-4D7E-80A9-BE208EEED02C" id="BPMNEdge_sid-DB2BD428-F8CB-4D7E-80A9-BE208EEED02C">
+        <omgdi:waypoint x="954.9499737824709" y="178.99999268311615"></omgdi:waypoint>
+        <omgdi:waypoint x="1034.9999845772984" y="178.99999246774263"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-014C713E-F367-4F67-A779-A129F65B02BD" id="BPMNEdge_sid-014C713E-F367-4F67-A779-A129F65B02BD">
+        <omgdi:waypoint x="119.94939242091066" y="178.8636370555285"></omgdi:waypoint>
+        <omgdi:waypoint x="165.00000232458018" y="178.45408689562083"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-59C994CA-2CEF-4043-9089-B3068BD1BD84" id="BPMNEdge_sid-59C994CA-2CEF-4043-9089-B3068BD1BD84">
+        <omgdi:waypoint x="774.9499698250206" y="178.99999281764053"></omgdi:waypoint>
+        <omgdi:waypoint x="854.9999745190149" y="178.99999281764053"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-7572BC96-2C99-474D-9224-F89CA85A6678" id="BPMNEdge_sid-7572BC96-2C99-474D-9224-F89CA85A6678">
+        <omgdi:waypoint x="780.7499666540185" y="308.1999870303205"></omgdi:waypoint>
+        <omgdi:waypoint x="854.9999617783726" y="308.19998532687924"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-10770B68-B6B5-4FA2-8390-D80907A42FCD" id="BPMNEdge_sid-10770B68-B6B5-4FA2-8390-D80907A42FCD">
+        <omgdi:waypoint x="549.9500063397672" y="430.00000852346574"></omgdi:waypoint>
+        <omgdi:waypoint x="600.0000082658833" y="430.00000669014577"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

@@ -1,0 +1,121 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+import org.apache.commons.lang3.StringUtils;
+
+
+
+rule "DZS01"
+when
+  $inputVar: InputVariable(get("com_bus_shares_frost_laf") == 1)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DZS01 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DZS01");
+end
+
+
+rule "DZS05"
+when
+  $inputVar: InputVariable(get("com_bus_saicChanLegal_6m_laf") >= 1)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DZS05 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DZS05");
+end
+
+rule "DZSM58"
+when
+  $inputVar: InputVariable(get("com_bus_saicChanInvestor_5y") > 1)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DZSM58 被触发");
+  $varRepo.set("risk_level", 3);
+  $codeRepo.append("DZSM58");
+end
+
+rule "DZSM59"
+when
+  $inputVar: InputVariable(get("com_bus_saicChanRegister_5y") > 2)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DZSM59 被触发");
+  $varRepo.set("risk_level", 3);
+  $codeRepo.append("DZSM59");
+end
+
+
+rule "DZS02"
+when
+  $inputVar: InputVariable(get("com_bus_shares_impawn_laf") == 1)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DZS02 被触发");
+  $varRepo.set("risk_level", 3);
+  $codeRepo.append("DZS02");
+end
+
+rule "DZS03"
+when
+  $inputVar: InputVariable(get("com_bus_mor_detail_laf") == 1)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DZS03 被触发");
+  $varRepo.set("risk_level", 3);
+  $codeRepo.append("DZS03");
+end
+
+
+rule "DZS04"
+when
+  $inputVar: InputVariable(get("com_bus_liquidation_laf") == 1)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DZS04 被触发");
+  $varRepo.set("risk_level", 3);
+  $codeRepo.append("DZS04");
+end
+
+
+rule "DZSM67"
+when
+  $inputVar: InputVariable(get("com_bus_register") == 1)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DZSM67 被触发");
+  $varRepo.set("risk_level", 3);
+  $codeRepo.append("DZSM67");
+end
+
+
+rule "DZSM68"
+when
+  $inputVar: InputVariable(get("com_bus_industry_code") == 1)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DZSM68 被触发");
+  $varRepo.set("risk_level", 3);
+  $codeRepo.append("DZSM68");
+end

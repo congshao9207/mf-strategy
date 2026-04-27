@@ -1,0 +1,81 @@
+<definitions xmlns="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_ad85494f-933f-11ee-8506-3ae280a8fa1a" name="ts_credit_com_risk_conclusion" namespace="http://www.flowable.org/dmn">
+  <decision id="ts_credit_com_risk_conclusion" name="ts_credit_com_risk_conclusion">
+    <description>天山企业征信风险等级</description>
+    <decisionTable id="decisionTable_8a5d6028-e13f-4a35-bed7-0c670881f455" hitPolicy="FIRST">
+      <input>
+        <inputExpression id="inputExpression_8b3407ed-7998-4cc1-b4f1-4d1fc3f93505" typeRef="number">
+          <text>risk_level</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_c302e60d-3315-4095-9326-f91d7f8179ab" name="out_result" typeRef="string"></output>
+      <output id="outputExpression_2e07836f-01e6-45cc-94ff-f592b00981ae" name="risk_conclusion" typeRef="string"></output>
+      <rule>
+        <inputEntry id="inputEntry_8b3407ed-7998-4cc1-b4f1-4d1fc3f93505_1">
+          <text><![CDATA[== 1]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_c302e60d-3315-4095-9326-f91d7f8179ab_1">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e07836f-01e6-45cc-94ff-f592b00981ae_1">
+          <text><![CDATA["中低风险"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_8b3407ed-7998-4cc1-b4f1-4d1fc3f93505_2">
+          <text><![CDATA[== 2]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_c302e60d-3315-4095-9326-f91d7f8179ab_2">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e07836f-01e6-45cc-94ff-f592b00981ae_2">
+          <text><![CDATA["谨慎授信"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_8b3407ed-7998-4cc1-b4f1-4d1fc3f93505_3">
+          <text><![CDATA[== 3]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_c302e60d-3315-4095-9326-f91d7f8179ab_3">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e07836f-01e6-45cc-94ff-f592b00981ae_3">
+          <text><![CDATA["高风险，上收权限"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_8b3407ed-7998-4cc1-b4f1-4d1fc3f93505_4">
+          <text><![CDATA[== 4]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_c302e60d-3315-4095-9326-f91d7f8179ab_4">
+          <text><![CDATA["T"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e07836f-01e6-45cc-94ff-f592b00981ae_4">
+          <text><![CDATA["高风险，需特批"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_8b3407ed-7998-4cc1-b4f1-4d1fc3f93505_5">
+          <text><![CDATA[== 5]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_c302e60d-3315-4095-9326-f91d7f8179ab_5">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e07836f-01e6-45cc-94ff-f592b00981ae_5">
+          <text><![CDATA["高风险，不准入"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_8b3407ed-7998-4cc1-b4f1-4d1fc3f93505_6">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_c302e60d-3315-4095-9326-f91d7f8179ab_6">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2e07836f-01e6-45cc-94ff-f592b00981ae_6">
+          <text><![CDATA["中低风险"]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

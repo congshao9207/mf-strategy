@@ -1,0 +1,410 @@
+<definitions xmlns="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_93a3220d-1913-11f0-8fbc-c28bbb6e7800" name="trans_v1_risk_tips" namespace="http://www.flowable.org/dmn">
+  <decision id="trans_v1_risk_tips" name="trans_v1_risk_tips">
+    <description>流水贷风险提示</description>
+    <decisionTable id="decisionTable_82f4ee48-e64f-41de-bdf0-10f2fd3cc356" hitPolicy="FIRST">
+      <input label="码值">
+        <inputExpression id="inputExpression_a20a1f9c-7f37-44b7-b15d-1eb851190602" typeRef="string">
+          <text>code</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_80ddd0e5-7971-431b-b1b4-9e5247a545ac" label="展示模块" name="risk_module" typeRef="string"></output>
+      <output id="outputExpression_52212f89-8bcd-4bee-8e17-c6da2cc8fda7" label="风险提示" name="risk_hit" typeRef="string"></output>
+      <output id="outputExpression_ff388df3-9cb4-44c4-9941-feb531c9c51a" label="风险详情" name="hit_content" typeRef="string"></output>
+      <output id="outputExpression_13a75426-f68f-4022-96c4-0e9db767c9d2" label="码值结论" name="risk_result" typeRef="string"></output>
+      <output id="outputExpression_cf949bf0-64e9-49d3-8d86-17380ed3a2e4" label="变量key" name="strategy_variable" typeRef="string"></output>
+      <output id="outputExpression_ec173f6a-7760-4da6-9dfd-fef2d7b38b96" label="预警等级" name="warn_level" typeRef="string"></output>
+      <output id="outputExpression_c4939c89-0a22-46fe-87e9-b82682808504" name="grey_label" typeRef="string"></output>
+      <rule>
+        <inputEntry id="inputEntry_a20a1f9c-7f37-44b7-b15d-1eb851190602_1">
+          <text><![CDATA[== "TFC002"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_80ddd0e5-7971-431b-b1b4-9e5247a545ac_1">
+          <text><![CDATA["TRANS_BASIC"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_52212f89-8bcd-4bee-8e17-c6da2cc8fda7_1">
+          <text><![CDATA["%s收单流水时间跨度未满150天"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ff388df3-9cb4-44c4-9941-feb531c9c51a_1">
+          <text><![CDATA["%s收单流水时间跨度未满150天"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_13a75426-f68f-4022-96c4-0e9db767c9d2_1">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cf949bf0-64e9-49d3-8d86-17380ed3a2e4_1">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ec173f6a-7760-4da6-9dfd-fef2d7b38b96_1">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c4939c89-0a22-46fe-87e9-b82682808504_1">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_a20a1f9c-7f37-44b7-b15d-1eb851190602_2">
+          <text><![CDATA[== "TFC003"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_80ddd0e5-7971-431b-b1b4-9e5247a545ac_2">
+          <text><![CDATA["TRANS_BASIC"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_52212f89-8bcd-4bee-8e17-c6da2cc8fda7_2">
+          <text><![CDATA["%s收单流水拉取截止日期距申请日期超过32天"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ff388df3-9cb4-44c4-9941-feb531c9c51a_2">
+          <text><![CDATA["%s收单流水拉取截止日期距申请日期超过32天"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_13a75426-f68f-4022-96c4-0e9db767c9d2_2">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cf949bf0-64e9-49d3-8d86-17380ed3a2e4_2">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ec173f6a-7760-4da6-9dfd-fef2d7b38b96_2">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c4939c89-0a22-46fe-87e9-b82682808504_2">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_a20a1f9c-7f37-44b7-b15d-1eb851190602_3">
+          <text><![CDATA[== "TFC005"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_80ddd0e5-7971-431b-b1b4-9e5247a545ac_3">
+          <text><![CDATA["TRANS_BASIC"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_52212f89-8bcd-4bee-8e17-c6da2cc8fda7_3">
+          <text><![CDATA["%s流水账户非借款人、配偶、主营企业"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ff388df3-9cb4-44c4-9941-feb531c9c51a_3">
+          <text><![CDATA["%s流水账户非借款人、配偶、主营企业"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_13a75426-f68f-4022-96c4-0e9db767c9d2_3">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cf949bf0-64e9-49d3-8d86-17380ed3a2e4_3">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ec173f6a-7760-4da6-9dfd-fef2d7b38b96_3">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c4939c89-0a22-46fe-87e9-b82682808504_3">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_a20a1f9c-7f37-44b7-b15d-1eb851190602_4">
+          <text><![CDATA[== "TFC006"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_80ddd0e5-7971-431b-b1b4-9e5247a545ac_4">
+          <text><![CDATA["TRANS_BASIC"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_52212f89-8bcd-4bee-8e17-c6da2cc8fda7_4">
+          <text><![CDATA["%s流水时间跨度未满150天"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ff388df3-9cb4-44c4-9941-feb531c9c51a_4">
+          <text><![CDATA["%s流水时间跨度未满150天"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_13a75426-f68f-4022-96c4-0e9db767c9d2_4">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cf949bf0-64e9-49d3-8d86-17380ed3a2e4_4">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ec173f6a-7760-4da6-9dfd-fef2d7b38b96_4">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c4939c89-0a22-46fe-87e9-b82682808504_4">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_a20a1f9c-7f37-44b7-b15d-1eb851190602_5">
+          <text><![CDATA[== "TFC007"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_80ddd0e5-7971-431b-b1b4-9e5247a545ac_5">
+          <text><![CDATA["TRANS_BASIC"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_52212f89-8bcd-4bee-8e17-c6da2cc8fda7_5">
+          <text><![CDATA["%s流水拉取截止日期距申请日期超过32天"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ff388df3-9cb4-44c4-9941-feb531c9c51a_5">
+          <text><![CDATA["%s流水拉取截止日期距申请日期超过32天"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_13a75426-f68f-4022-96c4-0e9db767c9d2_5">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cf949bf0-64e9-49d3-8d86-17380ed3a2e4_5">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ec173f6a-7760-4da6-9dfd-fef2d7b38b96_5">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c4939c89-0a22-46fe-87e9-b82682808504_5">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_a20a1f9c-7f37-44b7-b15d-1eb851190602_6">
+          <text><![CDATA[== "TFC008"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_80ddd0e5-7971-431b-b1b4-9e5247a545ac_6">
+          <text><![CDATA["CREDIT_RISK"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_52212f89-8bcd-4bee-8e17-c6da2cc8fda7_6">
+          <text><![CDATA["%s流水中融资还款的比例超过60%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ff388df3-9cb4-44c4-9941-feb531c9c51a_6">
+          <text><![CDATA["%s流水中融资还款的比例超过60%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_13a75426-f68f-4022-96c4-0e9db767c9d2_6">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cf949bf0-64e9-49d3-8d86-17380ed3a2e4_6">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ec173f6a-7760-4da6-9dfd-fef2d7b38b96_6">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c4939c89-0a22-46fe-87e9-b82682808504_6">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_a20a1f9c-7f37-44b7-b15d-1eb851190602_7">
+          <text><![CDATA[== "TFC009"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_80ddd0e5-7971-431b-b1b4-9e5247a545ac_7">
+          <text><![CDATA["IN_OUT_ACCOUNT"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_52212f89-8bcd-4bee-8e17-c6da2cc8fda7_7">
+          <text><![CDATA["%s流水经营性净进账金额较低（剔除退款等出账），风险较高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ff388df3-9cb4-44c4-9941-feb531c9c51a_7">
+          <text><![CDATA["%s流水中月均经营性净进账金额小于10000元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_13a75426-f68f-4022-96c4-0e9db767c9d2_7">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cf949bf0-64e9-49d3-8d86-17380ed3a2e4_7">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ec173f6a-7760-4da6-9dfd-fef2d7b38b96_7">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c4939c89-0a22-46fe-87e9-b82682808504_7">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_a20a1f9c-7f37-44b7-b15d-1eb851190602_8">
+          <text><![CDATA[== "TFC010"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_80ddd0e5-7971-431b-b1b4-9e5247a545ac_8">
+          <text><![CDATA["IN_OUT_ACCOUNT"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_52212f89-8bcd-4bee-8e17-c6da2cc8fda7_8">
+          <text><![CDATA["%s流水经营性净进账金额过低（剔除退款等出账），风险较高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ff388df3-9cb4-44c4-9941-feb531c9c51a_8">
+          <text><![CDATA["%s流水中月均经营性净进账金额小于2000元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_13a75426-f68f-4022-96c4-0e9db767c9d2_8">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cf949bf0-64e9-49d3-8d86-17380ed3a2e4_8">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ec173f6a-7760-4da6-9dfd-fef2d7b38b96_8">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c4939c89-0a22-46fe-87e9-b82682808504_8">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_a20a1f9c-7f37-44b7-b15d-1eb851190602_9">
+          <text><![CDATA[== "TFC011"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_80ddd0e5-7971-431b-b1b4-9e5247a545ac_9">
+          <text><![CDATA["TRANS_BASIC"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_52212f89-8bcd-4bee-8e17-c6da2cc8fda7_9">
+          <text><![CDATA["%s流水交易记录中，两笔交易记录时间相距超过32天，结息除外"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ff388df3-9cb4-44c4-9941-feb531c9c51a_9">
+          <text><![CDATA["%s流水交易记录中，两笔交易记录时间相距超过32天，结息除外"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_13a75426-f68f-4022-96c4-0e9db767c9d2_9">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cf949bf0-64e9-49d3-8d86-17380ed3a2e4_9">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ec173f6a-7760-4da6-9dfd-fef2d7b38b96_9">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c4939c89-0a22-46fe-87e9-b82682808504_9">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_a20a1f9c-7f37-44b7-b15d-1eb851190602_10">
+          <text><![CDATA[== "TFC012"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_80ddd0e5-7971-431b-b1b4-9e5247a545ac_10">
+          <text><![CDATA["CREDIT_RISK"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_52212f89-8bcd-4bee-8e17-c6da2cc8fda7_10">
+          <text><![CDATA["%s该客户近期贷款机构类型过多，风险较高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ff388df3-9cb4-44c4-9941-feb531c9c51a_10">
+          <text><![CDATA["%s近6个月客户银行流水交易中贷款机构类型超过6个"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_13a75426-f68f-4022-96c4-0e9db767c9d2_10">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cf949bf0-64e9-49d3-8d86-17380ed3a2e4_10">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ec173f6a-7760-4da6-9dfd-fef2d7b38b96_10">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c4939c89-0a22-46fe-87e9-b82682808504_10">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_a20a1f9c-7f37-44b7-b15d-1eb851190602_11">
+          <text><![CDATA[== "TFC013"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_80ddd0e5-7971-431b-b1b4-9e5247a545ac_11">
+          <text><![CDATA["CREDIT_RISK"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_52212f89-8bcd-4bee-8e17-c6da2cc8fda7_11">
+          <text><![CDATA["%s该客户近期还款非银机构类型较多，风险较高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ff388df3-9cb4-44c4-9941-feb531c9c51a_11">
+          <text><![CDATA["%s近3个月客户银行流水交易中非银机构还款类型超过5个"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_13a75426-f68f-4022-96c4-0e9db767c9d2_11">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cf949bf0-64e9-49d3-8d86-17380ed3a2e4_11">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ec173f6a-7760-4da6-9dfd-fef2d7b38b96_11">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c4939c89-0a22-46fe-87e9-b82682808504_11">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_a20a1f9c-7f37-44b7-b15d-1eb851190602_12">
+          <text><![CDATA[== "TFC014"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_80ddd0e5-7971-431b-b1b4-9e5247a545ac_12">
+          <text><![CDATA["INTEREST_BALANCE"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_52212f89-8bcd-4bee-8e17-c6da2cc8fda7_12">
+          <text><![CDATA["%s近12个月客户银行流水余额日均较低，风险较高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ff388df3-9cb4-44c4-9941-feb531c9c51a_12">
+          <text><![CDATA["%s近12个月客户银行流水余额日均金额小于4000元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_13a75426-f68f-4022-96c4-0e9db767c9d2_12">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cf949bf0-64e9-49d3-8d86-17380ed3a2e4_12">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ec173f6a-7760-4da6-9dfd-fef2d7b38b96_12">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c4939c89-0a22-46fe-87e9-b82682808504_12">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_a20a1f9c-7f37-44b7-b15d-1eb851190602_13">
+          <text><![CDATA[== "TFC015"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_80ddd0e5-7971-431b-b1b4-9e5247a545ac_13">
+          <text><![CDATA["TRANS_RISK"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_52212f89-8bcd-4bee-8e17-c6da2cc8fda7_13">
+          <text><![CDATA["%s该客户资金调动能力弱，风险较高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ff388df3-9cb4-44c4-9941-feb531c9c51a_13">
+          <text><![CDATA["%s该客户进账资金调动能力小于等于10000元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_13a75426-f68f-4022-96c4-0e9db767c9d2_13">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cf949bf0-64e9-49d3-8d86-17380ed3a2e4_13">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ec173f6a-7760-4da6-9dfd-fef2d7b38b96_13">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c4939c89-0a22-46fe-87e9-b82682808504_13">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_a20a1f9c-7f37-44b7-b15d-1eb851190602_14">
+          <text><![CDATA[== "TFC016"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_80ddd0e5-7971-431b-b1b4-9e5247a545ac_14">
+          <text><![CDATA["CREDIT_RISK"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_52212f89-8bcd-4bee-8e17-c6da2cc8fda7_14">
+          <text><![CDATA["%s该客户近期资金紧张，风险较高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ff388df3-9cb4-44c4-9941-feb531c9c51a_14">
+          <text><![CDATA["%s近3个月客户银行流水消金类还款笔数超过12笔"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_13a75426-f68f-4022-96c4-0e9db767c9d2_14">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cf949bf0-64e9-49d3-8d86-17380ed3a2e4_14">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ec173f6a-7760-4da6-9dfd-fef2d7b38b96_14">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c4939c89-0a22-46fe-87e9-b82682808504_14">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_a20a1f9c-7f37-44b7-b15d-1eb851190602_15">
+          <text><![CDATA[== "TFC017"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_80ddd0e5-7971-431b-b1b4-9e5247a545ac_15">
+          <text><![CDATA["INTEREST_BALANCE"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_52212f89-8bcd-4bee-8e17-c6da2cc8fda7_15">
+          <text><![CDATA["%s余额日均低，风险较高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ff388df3-9cb4-44c4-9941-feb531c9c51a_15">
+          <text><![CDATA["%s余额加权最低值小于等于2.21"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_13a75426-f68f-4022-96c4-0e9db767c9d2_15">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cf949bf0-64e9-49d3-8d86-17380ed3a2e4_15">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ec173f6a-7760-4da6-9dfd-fef2d7b38b96_15">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c4939c89-0a22-46fe-87e9-b82682808504_15">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

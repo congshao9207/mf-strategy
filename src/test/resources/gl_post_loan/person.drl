@@ -1,0 +1,37 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+import org.apache.commons.lang3.StringUtils;
+
+
+
+rule "DZX002"
+when
+    $inputVar: InputVariable(get("public_sum_count") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("DZX002 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DZX002");
+end
+
+
+rule "DB05"
+when
+    $inputVar: InputVariable(get("base_black") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("DB05 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DB05");
+end
+
+

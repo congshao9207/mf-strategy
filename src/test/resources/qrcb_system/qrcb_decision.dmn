@@ -1,0 +1,540 @@
+<definitions xmlns="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_73e9dc3d-4846-11ed-8f66-160fb10cf998" name="qrcb_decision" namespace="http://www.flowable.org/dmn">
+  <decision id="qrcb_decision" name="qrcb_decision">
+    <description>青岛农商行</description>
+    <decisionTable id="decisionTable_fbaf3389-f40d-44f6-905d-53196d91a2a5" hitPolicy="FIRST">
+      <input>
+        <inputExpression id="inputExpression_b708c3d7-654c-4f6b-aec9-9e4a069a0b4a" typeRef="string">
+          <text>code</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_b280a750-e71f-4a5e-a74a-1927c37243c1" name="strategy_variable" typeRef="string"></output>
+      <output id="outputExpression_3107b69a-f804-4f3c-bfa0-3fd183802cca" name="hit_content" typeRef="string"></output>
+      <output id="outputExpression_2b8e63cb-278a-4c6b-9a1b-efe2b8d45593" name="risk_result" typeRef="string"></output>
+      <output id="outputExpression_e305dc2c-fad4-43c2-a22a-f95df230c3f5" name="warn_level" typeRef="string"></output>
+      <output id="outputExpression_a735ecb6-c765-4644-b716-b7c87536883c" name="out_result" typeRef="string"></output>
+      <output id="outputExpression_b7535ec7-b569-4a39-aa65-1a0a225e9701" name="risk_hit" typeRef="string"></output>
+      <output id="outputExpression_108418ca-3e13-4839-a5d9-70defa31e5d9" name="risk_module" typeRef="string"></output>
+      <rule>
+        <inputEntry id="inputEntry_b708c3d7-654c-4f6b-aec9-9e4a069a0b4a_1">
+          <text><![CDATA[== "TF001"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b280a750-e71f-4a5e-a74a-1927c37243c1_1">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3107b69a-f804-4f3c-bfa0-3fd183802cca_1">
+          <text><![CDATA["%s进账资金调动能力弱，逾期概率偏高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2b8e63cb-278a-4c6b-9a1b-efe2b8d45593_1">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e305dc2c-fad4-43c2-a22a-f95df230c3f5_1">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a735ecb6-c765-4644-b716-b7c87536883c_1">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b7535ec7-b569-4a39-aa65-1a0a225e9701_1">
+          <text><![CDATA["进账资金调动能力弱，逾期概率偏高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_108418ca-3e13-4839-a5d9-70defa31e5d9_1">
+          <text><![CDATA["TRANS_RISK"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b708c3d7-654c-4f6b-aec9-9e4a069a0b4a_2">
+          <text><![CDATA[== "TF002"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b280a750-e71f-4a5e-a74a-1927c37243c1_2">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3107b69a-f804-4f3c-bfa0-3fd183802cca_2">
+          <text><![CDATA["%s流水进账金额在0-1万占比较高，逾期概率偏高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2b8e63cb-278a-4c6b-9a1b-efe2b8d45593_2">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e305dc2c-fad4-43c2-a22a-f95df230c3f5_2">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a735ecb6-c765-4644-b716-b7c87536883c_2">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b7535ec7-b569-4a39-aa65-1a0a225e9701_2">
+          <text><![CDATA["流水进账金额在0-1万占比较高，逾期概率偏高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_108418ca-3e13-4839-a5d9-70defa31e5d9_2">
+          <text><![CDATA["TRANS_RISK"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b708c3d7-654c-4f6b-aec9-9e4a069a0b4a_3">
+          <text><![CDATA[== "TF003"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b280a750-e71f-4a5e-a74a-1927c37243c1_3">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3107b69a-f804-4f3c-bfa0-3fd183802cca_3">
+          <text><![CDATA["%s小额贷款出账次数较多，资金紧张程度高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2b8e63cb-278a-4c6b-9a1b-efe2b8d45593_3">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e305dc2c-fad4-43c2-a22a-f95df230c3f5_3">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a735ecb6-c765-4644-b716-b7c87536883c_3">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b7535ec7-b569-4a39-aa65-1a0a225e9701_3">
+          <text><![CDATA["小额贷款出账次数较多，资金紧张程度高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_108418ca-3e13-4839-a5d9-70defa31e5d9_3">
+          <text><![CDATA["TRANS_RISK"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b708c3d7-654c-4f6b-aec9-9e4a069a0b4a_4">
+          <text><![CDATA[== "TF004"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b280a750-e71f-4a5e-a74a-1927c37243c1_4">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3107b69a-f804-4f3c-bfa0-3fd183802cca_4">
+          <text><![CDATA["%s小额贷款进账次数较多，资金紧张程度高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2b8e63cb-278a-4c6b-9a1b-efe2b8d45593_4">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e305dc2c-fad4-43c2-a22a-f95df230c3f5_4">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a735ecb6-c765-4644-b716-b7c87536883c_4">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b7535ec7-b569-4a39-aa65-1a0a225e9701_4">
+          <text><![CDATA["小额贷款进账次数较多，资金紧张程度高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_108418ca-3e13-4839-a5d9-70defa31e5d9_4">
+          <text><![CDATA["TRANS_RISK"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b708c3d7-654c-4f6b-aec9-9e4a069a0b4a_5">
+          <text><![CDATA[== "TF005"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b280a750-e71f-4a5e-a74a-1927c37243c1_5">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3107b69a-f804-4f3c-bfa0-3fd183802cca_5">
+          <text><![CDATA["%s余额日均低，逾期概率偏高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2b8e63cb-278a-4c6b-9a1b-efe2b8d45593_5">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e305dc2c-fad4-43c2-a22a-f95df230c3f5_5">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a735ecb6-c765-4644-b716-b7c87536883c_5">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b7535ec7-b569-4a39-aa65-1a0a225e9701_5">
+          <text><![CDATA["余额日均低，逾期概率偏高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_108418ca-3e13-4839-a5d9-70defa31e5d9_5">
+          <text><![CDATA["TRANS_RISK"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b708c3d7-654c-4f6b-aec9-9e4a069a0b4a_6">
+          <text><![CDATA[== "TF006"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b280a750-e71f-4a5e-a74a-1927c37243c1_6">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3107b69a-f804-4f3c-bfa0-3fd183802cca_6">
+          <text><![CDATA["%s非银机构进账次数较多，资金紧张程度较高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2b8e63cb-278a-4c6b-9a1b-efe2b8d45593_6">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e305dc2c-fad4-43c2-a22a-f95df230c3f5_6">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a735ecb6-c765-4644-b716-b7c87536883c_6">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b7535ec7-b569-4a39-aa65-1a0a225e9701_6">
+          <text><![CDATA["非银机构进账次数较多，资金紧张程度较高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_108418ca-3e13-4839-a5d9-70defa31e5d9_6">
+          <text><![CDATA["TRANS_RISK"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b708c3d7-654c-4f6b-aec9-9e4a069a0b4a_7">
+          <text><![CDATA[== "TF016"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b280a750-e71f-4a5e-a74a-1927c37243c1_7">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3107b69a-f804-4f3c-bfa0-3fd183802cca_7">
+          <text><![CDATA["%s存在可信度较低的流水，注意核实流水情况"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2b8e63cb-278a-4c6b-9a1b-efe2b8d45593_7">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e305dc2c-fad4-43c2-a22a-f95df230c3f5_7">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a735ecb6-c765-4644-b716-b7c87536883c_7">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b7535ec7-b569-4a39-aa65-1a0a225e9701_7">
+          <text><![CDATA["存在可信度较低的流水，注意核实流水情况"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_108418ca-3e13-4839-a5d9-70defa31e5d9_7">
+          <text><![CDATA["TRANS_RISK"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b708c3d7-654c-4f6b-aec9-9e4a069a0b4a_8">
+          <text><![CDATA[== "TF017"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b280a750-e71f-4a5e-a74a-1927c37243c1_8">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3107b69a-f804-4f3c-bfa0-3fd183802cca_8">
+          <text><![CDATA["%s模型综合评分较低，逾期概率偏高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2b8e63cb-278a-4c6b-9a1b-efe2b8d45593_8">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e305dc2c-fad4-43c2-a22a-f95df230c3f5_8">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a735ecb6-c765-4644-b716-b7c87536883c_8">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b7535ec7-b569-4a39-aa65-1a0a225e9701_8">
+          <text><![CDATA["模型综合评分较低，逾期概率偏高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_108418ca-3e13-4839-a5d9-70defa31e5d9_8">
+          <text><![CDATA["TRANS_RISK"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b708c3d7-654c-4f6b-aec9-9e4a069a0b4a_9">
+          <text><![CDATA[== "TF007"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b280a750-e71f-4a5e-a74a-1927c37243c1_9">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3107b69a-f804-4f3c-bfa0-3fd183802cca_9">
+          <text><![CDATA["%s近期消金进账较多，注意核实消费金融资金用途"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2b8e63cb-278a-4c6b-9a1b-efe2b8d45593_9">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e305dc2c-fad4-43c2-a22a-f95df230c3f5_9">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a735ecb6-c765-4644-b716-b7c87536883c_9">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b7535ec7-b569-4a39-aa65-1a0a225e9701_9">
+          <text><![CDATA["近期消金进账较多，注意核实消费金融资金用途"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_108418ca-3e13-4839-a5d9-70defa31e5d9_9">
+          <text><![CDATA["TRANS_RISK"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b708c3d7-654c-4f6b-aec9-9e4a069a0b4a_10">
+          <text><![CDATA[== "TF008"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b280a750-e71f-4a5e-a74a-1927c37243c1_10">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3107b69a-f804-4f3c-bfa0-3fd183802cca_10">
+          <text><![CDATA["%s保理交易较多，请关注客户现金流情况"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2b8e63cb-278a-4c6b-9a1b-efe2b8d45593_10">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e305dc2c-fad4-43c2-a22a-f95df230c3f5_10">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a735ecb6-c765-4644-b716-b7c87536883c_10">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b7535ec7-b569-4a39-aa65-1a0a225e9701_10">
+          <text><![CDATA["保理交易较多，请关注客户现金流情况"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_108418ca-3e13-4839-a5d9-70defa31e5d9_10">
+          <text><![CDATA["TRANS_RISK"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b708c3d7-654c-4f6b-aec9-9e4a069a0b4a_11">
+          <text><![CDATA[== "TF011"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b280a750-e71f-4a5e-a74a-1927c37243c1_11">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3107b69a-f804-4f3c-bfa0-3fd183802cca_11">
+          <text><![CDATA["%s疑似存在民间借贷，请关注客户隐形负债风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2b8e63cb-278a-4c6b-9a1b-efe2b8d45593_11">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e305dc2c-fad4-43c2-a22a-f95df230c3f5_11">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a735ecb6-c765-4644-b716-b7c87536883c_11">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b7535ec7-b569-4a39-aa65-1a0a225e9701_11">
+          <text><![CDATA["疑似存在民间借贷，请关注客户隐形负债风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_108418ca-3e13-4839-a5d9-70defa31e5d9_11">
+          <text><![CDATA["TRANS_RISK"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b708c3d7-654c-4f6b-aec9-9e4a069a0b4a_12">
+          <text><![CDATA[== "TF012"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b280a750-e71f-4a5e-a74a-1927c37243c1_12">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3107b69a-f804-4f3c-bfa0-3fd183802cca_12">
+          <text><![CDATA["%s存在小额融资租赁交易，资金紧张程度较高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2b8e63cb-278a-4c6b-9a1b-efe2b8d45593_12">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e305dc2c-fad4-43c2-a22a-f95df230c3f5_12">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a735ecb6-c765-4644-b716-b7c87536883c_12">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b7535ec7-b569-4a39-aa65-1a0a225e9701_12">
+          <text><![CDATA["存在小额融资租赁交易，资金紧张程度较高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_108418ca-3e13-4839-a5d9-70defa31e5d9_12">
+          <text><![CDATA["TRANS_RISK"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b708c3d7-654c-4f6b-aec9-9e4a069a0b4a_13">
+          <text><![CDATA[== "TF013"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b280a750-e71f-4a5e-a74a-1927c37243c1_13">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3107b69a-f804-4f3c-bfa0-3fd183802cca_13">
+          <text><![CDATA["%s存在小额银行交易，逾期高于平均水平"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2b8e63cb-278a-4c6b-9a1b-efe2b8d45593_13">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e305dc2c-fad4-43c2-a22a-f95df230c3f5_13">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a735ecb6-c765-4644-b716-b7c87536883c_13">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b7535ec7-b569-4a39-aa65-1a0a225e9701_13">
+          <text><![CDATA["存在小额银行交易，逾期高于平均水平"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_108418ca-3e13-4839-a5d9-70defa31e5d9_13">
+          <text><![CDATA["TRANS_RISK"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b708c3d7-654c-4f6b-aec9-9e4a069a0b4a_14">
+          <text><![CDATA[== "TF014"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b280a750-e71f-4a5e-a74a-1927c37243c1_14">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3107b69a-f804-4f3c-bfa0-3fd183802cca_14">
+          <text><![CDATA["%s医院出账次数较多，请关注客户身体健康风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2b8e63cb-278a-4c6b-9a1b-efe2b8d45593_14">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e305dc2c-fad4-43c2-a22a-f95df230c3f5_14">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a735ecb6-c765-4644-b716-b7c87536883c_14">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b7535ec7-b569-4a39-aa65-1a0a225e9701_14">
+          <text><![CDATA["医院出账次数较多，请关注客户身体健康风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_108418ca-3e13-4839-a5d9-70defa31e5d9_14">
+          <text><![CDATA["TRANS_RISK"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b708c3d7-654c-4f6b-aec9-9e4a069a0b4a_15">
+          <text><![CDATA[== "TF015"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b280a750-e71f-4a5e-a74a-1927c37243c1_15">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3107b69a-f804-4f3c-bfa0-3fd183802cca_15">
+          <text><![CDATA["%s存在房产买卖交易，注意核实客户房产情况"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2b8e63cb-278a-4c6b-9a1b-efe2b8d45593_15">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e305dc2c-fad4-43c2-a22a-f95df230c3f5_15">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a735ecb6-c765-4644-b716-b7c87536883c_15">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b7535ec7-b569-4a39-aa65-1a0a225e9701_15">
+          <text><![CDATA["存在房产买卖交易，注意核实客户房产情况"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_108418ca-3e13-4839-a5d9-70defa31e5d9_15">
+          <text><![CDATA["TRANS_RISK"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b708c3d7-654c-4f6b-aec9-9e4a069a0b4a_16">
+          <text><![CDATA[== "TF018"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b280a750-e71f-4a5e-a74a-1927c37243c1_16">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3107b69a-f804-4f3c-bfa0-3fd183802cca_16">
+          <text><![CDATA["%s模型综合评分较低，逾期概率较高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2b8e63cb-278a-4c6b-9a1b-efe2b8d45593_16">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e305dc2c-fad4-43c2-a22a-f95df230c3f5_16">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a735ecb6-c765-4644-b716-b7c87536883c_16">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b7535ec7-b569-4a39-aa65-1a0a225e9701_16">
+          <text><![CDATA["模型综合评分较低，逾期概率较高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_108418ca-3e13-4839-a5d9-70defa31e5d9_16">
+          <text><![CDATA["TRANS_RISK"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b708c3d7-654c-4f6b-aec9-9e4a069a0b4a_17">
+          <text><![CDATA[== "TF019"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b280a750-e71f-4a5e-a74a-1927c37243c1_17">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3107b69a-f804-4f3c-bfa0-3fd183802cca_17">
+          <text><![CDATA["%s近期还款非银机构类型较多，融资能力偏弱"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2b8e63cb-278a-4c6b-9a1b-efe2b8d45593_17">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e305dc2c-fad4-43c2-a22a-f95df230c3f5_17">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a735ecb6-c765-4644-b716-b7c87536883c_17">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b7535ec7-b569-4a39-aa65-1a0a225e9701_17">
+          <text><![CDATA["近期还款非银机构类型较多，融资能力偏弱"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_108418ca-3e13-4839-a5d9-70defa31e5d9_17">
+          <text><![CDATA["TRANS_RISK"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b708c3d7-654c-4f6b-aec9-9e4a069a0b4a_18">
+          <text><![CDATA[== "TF020"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b280a750-e71f-4a5e-a74a-1927c37243c1_18">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3107b69a-f804-4f3c-bfa0-3fd183802cca_18">
+          <text><![CDATA["存在案件纠纷"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2b8e63cb-278a-4c6b-9a1b-efe2b8d45593_18">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e305dc2c-fad4-43c2-a22a-f95df230c3f5_18">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a735ecb6-c765-4644-b716-b7c87536883c_18">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b7535ec7-b569-4a39-aa65-1a0a225e9701_18">
+          <text><![CDATA["存在案件纠纷"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_108418ca-3e13-4839-a5d9-70defa31e5d9_18">
+          <text><![CDATA["TRANS_RISK"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b708c3d7-654c-4f6b-aec9-9e4a069a0b4a_19">
+          <text><![CDATA[== "TF021"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b280a750-e71f-4a5e-a74a-1927c37243c1_19">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3107b69a-f804-4f3c-bfa0-3fd183802cca_19">
+          <text><![CDATA["%s关联关系进账占比偏高，注意核实是否主要经营流水"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2b8e63cb-278a-4c6b-9a1b-efe2b8d45593_19">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e305dc2c-fad4-43c2-a22a-f95df230c3f5_19">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a735ecb6-c765-4644-b716-b7c87536883c_19">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b7535ec7-b569-4a39-aa65-1a0a225e9701_19">
+          <text><![CDATA["关联关系进账占比偏高，注意核实是否主要经营流水"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_108418ca-3e13-4839-a5d9-70defa31e5d9_19">
+          <text><![CDATA["TRANS_RISK"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b708c3d7-654c-4f6b-aec9-9e4a069a0b4a_20">
+          <text><![CDATA[== "TF022"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_b280a750-e71f-4a5e-a74a-1927c37243c1_20">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3107b69a-f804-4f3c-bfa0-3fd183802cca_20">
+          <text><![CDATA["%s前五大进账交易对手交易金额偏小，客户过于分散"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2b8e63cb-278a-4c6b-9a1b-efe2b8d45593_20">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e305dc2c-fad4-43c2-a22a-f95df230c3f5_20">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a735ecb6-c765-4644-b716-b7c87536883c_20">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b7535ec7-b569-4a39-aa65-1a0a225e9701_20">
+          <text><![CDATA["前五大进账交易对手交易金额偏小，客户过于分散"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_108418ca-3e13-4839-a5d9-70defa31e5d9_20">
+          <text><![CDATA["TRANS_RISK"]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

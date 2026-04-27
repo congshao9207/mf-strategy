@@ -1,0 +1,204 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+
+
+rule "JD001"
+when
+    $inputVar: InputVariable(get("net_profit_value")<0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD001 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("JD001");
+end
+
+rule "JD002"
+when
+    $inputVar: InputVariable(get("net_asset")/get("apply_amo")<1.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD002 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("JD002");
+end
+
+rule "JD003"
+when
+    $inputVar: InputVariable(get("high_debt_asset_ratio")>0.7)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD003 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("JD003");
+end
+
+rule "JD004"
+when
+    $inputVar: InputVariable(get("guarantee_liability_amount")>0.7*get("net_asset"))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD004 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("JD004");
+end
+
+
+rule "JD005"
+when
+    $inputVar: InputVariable((get("financial_institution_loan_total")/get("sale_amt_clean")>0.5) && (get("financial_institution_loan_total")/get("net_profit_value")>3))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD005 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("JD005");
+end
+
+
+rule "JD006"
+when
+    $inputVar: InputVariable(get("apply_amo")>500000 && get("house_value")<=0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD006 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("JD006");
+end
+
+rule "JD007"
+when
+    $inputVar: InputVariable(get("if_bank_statement_report")==1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD007 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("JD007");
+end
+
+rule "JD008"
+when
+    $inputVar: InputVariable(get("apply_amo")>500000 && get("if_ent_credit_report") ==1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD008 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("JD008");
+end
+
+
+
+rule "JD009"
+when
+    $inputVar: InputVariable(get("related_industries") >=3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD009 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("JD009");
+end
+
+
+rule "JD010"
+when
+    $inputVar: InputVariable(get("external_invest_amt")>0.5*get("net_asset"))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD010 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("JD010");
+end
+
+rule "JD011"
+when
+    $inputVar: InputVariable(get("user_type")=="PERSONAL" && get("if_credit")==1 && (get("credit_main_age") <=25 || get("credit_main_age") >55))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD011 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("JD011");
+end
+
+rule "JD012"
+when
+    $inputVar: InputVariable(get("if_credit")==1 && get("credit_debt_asset_ratio")>0.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD012 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("JD012");
+end
+
+rule "JD013"
+when
+    $inputVar: InputVariable(get("template_no")!="T_UNIVERSAL" && get("template_no")!="T_UNIVERSAL_V2" && get("if_credit")==1 && get("apply_amo")<=1000000 && get("credit_house_net_value")/get("apply_amo")<1.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD013 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("JD013");
+end
+
+rule "JD014"
+when
+    $inputVar: InputVariable(get("template_no")!="T_UNIVERSAL" && get("template_no")!="T_UNIVERSAL_V2" && get("if_credit")==1 && get("apply_amo")<=1000000 && get("deposit_amt_6m")/get("apply_amo")<1/8)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD014 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("JD014");
+end
+
+rule "JD015"
+when
+    $inputVar: InputVariable((get("if_credit")==1) && (get("apply_amo")>1000000 && get("apply_amo")<=3000000)  &&(get("credit_house_net_value")/get("apply_amo")<2))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD015 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("JD015");
+end
+
+rule "JD016"
+when
+    $inputVar: InputVariable(get("if_credit")==1 && (get("apply_amo")>1000000 && get("apply_amo")<=3000000) && get("deposit_amt_6m")/get("apply_amo")<1/8)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("JD016 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("JD016");
+end

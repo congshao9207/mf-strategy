@@ -1,0 +1,32 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+
+rule "SHYH0001"
+when
+    $inputVar: InputVariable(get("sh_var_01") >= 2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("SHYH0001 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("SHYH0001");
+end
+
+rule "SHYH0002"
+when
+    $inputVar: InputVariable(get("sh_var_02") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("SHYH0002 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("SHYH0002");
+end
+
+

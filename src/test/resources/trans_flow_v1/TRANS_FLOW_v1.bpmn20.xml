@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:flowable="http://flowable.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://www.flowable.org/processdef">
+  <process id="TRANS_FLOW_v1" name="TRANS_FLOW_v1" isExecutable="true">
+    <documentation>流水贷</documentation>
+    <startEvent id="startEvent1" flowable:formFieldValidation="true"></startEvent>
+    <scriptTask id="sid-C263AFE8-4C0F-4639-BCEB-97D2F28F93CE" name="初始化" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[execution.setVariable("risk_level", 1);
+
+def trans_flow_src_type= execution.getVariable("trans_flow_src_type");]]></script>
+    </scriptTask>
+    <sequenceFlow id="sid-7474E931-8764-4CAB-B2EA-66D8E2FA586F" sourceRef="startEvent1" targetRef="sid-C263AFE8-4C0F-4639-BCEB-97D2F28F93CE"></sequenceFlow>
+    <businessRuleTask id="sid-9ADB0B22-8574-4AC8-A04C-AA053C0054CF" name="careful" flowable:ruleVariablesInput="${inputVar},${outputVar},${varRepo},${codeRepo}" flowable:rules="TFC008,TFC009,TFC011,TFC012,TFC013,TFC014,TFC015,TFC016,TFC017">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.RuleTaskExecutionListener"></flowable:executionListener>
+      </extensionElements>
+    </businessRuleTask>
+    <businessRuleTask id="sid-0D5F8CCF-C152-4527-9C90-082E69F0AED6" name="refuse" flowable:ruleVariablesInput="${inputVar},${outputVar},${varRepo},${codeRepo}" flowable:rules="TFC002,TFC003,TFC005,TFC006,TFC007,TFC010">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.RuleTaskExecutionListener"></flowable:executionListener>
+      </extensionElements>
+    </businessRuleTask>
+    <serviceTask id="sid-9497F8EF-A019-4572-B5FC-2F46EB1BC27F" name="risk_tips" flowable:class="cn.magfin.stratgy.delegate.CodeTranslateService">
+      <extensionElements>
+        <flowable:field name="decisionName">
+          <flowable:string><![CDATA[trans_v1_risk_tips]]></flowable:string>
+        </flowable:field>
+      </extensionElements>
+    </serviceTask>
+    <scriptTask id="sid-7AF786C7-034E-4277-95C0-AA1D7AEA43AF" name="a" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def a1=0
+def a11=execution.getVariable("a11")
+def a12=execution.getVariable("a12")
+if(a12!=null){
+	a1=Math.min(a11,a12)*6
+}else{
+	a1=a11
+}
+
+def a2=Math.min(net_income_amt.toDouble()*0.25.toDouble(),1000000.toDouble())
+
+def a=a1*0.1+a2*0.9
+
+execution.setVariable("a1",a1)
+execution.setVariable("a2",a2)
+execution.setVariable("a",a)]]></script>
+    </scriptTask>
+    <sequenceFlow id="sid-E6EEA1E8-7EAB-4F08-AB21-BB8461A7E441" sourceRef="sid-0D5F8CCF-C152-4527-9C90-082E69F0AED6" targetRef="sid-9497F8EF-A019-4572-B5FC-2F46EB1BC27F"></sequenceFlow>
+    <exclusiveGateway id="sid-B0B21A37-6B44-48C1-BC1B-2C9D8AC5203D"></exclusiveGateway>
+    <scriptTask id="sid-1E456851-0578-4493-AA9D-769767D40486" name="a" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def a2=Math.min(net_income_amt.toDouble()*0.35.toDouble(),1000000.toDouble())
+
+def a=a2
+
+execution.setVariable("a2",a2)
+execution.setVariable("a",a)]]></script>
+    </scriptTask>
+    <scriptTask id="sid-D700CB32-2E35-40A4-A705-B27225B24FF6" name="b" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <script><![CDATA[def b=0
+if(top_10_income_amt_prop<=0.3){
+	b=1.1
+}else if(top_10_income_amt_prop<=0.6){
+	b=1.05
+}else{
+	b=1
+}
+
+execution.setVariable("b",b)]]></script>
+    </scriptTask>
+    <sequenceFlow id="sid-CD4E0FF4-A9A2-478D-829A-BB8D49DDEA19" sourceRef="sid-1E456851-0578-4493-AA9D-769767D40486" targetRef="sid-D700CB32-2E35-40A4-A705-B27225B24FF6"></sequenceFlow>
+    <sequenceFlow id="sid-944975CB-EB39-48FF-9A9C-3E1F597FD502" sourceRef="sid-C263AFE8-4C0F-4639-BCEB-97D2F28F93CE" targetRef="sid-9ADB0B22-8574-4AC8-A04C-AA053C0054CF"></sequenceFlow>
+    <sequenceFlow id="sid-F7013B22-C29B-4216-94B4-0140E81F8F09" sourceRef="sid-9ADB0B22-8574-4AC8-A04C-AA053C0054CF" targetRef="sid-0D5F8CCF-C152-4527-9C90-082E69F0AED6"></sequenceFlow>
+    <scriptTask id="sid-561F22DA-5FBF-4A4B-A144-AD7419A6ED34" name="a" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def a2=Math.min(net_income_amt.toDouble()*0.25.toDouble(),1000000.toDouble())
+
+def a=a2
+
+execution.setVariable("a2",a2)
+execution.setVariable("a",a)]]></script>
+    </scriptTask>
+    <sequenceFlow id="sid-7BF2479F-FEA0-426F-8FB4-7226DEC45236" sourceRef="sid-B0B21A37-6B44-48C1-BC1B-2C9D8AC5203D" targetRef="sid-7AF786C7-034E-4277-95C0-AA1D7AEA43AF">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${trans_flow_src_type== 0}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-28C2DA0E-F259-4EEA-A230-DDA5DDB1F07A" sourceRef="sid-B0B21A37-6B44-48C1-BC1B-2C9D8AC5203D" targetRef="sid-1E456851-0578-4493-AA9D-769767D40486">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${trans_flow_src_type== 2}]]></conditionExpression>
+    </sequenceFlow>
+    <scriptTask id="sid-D4D6BAEC-E0B1-4142-81ED-3A25CF39B924" name="b" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def b=0
+if(top_10_income_amt_prop<=0.3){
+	b=1.1
+}else if(top_10_income_amt_prop<=0.6){
+	b=1.05
+}else if(top_10_income_amt_prop<=0.95){
+	b=1
+}else{
+	b=0.9
+}
+
+execution.setVariable("b",b)]]></script>
+    </scriptTask>
+    <sequenceFlow id="sid-46890A44-5598-4020-9F0E-837DD2E66B81" sourceRef="sid-7AF786C7-034E-4277-95C0-AA1D7AEA43AF" targetRef="sid-D4D6BAEC-E0B1-4142-81ED-3A25CF39B924"></sequenceFlow>
+    <sequenceFlow id="sid-DFC228EF-3E81-4FF9-BC5F-B2797C3B668E" sourceRef="sid-D700CB32-2E35-40A4-A705-B27225B24FF6" targetRef="sid-CB4008AF-FDFD-4CAF-B151-5C9FA06BA02F"></sequenceFlow>
+    <scriptTask id="sid-CB4008AF-FDFD-4CAF-B151-5C9FA06BA02F" name="final_limit" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def cal_amt=a*b
+
+def final_limit=0
+if(monthly_avg>=10000){
+	final_limit=Math.min(Math.max(cal_amt.toDouble(),50000.toDouble()),300000.toDouble())
+}else if(monthly_avg>=2000){
+	final_limit=Math.min(Math.max(cal_amt.toDouble(),monthly_avg.toDouble()*12.toDouble()*0.4.toDouble()),300000.toDouble())
+}else if(monthly_avg>0){
+	final_limit=10000
+}
+execution.setVariable("cal_amt",cal_amt)
+execution.setVariable("final_limit",(final_limit / 10000).round() * 10000)]]></script>
+    </scriptTask>
+    <endEvent id="sid-F6669A94-1749-4D86-AAF6-3E22F89E3172"></endEvent>
+    <sequenceFlow id="sid-A3C4D023-88BD-42A4-96F7-D8929CABB338" sourceRef="sid-CB4008AF-FDFD-4CAF-B151-5C9FA06BA02F" targetRef="sid-F6669A94-1749-4D86-AAF6-3E22F89E3172"></sequenceFlow>
+    <sequenceFlow id="sid-32E6B0DC-CD8B-4054-85FB-0926673F6388" sourceRef="sid-D4D6BAEC-E0B1-4142-81ED-3A25CF39B924" targetRef="sid-CB4008AF-FDFD-4CAF-B151-5C9FA06BA02F"></sequenceFlow>
+    <sequenceFlow id="sid-AC202532-B96D-4D6A-AC4E-434BD98E4675" sourceRef="sid-561F22DA-5FBF-4A4B-A144-AD7419A6ED34" targetRef="sid-D4D6BAEC-E0B1-4142-81ED-3A25CF39B924"></sequenceFlow>
+    <exclusiveGateway id="sid-043A0722-1F40-4D7A-9BE4-C0ABE04A5F9E"></exclusiveGateway>
+    <sequenceFlow id="sid-76CDFBBE-5D61-4147-8058-51C394619C7B" sourceRef="sid-9497F8EF-A019-4572-B5FC-2F46EB1BC27F" targetRef="sid-043A0722-1F40-4D7A-9BE4-C0ABE04A5F9E"></sequenceFlow>
+    <sequenceFlow id="sid-31C2D0A3-B9F3-4625-8C84-E7220CE97A34" sourceRef="sid-B0B21A37-6B44-48C1-BC1B-2C9D8AC5203D" targetRef="sid-561F22DA-5FBF-4A4B-A144-AD7419A6ED34">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${trans_flow_src_type== 1 || trans_flow_src_type== 3}]]></conditionExpression>
+    </sequenceFlow>
+    <scriptTask id="sid-8C1BFC3C-DFD1-4193-9488-997F3018664C" name="final_limit" scriptFormat="groovy" flowable:autoStoreVariables="false">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+      <script><![CDATA[def final_limit=0
+if(net_income_amt_prop>=0.75){
+	final_limit=Math.min(Math.max(normal_income_amt.toDouble()*0.005.toDouble(),10000.toDouble()),100000.toDouble())
+}
+execution.setVariable("final_limit",(final_limit / 10000).round() * 10000)]]></script>
+    </scriptTask>
+    <sequenceFlow id="sid-09F58C6D-5DC2-43A4-91F6-7FA7F3DC6428" sourceRef="sid-043A0722-1F40-4D7A-9BE4-C0ABE04A5F9E" targetRef="sid-8C1BFC3C-DFD1-4193-9488-997F3018664C">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${net_income_amt<=0}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="sid-AE68BC8A-AA49-4E5F-9AAB-E65F2CFA5DC2" sourceRef="sid-043A0722-1F40-4D7A-9BE4-C0ABE04A5F9E" targetRef="sid-B0B21A37-6B44-48C1-BC1B-2C9D8AC5203D">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${net_income_amt>0}]]></conditionExpression>
+    </sequenceFlow>
+    <endEvent id="sid-CAB96C97-9A3B-42BD-9FB8-89A6ED367538"></endEvent>
+    <sequenceFlow id="sid-78033A8D-BA04-43DC-A526-01683405ED2B" sourceRef="sid-8C1BFC3C-DFD1-4193-9488-997F3018664C" targetRef="sid-CAB96C97-9A3B-42BD-9FB8-89A6ED367538"></sequenceFlow>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_TRANS_FLOW_v1">
+    <bpmndi:BPMNPlane bpmnElement="TRANS_FLOW_v1" id="BPMNPlane_TRANS_FLOW_v1">
+      <bpmndi:BPMNShape bpmnElement="startEvent1" id="BPMNShape_startEvent1">
+        <omgdc:Bounds height="30.0" width="30.0" x="399.9999955296517" y="162.99999791383743"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-C263AFE8-4C0F-4639-BCEB-97D2F28F93CE" id="BPMNShape_sid-C263AFE8-4C0F-4639-BCEB-97D2F28F93CE">
+        <omgdc:Bounds height="80.0" width="100.0" x="554.9999955296516" y="139.99999940395355"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-9ADB0B22-8574-4AC8-A04C-AA053C0054CF" id="BPMNShape_sid-9ADB0B22-8574-4AC8-A04C-AA053C0054CF">
+        <omgdc:Bounds height="80.0" width="100.0" x="787.625000771135" y="139.99999940395355"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-0D5F8CCF-C152-4527-9C90-082E69F0AED6" id="BPMNShape_sid-0D5F8CCF-C152-4527-9C90-082E69F0AED6">
+        <omgdc:Bounds height="80.0" width="100.0" x="1029.9999861419203" y="139.99999940395355"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-9497F8EF-A019-4572-B5FC-2F46EB1BC27F" id="BPMNShape_sid-9497F8EF-A019-4572-B5FC-2F46EB1BC27F">
+        <omgdc:Bounds height="79.99999999999994" width="100.00000000000023" x="1033.456782685668" y="490.37039320752166"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-7AF786C7-034E-4277-95C0-AA1D7AEA43AF" id="BPMNShape_sid-7AF786C7-034E-4277-95C0-AA1D7AEA43AF">
+        <omgdc:Bounds height="80.0" width="99.99999999999989" x="598.4567710342484" y="308.6419680454913"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-B0B21A37-6B44-48C1-BC1B-2C9D8AC5203D" id="BPMNShape_sid-B0B21A37-6B44-48C1-BC1B-2C9D8AC5203D">
+        <omgdc:Bounds height="40.00000000000006" width="40.0" x="821.0818075612937" y="510.3703990189744"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-1E456851-0578-4493-AA9D-769767D40486" id="BPMNShape_sid-1E456851-0578-4493-AA9D-769767D40486">
+        <omgdc:Bounds height="80.0" width="99.99999999999989" x="610.3086094971397" y="585.000009224003"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-D700CB32-2E35-40A4-A705-B27225B24FF6" id="BPMNShape_sid-D700CB32-2E35-40A4-A705-B27225B24FF6">
+        <omgdc:Bounds height="80.0" width="100.0" x="402.68357932613077" y="585.0000005068237"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-561F22DA-5FBF-4A4B-A144-AD7419A6ED34" id="BPMNShape_sid-561F22DA-5FBF-4A4B-A144-AD7419A6ED34">
+        <omgdc:Bounds height="79.99999999999989" width="99.99999999999977" x="597.6316469990952" y="436.4634092762442"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-D4D6BAEC-E0B1-4142-81ED-3A25CF39B924" id="BPMNShape_sid-D4D6BAEC-E0B1-4142-81ED-3A25CF39B924">
+        <omgdc:Bounds height="79.99999999999994" width="99.99999999999989" x="328.62369256865804" y="436.4634096478907"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-CB4008AF-FDFD-4CAF-B151-5C9FA06BA02F" id="BPMNShape_sid-CB4008AF-FDFD-4CAF-B151-5C9FA06BA02F">
+        <omgdc:Bounds height="80.0" width="99.99999999999991" x="159.71460770606066" y="584.9999912828208"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-F6669A94-1749-4D86-AAF6-3E22F89E3172" id="BPMNShape_sid-F6669A94-1749-4D86-AAF6-3E22F89E3172">
+        <omgdc:Bounds height="28.0" width="28.0" x="46.93877424129187" y="610.9999912828208"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-043A0722-1F40-4D7A-9BE4-C0ABE04A5F9E" id="BPMNShape_sid-043A0722-1F40-4D7A-9BE4-C0ABE04A5F9E">
+        <omgdc:Bounds height="40.0" width="40.0" x="912.9999724924571" y="510.370391413863"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-8C1BFC3C-DFD1-4193-9488-997F3018664C" id="BPMNShape_sid-8C1BFC3C-DFD1-4193-9488-997F3018664C">
+        <omgdc:Bounds height="80.0" width="100.0" x="882.9999593347325" y="614.9999821186069"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-CAB96C97-9A3B-42BD-9FB8-89A6ED367538" id="BPMNShape_sid-CAB96C97-9A3B-42BD-9FB8-89A6ED367538">
+        <omgdc:Bounds height="28.0" width="28.0" x="918.9999593347325" y="732.9999888688327"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="sid-E6EEA1E8-7EAB-4F08-AB21-BB8461A7E441" id="BPMNEdge_sid-E6EEA1E8-7EAB-4F08-AB21-BB8461A7E441">
+        <omgdi:waypoint x="1080.3941376580447" y="219.94999940395357"></omgdi:waypoint>
+        <omgdi:waypoint x="1083.0621378635162" y="490.37039320752166"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-7474E931-8764-4CAB-B2EA-66D8E2FA586F" id="BPMNEdge_sid-7474E931-8764-4CAB-B2EA-66D8E2FA586F">
+        <omgdi:waypoint x="429.94914385188724" y="178.15735795080087"></omgdi:waypoint>
+        <omgdi:waypoint x="554.9999955296493" y="179.47368322234402"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-09F58C6D-5DC2-43A4-91F6-7FA7F3DC6428" id="BPMNEdge_sid-09F58C6D-5DC2-43A4-91F6-7FA7F3DC6428">
+        <omgdi:waypoint x="933.4231280173302" y="549.8893138939034"></omgdi:waypoint>
+        <omgdi:waypoint x="933.1608841032562" y="614.9999821186069"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-F7013B22-C29B-4216-94B4-0140E81F8F09" id="BPMNEdge_sid-F7013B22-C29B-4216-94B4-0140E81F8F09">
+        <omgdi:waypoint x="887.5750007711349" y="179.99999940395355"></omgdi:waypoint>
+        <omgdi:waypoint x="1029.9999861419203" y="179.99999940395355"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-46890A44-5598-4020-9F0E-837DD2E66B81" id="BPMNEdge_sid-46890A44-5598-4020-9F0E-837DD2E66B81">
+        <omgdi:waypoint x="598.4567710342404" y="348.6419680454913"></omgdi:waypoint>
+        <omgdi:waypoint x="378.62369256865793" y="348.6419680454913"></omgdi:waypoint>
+        <omgdi:waypoint x="378.62369256865793" y="436.4634096478907"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-32E6B0DC-CD8B-4054-85FB-0926673F6388" id="BPMNEdge_sid-32E6B0DC-CD8B-4054-85FB-0926673F6388">
+        <omgdi:waypoint x="209.71460770606063" y="476.4634096478907"></omgdi:waypoint>
+        <omgdi:waypoint x="209.71460770606063" y="476.4634096478908"></omgdi:waypoint>
+        <omgdi:waypoint x="209.71460770606063" y="584.9999912828208"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-A3C4D023-88BD-42A4-96F7-D8929CABB338" id="BPMNEdge_sid-A3C4D023-88BD-42A4-96F7-D8929CABB338">
+        <omgdi:waypoint x="159.71460770606066" y="624.9999912828208"></omgdi:waypoint>
+        <omgdi:waypoint x="74.88870120460294" y="624.9999912828208"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-28C2DA0E-F259-4EEA-A230-DDA5DDB1F07A" id="BPMNEdge_sid-28C2DA0E-F259-4EEA-A230-DDA5DDB1F07A">
+        <omgdi:waypoint x="841.5818075612937" y="549.8103437932558"></omgdi:waypoint>
+        <omgdi:waypoint x="841.5818075612937" y="625.000009224003"></omgdi:waypoint>
+        <omgdi:waypoint x="710.2586094969266" y="625.000009224003"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-7BF2479F-FEA0-426F-8FB4-7226DEC45236" id="BPMNEdge_sid-7BF2479F-FEA0-426F-8FB4-7226DEC45236">
+        <omgdi:waypoint x="841.5818075612935" y="510.8703990189744"></omgdi:waypoint>
+        <omgdi:waypoint x="841.5818075612937" y="348.6419680454913"></omgdi:waypoint>
+        <omgdi:waypoint x="698.4067710341135" y="348.6419680454913"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-DFC228EF-3E81-4FF9-BC5F-B2797C3B668E" id="BPMNEdge_sid-DFC228EF-3E81-4FF9-BC5F-B2797C3B668E">
+        <omgdi:waypoint x="402.68357629832474" y="624.9999981291229"></omgdi:waypoint>
+        <omgdi:waypoint x="259.66460761297543" y="624.9999913279971"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-AC202532-B96D-4D6A-AC4E-434BD98E4675" id="BPMNEdge_sid-AC202532-B96D-4D6A-AC4E-434BD98E4675">
+        <omgdi:waypoint x="597.6316272266977" y="476.46340936062177"></omgdi:waypoint>
+        <omgdi:waypoint x="428.57369256838444" y="476.4634096462014"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-AE68BC8A-AA49-4E5F-9AAB-E65F2CFA5DC2" id="BPMNEdge_sid-AE68BC8A-AA49-4E5F-9AAB-E65F2CFA5DC2">
+        <omgdi:waypoint x="913.391181731916" y="530.7616006533219"></omgdi:waypoint>
+        <omgdi:waypoint x="860.8855726295087" y="530.4777499239544"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-31C2D0A3-B9F3-4625-8C84-E7220CE97A34" id="BPMNEdge_sid-31C2D0A3-B9F3-4625-8C84-E7220CE97A34">
+        <omgdi:waypoint x="841.5818075612937" y="510.87039901897447"></omgdi:waypoint>
+        <omgdi:waypoint x="841.5818075612937" y="476.46340927624414"></omgdi:waypoint>
+        <omgdi:waypoint x="697.581646998915" y="476.46340927624414"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-944975CB-EB39-48FF-9A9C-3E1F597FD502" id="BPMNEdge_sid-944975CB-EB39-48FF-9A9C-3E1F597FD502">
+        <omgdi:waypoint x="654.9499955296516" y="179.99999940395355"></omgdi:waypoint>
+        <omgdi:waypoint x="787.625000771135" y="179.99999940395355"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-CD4E0FF4-A9A2-478D-829A-BB8D49DDEA19" id="BPMNEdge_sid-CD4E0FF4-A9A2-478D-829A-BB8D49DDEA19">
+        <omgdi:waypoint x="610.3086070747561" y="625.0000071247426"></omgdi:waypoint>
+        <omgdi:waypoint x="502.6335793261028" y="625.0000026039846"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-76CDFBBE-5D61-4147-8058-51C394619C7B" id="BPMNEdge_sid-76CDFBBE-5D61-4147-8058-51C394619C7B">
+        <omgdi:waypoint x="1033.4567826856396" y="530.5369405645544"></omgdi:waypoint>
+        <omgdi:waypoint x="952.4693865757629" y="530.8068281289636"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-78033A8D-BA04-43DC-A526-01683405ED2B" id="BPMNEdge_sid-78033A8D-BA04-43DC-A526-01683405ED2B">
+        <omgdi:waypoint x="932.9999593347325" y="694.9499821186068"></omgdi:waypoint>
+        <omgdi:waypoint x="932.9999593347325" y="732.9999888688327"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

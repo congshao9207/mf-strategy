@@ -1,0 +1,151 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+import org.apache.commons.lang3.StringUtils;
+
+
+/**
+ * @Author liujinhao
+ * @Description //TODO 流水策略谨慎授信
+ * @Date 16:47 2021/2/1
+ * @Param
+ * @return
+ **/
+
+function Boolean checkNumber(Object value){
+    if (value instanceof Integer) {
+            return Boolean.TRUE;
+        } else if (value instanceof Long) {
+            return Boolean.TRUE;
+        } else if (value instanceof Short) {
+            return Boolean.TRUE;
+        } else if (value instanceof Double) {
+            return Boolean.TRUE;
+        } else if (value instanceof Float) {
+            return Boolean.TRUE;
+        }  else {
+            return Boolean.FALSE;
+        }
+}
+
+rule "TF004"
+when
+    $inputVar: InputVariable(get("own_bank_repayment_ratio_over_60_percent") >0.6)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TF004 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("TF004");
+end
+
+rule "TF008"
+when
+    $inputVar: InputVariable(get("combined_repayment_ratio_over_60_percent") >0.6)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TF008 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("TF008");
+end
+
+rule "TF009"
+when
+    $inputVar: InputVariable(get("low_net_operational_income_under_10k") >=2000 && get("low_net_operational_income_under_10k") <10000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TF009 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("TF009");
+end
+
+rule "TF010"
+when
+    $inputVar: InputVariable(get("transactions_gap_over_32_days") ==1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TF010 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("TF010");
+end
+
+rule "TF011"
+when
+    $inputVar: InputVariable(get("recent_loan_institution_count_over_6") >6)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TF011 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("TF011");
+end
+
+rule "TF012"
+when
+    $inputVar: InputVariable(get("recent_non_bank_repayments_over_5") >5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TF012 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("TF012");
+end
+
+rule "TF013"
+when
+    $inputVar: InputVariable(get("low_daily_balance_under_4k") <4000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TF013 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("TF013");
+end
+
+rule "TF014"
+when
+    $inputVar: InputVariable(get("weak_fund_mobilization_ability_under_10k") <=10000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TF014 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("TF014");
+end
+
+rule "TF015"
+when
+    $inputVar: InputVariable(get("recent_funding_pressure_over_12_transactions") >12)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TF015 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("TF015");
+end
+
+rule "TF016"
+when
+    $inputVar: InputVariable(get("low_weighted_balance_under_2_21") <=2.21)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TF016 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("TF016");
+end

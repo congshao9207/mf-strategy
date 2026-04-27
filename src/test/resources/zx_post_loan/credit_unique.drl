@@ -1,0 +1,256 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+
+
+rule "ZXD001"
+when
+    $inputVar: InputVariable(get("post_busi_due_prin_cnt") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZXD001 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZXD001");
+end
+
+
+rule "ZXD002"
+when
+    $inputVar: InputVariable(get("post_busi_due_conti_period") >=2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZXD002 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZXD002");
+end
+
+rule "ZXD003"
+when
+    $inputVar: InputVariable((get("post_current_overdue_amt") >0) && (get("post_current_overdue_amt") <=3000))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZXD003 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("ZXD003");
+end
+
+rule "ZXD004"
+when
+    $inputVar: InputVariable((get("post_current_overdue_amt") >3000) || (get("post_current_due_cnt") >=2) || (get("post_current_due_period") >=2))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZXD004 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZXD004");
+end
+
+rule "ZXD005"
+when
+    $inputVar: InputVariable(get("post_single_conti_period") >=2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZXD005 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZXD005");
+end
+
+rule "ZXD006"
+when
+    $inputVar: InputVariable(get("post_single_conti_period") >=3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZXD006 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZXD006");
+end
+
+
+rule "ZXD007"
+when
+    $inputVar: InputVariable(((get("gen_flag") =="sys") && (get("post_interval_month") <5) && (get("post_single_due_cnt") >=2)) || ((get("gen_flag") =="sys") && (get("post_interval_month") >=5) && (get("post_single_due_cnt") >=5)))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZXD006 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZXD006");
+end
+
+rule "ZXD008"
+when
+    $inputVar: InputVariable(((get("gen_flag") =="per") && (get("post_interval_month") <=3) && (get("post_single_due_cnt") >=2)) || ((get("gen_flag") =="per") && (get("post_interval_month") >3) && (get("post_interval_month") <=6) && (get("post_single_due_cnt") >=3)) || ((get("gen_flag") =="per") && (get("post_interval_month") >6) && (get("post_single_due_cnt") >=5)))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZXD008 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZXD008");
+end
+
+rule "ZXD009"
+when
+    $inputVar: InputVariable(((get("gen_flag") =="sys") && (get("post_interval_month") <5) && (get("post_total_due_cnt") >5)) || ((get("gen_flag") =="sys") && (get("post_interval_month") >=5) && (get("post_total_due_cnt") >10)))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZXD009 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZXD009");
+end
+
+
+rule "ZXD010"
+when
+    $inputVar: InputVariable(((get("gen_flag") =="per") && (get("post_interval_month") <=3) && (get("post_total_due_cnt") >5)) || ((get("gen_flag") =="per") && (get("post_interval_month") >3) && (get("post_interval_month") <=6) && (get("post_total_due_cnt") >8)) || ((get("gen_flag") =="per") && (get("post_interval_month") >6) && (get("post_total_due_cnt") >10)))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZXD010 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZXD010");
+end
+
+rule "ZXD011"
+when
+    $inputVar: InputVariable(get("post_unsettled_category_abnorm") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZXD011 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZXD011");
+end
+
+rule "ZXD012"
+when
+    $inputVar: InputVariable(get("post_unsettled_extension_cnt") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZXD012 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZXD012");
+end
+
+rule "ZXD013"
+when
+    $inputVar: InputVariable(get("post_unsettled_status_abnorm") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZXD013 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZXD013");
+end
+
+
+rule "ZXD014"
+when
+    $inputVar: InputVariable(get("post_query_3m_cnt") >9)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZXD014 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZXD014");
+end
+
+
+rule "ZXD015"
+when
+    $inputVar: InputVariable((get("post_query_3m_cnt") >7) && (get("post_query_3m_cnt") <=8))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZXD015 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZXD015");
+end
+
+
+rule "ZXD016"
+when
+    $inputVar: InputVariable(get("post_query_1m_cnt") >4)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZXD016 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZXD016");
+end
+
+
+rule "ZXD017"
+when
+    $inputVar: InputVariable(get("post_query_1m_cnt") ==3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZXD017 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZXD017");
+end
+
+
+rule "ZXD018"
+when
+    $inputVar: InputVariable(get("post_credit_overdrawn_2card_cnt") >=2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZXD018 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZXD018");
+end
+
+
+rule "ZXD019"
+when
+    $inputVar: InputVariable(get("post_unsettled_consume_10w_cnt") >5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZXD019 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZXD019");
+end
+
+rule "ZXD020"
+when
+    $inputVar: InputVariable(((get("post_interval_month") <5) && (get("post_unsettled_consume_10w_cnt") >=3)) || ((get("post_interval_month") >=5) && (get("post_unsettled_consume_10w_cnt") >=5)))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZXD020 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZXD020");
+end

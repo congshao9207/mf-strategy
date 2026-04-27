@@ -1,0 +1,47 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode
+import java.math.BigDecimal;
+
+
+
+rule "trans_score_package_01"
+when
+    $inputVar: InputVariable(get("risk_level") == 2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("trans_score_package_01 被触发");
+    int score = Integer.parseInt($inputVar.get("score").toString());
+    score = Math.max(Math.min(score,658),481);
+    $varRepo.set("score",score);
+end
+
+rule "trans_score_package_02"
+when
+    $inputVar: InputVariable(get("risk_level") == 4)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("trans_score_package_02 被触发");
+    int score = Integer.parseInt($inputVar.get("score").toString());
+    score = Math.min(score,480);
+    $varRepo.set("score",score);
+end
+
+rule "trans_score_package_03"
+when
+    $inputVar: InputVariable(get("risk_level") != 2 && get("risk_level") != 4)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("trans_score_package_03 被触发");
+    int score = Integer.parseInt($inputVar.get("score").toString());
+    score = Math.max(Math.min(score,900),658);
+    $varRepo.set("score",score);
+end

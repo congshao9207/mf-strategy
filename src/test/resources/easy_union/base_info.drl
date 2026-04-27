@@ -1,0 +1,119 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+/**
+ * @Description //TODO 智能微贷 基本信息
+ **/
+
+rule "UB01"
+when
+    $inputVar: InputVariable(((get("base_type") != 'U_PER_MAIN_GUARANTOR') && ((get("base_age") < 22) || (get("base_age") > 65))) ||
+                            ((get("base_type") == 'U_PER_MAIN_GUARANTOR') && ((get("base_age") < 18) || (get("base_age") > 65))))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UB01 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UB01");
+end
+
+rule "UB03"
+when
+    $inputVar: InputVariable(((get("base_age") >= 55) && (get("base_gender")==1) && (get("base_marry_state")=="DIVORCE")) ||
+                             ((get("base_age") >= 50) && (get("base_gender")==2) && ((get("base_marry_state")=="DIVORCE") || (get("base_marry_state")=="WIDOWHOOD"))))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UB03 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("UB03");
+end
+
+rule "UB10"
+when
+    $inputVar: InputVariable(get("product_rule") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UB10 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("UB10");
+end
+
+rule "UB11"
+when
+    $inputVar: InputVariable(get("id_card_expiring_soon") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UB11 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("UB11");
+end
+
+rule "UB12"
+when
+    $inputVar: InputVariable(get("blacklisted_customer") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UB12 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UB12");
+end
+
+rule "PT01"
+when
+    $inputVar: InputVariable(get("id_card_expiring_soon") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PT01 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("PT01");
+end
+
+rule "PT02"
+when
+    $inputVar: InputVariable((get("base_idno_6") == "330329") || (get("base_idno_6") == "410329") || (get("base_idno_4") == "4107"))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PT02 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("PT02");
+end
+
+rule "PT03"
+when
+    $inputVar: InputVariable(get("consistent_phones") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PT03 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("PT03");
+end
+
+rule "PT04"
+when
+    $inputVar: InputVariable(get("credit_blacklist") == '4' || get("credit_blacklist") == '5')
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PT04 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("PT04");
+end

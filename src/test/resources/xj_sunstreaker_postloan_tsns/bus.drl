@@ -1,0 +1,66 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+/**
+ * @Author liujinhao
+ * @Description //TODO 智能微贷 工商拦截
+ * @Date 10:02 2022/5/31
+ * @Param
+ * @return
+ **/
+
+
+rule "UYSM55"
+when
+    $inputVar: InputVariable(get("com_bus_exception_laf") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYSM55 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("UYSM55");
+end
+
+rule "UYSM63"
+when
+    $inputVar: InputVariable(get("com_bus_shares_frost_laf") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYSM63 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UYSM63");
+end
+
+rule "UYS53"
+when
+    $inputVar: InputVariable(get("com_bus_shares_impawn_laf") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYS53 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("UYS53");
+end
+
+rule "UYS54"
+when
+    $inputVar: InputVariable(get("com_bus_mor_detail_laf") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYS54 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("UYS54");
+end
+
+
+
+

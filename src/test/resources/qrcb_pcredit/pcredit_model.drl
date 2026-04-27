@@ -1,0 +1,253 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode
+import java.math.BigDecimal;
+
+
+
+rule "all_house_car_loan_reg_cnt_01"
+when
+    $inputVar: InputVariable(get("all_house_car_loan_reg_cnt") <= 0.5 && get("all_house_car_loan_reg_cnt") > -0.001)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("all_house_car_loan_reg_cnt_temp");
+    $varRepo.set("all_house_car_loan_reg_cnt_temp", new BigDecimal(-0.8*0.49).setScale(3,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "all_house_car_loan_reg_cnt_02"
+when
+    $inputVar: InputVariable(get("all_house_car_loan_reg_cnt") <= 1.5 && get("all_house_car_loan_reg_cnt") > 0.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("all_house_car_loan_reg_cnt_temp");
+    $varRepo.set("all_house_car_loan_reg_cnt_temp", new BigDecimal(-0.21*0.49).setScale(3,BigDecimal.ROUND_HALF_UP).doubleValue());
+    System.out.println($varRepo.get("all_house_car_loan_reg_cnt_temp"));
+end
+
+rule "all_house_car_loan_reg_cnt_03"
+when
+    $inputVar: InputVariable(get("all_house_car_loan_reg_cnt") <= 3.5 && get("all_house_car_loan_reg_cnt") > 1.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("all_house_car_loan_reg_cnt_temp");
+    $varRepo.set("all_house_car_loan_reg_cnt_temp", new BigDecimal(0.53*0.49).setScale(3,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "all_house_car_loan_reg_cnt_04"
+when
+    $inputVar: InputVariable(get("all_house_car_loan_reg_cnt") > 3.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("all_house_car_loan_reg_cnt_temp");
+    $varRepo.set("all_house_car_loan_reg_cnt_temp", new BigDecimal(1.05*0.49).setScale(3,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+
+
+rule "credit_overdue_5year_01"
+when
+    $inputVar: InputVariable(get("credit_overdue_5year") <= 11.0 && get("credit_overdue_5year") > -0.001)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    $varRepo.set("credit_overdue_5year_temp", new BigDecimal(-0.70*0.64).setScale(3,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+
+rule "credit_overdue_5year_02"
+when
+    $inputVar: InputVariable(get("credit_overdue_5year") <= 17.0 && get("credit_overdue_5year") > 11)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    $varRepo.set("credit_overdue_5year_temp", new BigDecimal(-0.22*0.64).setScale(3,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+
+rule "credit_overdue_5year_03"
+when
+    $inputVar: InputVariable(get("credit_overdue_5year") <= 33.0 && get("credit_overdue_5year") > 17)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    $varRepo.set("credit_overdue_5year_temp", new BigDecimal(0.47*0.64).setScale(3,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "credit_overdue_5year_04"
+when
+    $inputVar: InputVariable(get("credit_overdue_5year") > 33.0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    $varRepo.set("credit_overdue_5year_temp", new BigDecimal(1.30*0.64).setScale(3,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+
+
+rule "credit_financial_tension_01"
+when
+    $inputVar: InputVariable(get("credit_financial_tension") <= 0.165 && get("credit_financial_tension") > -0.001)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    $varRepo.set("credit_financial_tension_temp", new BigDecimal(-1.01*0.69).setScale(3,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "credit_financial_tension_02"
+when
+    $inputVar: InputVariable(get("credit_financial_tension") <= 2.015 && get("credit_financial_tension") > 0.165)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    $varRepo.set("credit_financial_tension_temp", new BigDecimal(-0.05*0.69).setScale(3,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "credit_financial_tension_03"
+when
+    $inputVar: InputVariable(get("credit_financial_tension") > 2.015)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    $varRepo.set("credit_financial_tension_temp", new BigDecimal(1.02*0.69).setScale(3,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+
+rule "unsettled_loan_number_01"
+when
+    $inputVar: InputVariable(get("unsettled_loan_number") <= 0.5 && get("unsettled_loan_number") > -0.001)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    $varRepo.set("unsettled_loan_number_temp", new BigDecimal(-0.77*0.51).setScale(3,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "unsettled_loan_number_02"
+when
+    $inputVar: InputVariable(get("unsettled_loan_number") <= 1.5 && get("unsettled_loan_number") > 0.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    $varRepo.set("unsettled_loan_number_temp", new BigDecimal(-0.67*0.51).setScale(3,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "unsettled_loan_number_03"
+when
+    $inputVar: InputVariable(get("unsettled_loan_number") <= 2.5 && get("unsettled_loan_number") > 1.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    $varRepo.set("unsettled_loan_number_temp", new BigDecimal(-0.39*0.51).setScale(3,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "unsettled_loan_number_04"
+when
+    $inputVar: InputVariable(get("unsettled_loan_number") <= 4.5 && get("unsettled_loan_number") > 2.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    $varRepo.set("unsettled_loan_number_temp", new BigDecimal(0*0.51).setScale(3,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "unsettled_loan_number_05"
+when
+    $inputVar: InputVariable(get("unsettled_loan_number") <= 5.5 && get("unsettled_loan_number") > 4.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    $varRepo.set("unsettled_loan_number_temp", new BigDecimal(0.07*0.51).setScale(3,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "unsettled_loan_number_06"
+when
+    $inputVar: InputVariable(get("unsettled_loan_number") <= 6.5 && get("unsettled_loan_number") > 5.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    $varRepo.set("unsettled_loan_number_temp", new BigDecimal(0.22*0.51).setScale(3,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "unsettled_loan_number_07"
+when
+    $inputVar: InputVariable(get("unsettled_loan_number") <= 8.5 && get("unsettled_loan_number") > 6.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    $varRepo.set("unsettled_loan_number_temp", new BigDecimal(0.38*0.51).setScale(3,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "unsettled_loan_number_08"
+when
+    $inputVar: InputVariable(get("unsettled_loan_number") > 8.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    $varRepo.set("unsettled_loan_number_temp", new BigDecimal(1.31*0.51).setScale(3,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+
+rule "unsettled_house_loan_number_01"
+when
+    $inputVar: InputVariable(get("unsettled_house_loan_number") <= 0.5 && get("unsettled_house_loan_number") > -0.001)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    $varRepo.set("unsettled_house_loan_number_temp", new BigDecimal(0.14*2.06).setScale(3,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "unsettled_house_loan_number_02"
+when
+    $inputVar: InputVariable(get("unsettled_house_loan_number") > 0.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    $varRepo.set("unsettled_house_loan_number_temp", new BigDecimal(-0.42*2.06).setScale(3,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+
+rule "loan_approval_year1_01"
+when
+    $inputVar: InputVariable(get("loan_approval_year1") <= 4.5 && get("loan_approval_year1") > -0.001)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    $varRepo.set("loan_approval_year1_temp", new BigDecimal(0.02*3.05).setScale(3,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+
+rule "loan_approval_year1_02"
+when
+    $inputVar: InputVariable(get("loan_approval_year1") > 4.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    $varRepo.set("loan_approval_year1_temp", new BigDecimal(-0.31*3.05).setScale(3,BigDecimal.ROUND_HALF_UP).doubleValue());
+end
+

@@ -1,0 +1,74 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+/**
+ * @Description //TODO 红色预警
+ **/
+
+rule "CW039"
+when
+    $inputVar: InputVariable(get("debt_asset_ratio_T") >0.7)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW039 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("CW039");
+end
+
+
+rule "CW040"
+when
+    $inputVar: InputVariable((get("debt_asset_ratio_T")-get("debt_asset_ratio_T1"))>0.2 && get("debt_asset_ratio_T1")>0.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW040 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("CW040");
+end
+
+
+
+rule "CW041"
+when
+    $inputVar: InputVariable(get("net_profit_growth_rate") <-0.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW041 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("CW041");
+end
+
+
+rule "CW047"
+when
+    $inputVar: InputVariable(get("revenue_growth_rate") <-0.3 && get("net_profit_growth_rate") <-0.3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW047 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("CW047");
+end
+
+
+rule "CW076"
+when
+    $inputVar: InputVariable(get("net_profit_growth_rate")-get("operating_cash_flow_growth_rate")>=0.2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW076 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW076");
+end

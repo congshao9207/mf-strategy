@@ -1,0 +1,33 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+
+
+rule "WD0001"
+when
+        $inputVar: InputVariable(get("wd_var_01") >= 2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("WD0001 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("WD0001");
+end
+
+rule "WD0002"
+when
+    $inputVar: InputVariable(get("wd_var_02") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("WD0002 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("WD0002");
+end
+
+

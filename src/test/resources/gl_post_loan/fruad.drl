@@ -1,0 +1,338 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+import org.apache.commons.lang3.StringUtils;
+
+
+
+rule "DB01"
+when
+  $inputVar: InputVariable((get("base_age") < 20) || (get("base_age") > 65))
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DB01 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DB01");
+end
+
+
+rule "DB03"
+when
+  $inputVar: InputVariable((get("base_age") > 55) && (get("base_gender") ==1) && (get("base_marry_state") =="DIVORCE"))
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DB03 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DB03");
+end
+
+rule "DB04"
+when
+  $inputVar: InputVariable((get("base_age") > 50) && (get("base_gender") ==2) && ((get("base_marry_state") =="DIVORCE") || (get("base_marry_state") =="WIDOWHOOD")))
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DB04 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DB04");
+end
+
+rule "DB05"
+when
+  $inputVar: InputVariable(get("base_black") == 1)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DB05 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DB05");
+end
+
+
+rule "DBR10"
+when
+  $inputVar: InputVariable(get("ps_cri_record") == 1)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DBR10 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DBR10");
+end
+
+
+rule "DBRM11"
+when
+  $inputVar: InputVariable(get("phone_on_line_state") != "NORMAL")
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DBRM11 被触发");
+  $varRepo.set("risk_level", 4);
+  $codeRepo.append("DBRM11");
+end
+
+rule "DBR01"
+when
+  $inputVar: InputVariable(get("ae_m12_id_orgnum_d") > 25)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DBR01 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DBR01");
+end
+
+
+rule "DBR02"
+when
+  $inputVar: InputVariable(get("ae_m12_id_nbank_orgnum") > 18)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DBR02 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DBR02");
+end
+
+
+rule "DBR03"
+when
+  $inputVar: InputVariable(get("ae_m6_id_orgnum_d") > 18)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DBR03 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DBR03");
+end
+
+
+rule "DBR04"
+when
+  $inputVar: InputVariable(get("ae_m12_id_nbank_max_monnum") > 13)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DBR04 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DBR04");
+end
+
+
+rule "DBR05"
+when
+  $inputVar: InputVariable(get("ae_m6_cell_avg_monnum") > 7)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DBR05 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DBR05");
+end
+
+
+rule "DBR06"
+when
+  $inputVar: InputVariable(get("ae_m3_cell_nbank_cons_allnum") > 6.5)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DBR06 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DBR06");
+end
+
+rule "DPD01"
+when
+  $inputVar: InputVariable(get("pd_credit_level_365") >= 3)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DPD01 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DPD01");
+end
+
+
+rule "DPD02"
+when
+  $inputVar: InputVariable(get("pd_credit_index_b") >= 5)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DPD02 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DPD02");
+end
+
+
+rule "DPD03"
+when
+  $inputVar: InputVariable(get("pd_credit_index_a") >= 2)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DPD03 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DPD03");
+end
+
+
+rule "DPD04"
+when
+  $inputVar: InputVariable(get("pd_credit_level_30") >= 2)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DPD04 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DPD04");
+end
+
+
+rule "DPD05"
+when
+  $inputVar: InputVariable(get("pd_repay_level_30") >= 2)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DPD05 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DPD05");
+end
+
+rule "DPD06"
+when
+  $inputVar: InputVariable(get("pd_credit_level_60") >= 2)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DPD06 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DPD06");
+end
+
+
+rule "DPD07"
+when
+  $inputVar: InputVariable(get("pd_repay_level_60") >= 2)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DPD07 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DPD07");
+end
+
+rule "DBH01"
+when
+  $inputVar: InputVariable(get("bh_credit_non_bank_6m") >= 5)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DBH01 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DBH01");
+end
+
+rule "DB06"
+when
+  $inputVar: InputVariable(get("bh_credit_reject_cnt") > 0)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DB06 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DB06");
+end
+
+
+rule "DBH02"
+when
+  $inputVar: InputVariable(get("bh_credit_non_bank_3m") >= 4)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DBH02 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DBH02");
+end
+
+
+rule "DB07"
+when
+  $inputVar: InputVariable(get("base_overdue_cnt") > 0)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DB07 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DB07");
+end
+
+
+rule "DBHM01"
+when
+  $inputVar: InputVariable(get("bh_phone_non_bank_6m") >= 5)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DBHM01 被触发");
+  $varRepo.set("risk_level", 3);
+  $codeRepo.append("DBHM01");
+end
+
+
+rule "DBHM02"
+when
+  $inputVar: InputVariable(get("bh_overdue_cnt_24m") > 0)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DBHM02 被触发");
+  $varRepo.set("risk_level", 3);
+  $codeRepo.append("DBHM02");
+end
+
+
+rule "DBHM03"
+when
+  $inputVar: InputVariable(get("bh_loan_cnt_3m") > 0)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DBHM03 被触发");
+  $varRepo.set("risk_level", 3);
+  $codeRepo.append("DBHM03");
+end

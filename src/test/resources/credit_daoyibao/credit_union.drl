@@ -1,0 +1,64 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+
+
+rule "ZU001"
+when
+    $inputVar: InputVariable(get("consum_cnt_avg") > 5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZU001 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZU001");
+end
+
+
+rule "ZU002"
+when
+    $inputVar: InputVariable(get("business_cnt_total") > 10)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZU002 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZU002");
+end
+
+
+rule "ZU003"
+when
+    $inputVar: InputVariable(get("consum_cnt_total") > 10)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZU003 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZU003");
+end
+
+
+rule "ZU004"
+when
+    $inputVar: InputVariable(get("is_refused") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("ZU004 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZU004");
+end
+
+

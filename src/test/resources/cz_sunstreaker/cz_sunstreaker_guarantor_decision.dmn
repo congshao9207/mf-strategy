@@ -1,0 +1,51 @@
+<definitions xmlns="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_ab1e2d61-f09c-11ee-89de-7acc61be7c3c" name="cz_sunstreaker_guarantor_decision" namespace="http://www.flowable.org/dmn">
+  <decision id="cz_sunstreaker_guarantor_decision" name="cz_sunstreaker_guarantor_decision">
+    <description>稠州-智能微贷担保人决策表</description>
+    <decisionTable id="decisionTable_bdf638b2-970c-446c-8774-3c3f99085405" hitPolicy="FIRST">
+      <input>
+        <inputExpression id="inputExpression_8f4907f7-0eb8-4a56-96c4-381e24fa7d56" typeRef="string">
+          <text>code</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_cd67cd84-9294-4215-ba0a-8e861b8c4fc0" name="strategy_variable" typeRef="string"></output>
+      <output id="outputExpression_89a94439-8618-49f2-a689-6d1c3f56c305" name="hit_content" typeRef="string"></output>
+      <output id="outputExpression_6eec6488-c0c9-45b1-a6c0-b019da8130cc" name="risk_result" typeRef="string"></output>
+      <output id="outputExpression_48ac5950-2bd5-41fa-af89-f046e8db1eeb" name="risk_type" typeRef="string"></output>
+      <rule>
+        <inputEntry id="inputEntry_8f4907f7-0eb8-4a56-96c4-381e24fa7d56_1">
+          <text><![CDATA[== "JD017"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_cd67cd84-9294-4215-ba0a-8e861b8c4fc0_1">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_89a94439-8618-49f2-a689-6d1c3f56c305_1">
+          <text><![CDATA["%s体外担保人资产负债率较高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_6eec6488-c0c9-45b1-a6c0-b019da8130cc_1">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48ac5950-2bd5-41fa-af89-f046e8db1eeb_1">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_8f4907f7-0eb8-4a56-96c4-381e24fa7d56_2">
+          <text><![CDATA[== "JD020"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_cd67cd84-9294-4215-ba0a-8e861b8c4fc0_2">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_89a94439-8618-49f2-a689-6d1c3f56c305_2">
+          <text><![CDATA["%s道义担保人（朋友、合伙人、亲戚、上下游、其他）净资产小于申请金额的2倍"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_6eec6488-c0c9-45b1-a6c0-b019da8130cc_2">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48ac5950-2bd5-41fa-af89-f046e8db1eeb_2">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

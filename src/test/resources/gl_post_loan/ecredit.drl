@@ -1,0 +1,201 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+import org.apache.commons.lang3.StringUtils;
+
+
+
+rule "DEC01"
+when
+  $inputVar: InputVariable(get("care_industry") == 1)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DEC01 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DEC01");
+end
+
+
+rule "DEC02"
+when
+  $inputVar: InputVariable(get("keep_year") < 1)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DEC02 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DEC02");
+end
+
+
+rule "DEC03"
+when
+  $inputVar: InputVariable(get("abnorm_status") == 1)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DEC03 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DEC03");
+end
+
+
+rule "DEC04"
+when
+  $inputVar: InputVariable(get("on_loan_cnt") > 5)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DEC04 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DEC04");
+end
+
+
+rule "DEC08"
+when
+  $inputVar: InputVariable(get("asset_dispose_amt") > 0)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DEC08 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DEC08");
+end
+
+
+rule "DEC09"
+when
+  $inputVar: InputVariable(get("advance_amt") > 0)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DEC09 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DEC09");
+end
+
+
+rule "DEC10"
+when
+  $inputVar: InputVariable(get("overdue_prin") > 0)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DEC10 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DEC10");
+end
+
+
+rule "DEC11"
+   when
+     $inputVar: InputVariable(get("overdue_interest") > 0)
+     $outputVar: OutputVariable()
+     $varRepo: VariablesRepo()
+     $codeRepo: OutDecisionBranchCode()
+   then
+     System.out.println("DEC11 被触发");
+     $varRepo.set("risk_level", 5);
+     $codeRepo.append("DEC11");
+   end
+
+rule "DEC13"
+when
+  $inputVar: InputVariable(get("bad_loan_cnt") > 0)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DEC13 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DEC13");
+end
+
+
+rule "DEC14"
+when
+  $inputVar: InputVariable(get("care_loan_cnt") > 0)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DEC14 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DEC14");
+end
+
+
+rule "DEC15"
+when
+  $inputVar: InputVariable((get("care_loan_cnt") > 0) && (get("advance_amt") > 0))
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DEC15 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DEC15");
+end
+
+
+rule "DEC16"
+when
+  $inputVar: InputVariable(get("postpone_cnt") > 0)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DEC15 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DEC15");
+end
+
+
+rule "DEC17"
+when
+  $inputVar: InputVariable(get("bad_rr_cnt") > 0)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DEC17 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DEC17");
+end
+
+
+rule "DEC18"
+when
+  $inputVar: InputVariable(get("care_rr_cnt") > 0)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DEC18 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DEC18");
+end
+
+
+rule "DEC21"
+when
+  $inputVar: InputVariable(get("risk_case_cnt") > 0)
+  $outputVar: OutputVariable()
+  $varRepo: VariablesRepo()
+  $codeRepo: OutDecisionBranchCode()
+then
+  System.out.println("DEC21 被触发");
+  $varRepo.set("risk_level", 5);
+  $codeRepo.append("DEC21");
+end

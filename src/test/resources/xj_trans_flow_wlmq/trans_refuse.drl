@@ -1,0 +1,118 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+import org.apache.commons.lang3.StringUtils;
+
+
+/**
+ * @Author liujinhao
+ * @Description //TODO 流水策略 需特批
+
+ * @Date 17:06 2021/2/1
+ * @Param
+ * @return
+ * @Description  20220903 红色降级成黄色C档
+ **/
+
+ function Boolean checkNumber(Object value){
+     if (value instanceof Integer) {
+             return Boolean.TRUE;
+         } else if (value instanceof Long) {
+             return Boolean.TRUE;
+         } else if (value instanceof Short) {
+             return Boolean.TRUE;
+         } else if (value instanceof Double) {
+             return Boolean.TRUE;
+         } else if (value instanceof Float) {
+             return Boolean.TRUE;
+         }  else {
+             return Boolean.FALSE;
+         }
+ }
+
+rule "TF001"
+when
+    $inputVar: InputVariable(get("own_bank_is_non_borrower_or_spouse_account") ==1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TF001 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("TF001");
+end
+
+rule "TF002"
+when
+    $inputVar: InputVariable(get("own_bank_duration_under_150_days") ==1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TF002 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("TF002");
+end
+
+rule "TF003"
+when
+    $inputVar: InputVariable(get("own_bank_date_gap_over_32_days") ==1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TF003 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("TF003");
+end
+
+
+rule "TF005"
+when
+    $inputVar: InputVariable(get("other_bank_is_non_borrower_or_spouse_account") ==1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TF005 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("TF005");
+end
+
+rule "TF006"
+when
+    $inputVar: InputVariable(get("other_bank_duration_under_150_days") ==1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TF006 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("TF006");
+end
+
+rule "TF007"
+when
+    $inputVar: InputVariable(get("other_bank_date_gap_over_32_days") ==1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TF007 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("TF007");
+end
+
+rule "TF017"
+when
+    $inputVar: InputVariable(get("low_net_operational_income_under_10k") <2000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TF017 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("TF017");
+end

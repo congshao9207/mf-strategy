@@ -1,0 +1,289 @@
+<definitions xmlns="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_d1eb5bc0-ec2d-11ee-89de-7acc61be7c3c" name="cz_sunstreaker_decision" namespace="http://www.flowable.org/dmn">
+  <decision id="cz_sunstreaker_decision" name="cz_sunstreaker_decision">
+    <description>稠州-智能微贷决策表</description>
+    <decisionTable id="decisionTable_85021307-55b7-45dd-a6e5-995f582c77cb" hitPolicy="FIRST">
+      <input>
+        <inputExpression id="inputExpression_eaa8569e-faf1-4215-b4c9-90f5ec8acb79" typeRef="string">
+          <text>code</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_32c1c837-c00c-4482-966b-2a98aa09a34d" name="strategy_variable" typeRef="string"></output>
+      <output id="outputExpression_74db8e48-c600-41b9-88bb-96e42d6f49b2" name="hit_content" typeRef="string"></output>
+      <output id="outputExpression_4ffdb60d-4cce-4d29-aaa0-fb904c0ccdb1" name="risk_result" typeRef="string"></output>
+      <output id="outputExpression_2d34a3fb-a318-4617-9efe-641f63a12212" name="risk_type" typeRef="string"></output>
+      <rule>
+        <inputEntry id="inputEntry_eaa8569e-faf1-4215-b4c9-90f5ec8acb79_1">
+          <text><![CDATA[== "JD001"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_32c1c837-c00c-4482-966b-2a98aa09a34d_1">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_74db8e48-c600-41b9-88bb-96e42d6f49b2_1">
+          <text><![CDATA["%s净利润＜0"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_4ffdb60d-4cce-4d29-aaa0-fb904c0ccdb1_1">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2d34a3fb-a318-4617-9efe-641f63a12212_1">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_eaa8569e-faf1-4215-b4c9-90f5ec8acb79_2">
+          <text><![CDATA[== "JD002"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_32c1c837-c00c-4482-966b-2a98aa09a34d_2">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_74db8e48-c600-41b9-88bb-96e42d6f49b2_2">
+          <text><![CDATA["%s净资产/申请金额＜1.5"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_4ffdb60d-4cce-4d29-aaa0-fb904c0ccdb1_2">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2d34a3fb-a318-4617-9efe-641f63a12212_2">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_eaa8569e-faf1-4215-b4c9-90f5ec8acb79_3">
+          <text><![CDATA[== "JD003"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_32c1c837-c00c-4482-966b-2a98aa09a34d_3">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_74db8e48-c600-41b9-88bb-96e42d6f49b2_3">
+          <text><![CDATA["%s资产负债率＞70%%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_4ffdb60d-4cce-4d29-aaa0-fb904c0ccdb1_3">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2d34a3fb-a318-4617-9efe-641f63a12212_3">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_eaa8569e-faf1-4215-b4c9-90f5ec8acb79_4">
+          <text><![CDATA[== "JD004"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_32c1c837-c00c-4482-966b-2a98aa09a34d_4">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_74db8e48-c600-41b9-88bb-96e42d6f49b2_4">
+          <text><![CDATA["%s对外担保负债金额/净资产＞70%%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_4ffdb60d-4cce-4d29-aaa0-fb904c0ccdb1_4">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2d34a3fb-a318-4617-9efe-641f63a12212_4">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_eaa8569e-faf1-4215-b4c9-90f5ec8acb79_5">
+          <text><![CDATA[== "JD005"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_32c1c837-c00c-4482-966b-2a98aa09a34d_5">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_74db8e48-c600-41b9-88bb-96e42d6f49b2_5">
+          <text><![CDATA["%s销贷比＞50%%且金融机构贷款总额大于家庭年收入的3倍"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_4ffdb60d-4cce-4d29-aaa0-fb904c0ccdb1_5">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2d34a3fb-a318-4617-9efe-641f63a12212_5">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_eaa8569e-faf1-4215-b4c9-90f5ec8acb79_6">
+          <text><![CDATA[== "JD006"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_32c1c837-c00c-4482-966b-2a98aa09a34d_6">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_74db8e48-c600-41b9-88bb-96e42d6f49b2_6">
+          <text><![CDATA["%s申请额度50万以上，无房产"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_4ffdb60d-4cce-4d29-aaa0-fb904c0ccdb1_6">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2d34a3fb-a318-4617-9efe-641f63a12212_6">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_eaa8569e-faf1-4215-b4c9-90f5ec8acb79_7">
+          <text><![CDATA[== "JD007"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_32c1c837-c00c-4482-966b-2a98aa09a34d_7">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_74db8e48-c600-41b9-88bb-96e42d6f49b2_7">
+          <text><![CDATA["%s申请额度30万以上，无成功解析的经营流水报告"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_4ffdb60d-4cce-4d29-aaa0-fb904c0ccdb1_7">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2d34a3fb-a318-4617-9efe-641f63a12212_7">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_eaa8569e-faf1-4215-b4c9-90f5ec8acb79_8">
+          <text><![CDATA[== "JD008"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_32c1c837-c00c-4482-966b-2a98aa09a34d_8">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_74db8e48-c600-41b9-88bb-96e42d6f49b2_8">
+          <text><![CDATA["%s申请额度50万以上，无企业征信"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_4ffdb60d-4cce-4d29-aaa0-fb904c0ccdb1_8">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2d34a3fb-a318-4617-9efe-641f63a12212_8">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_eaa8569e-faf1-4215-b4c9-90f5ec8acb79_9">
+          <text><![CDATA[== "JD009"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_32c1c837-c00c-4482-966b-2a98aa09a34d_9">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_74db8e48-c600-41b9-88bb-96e42d6f49b2_9">
+          <text><![CDATA["%s对外投资行业≥3"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_4ffdb60d-4cce-4d29-aaa0-fb904c0ccdb1_9">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2d34a3fb-a318-4617-9efe-641f63a12212_9">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_eaa8569e-faf1-4215-b4c9-90f5ec8acb79_10">
+          <text><![CDATA[== "JD010"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_32c1c837-c00c-4482-966b-2a98aa09a34d_10">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_74db8e48-c600-41b9-88bb-96e42d6f49b2_10">
+          <text><![CDATA["%s对外投资金额/净资产＞50%%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_4ffdb60d-4cce-4d29-aaa0-fb904c0ccdb1_10">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2d34a3fb-a318-4617-9efe-641f63a12212_10">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_eaa8569e-faf1-4215-b4c9-90f5ec8acb79_11">
+          <text><![CDATA[== "JD011"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_32c1c837-c00c-4482-966b-2a98aa09a34d_11">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_74db8e48-c600-41b9-88bb-96e42d6f49b2_11">
+          <text><![CDATA["%s信用贷款，借款人年龄不符合，请增加父母或子女担保"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_4ffdb60d-4cce-4d29-aaa0-fb904c0ccdb1_11">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2d34a3fb-a318-4617-9efe-641f63a12212_11">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_eaa8569e-faf1-4215-b4c9-90f5ec8acb79_12">
+          <text><![CDATA[== "JD012"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_32c1c837-c00c-4482-966b-2a98aa09a34d_12">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_74db8e48-c600-41b9-88bb-96e42d6f49b2_12">
+          <text><![CDATA["%s信用贷款，资产负债率＞50%%，请增加保证人"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_4ffdb60d-4cce-4d29-aaa0-fb904c0ccdb1_12">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2d34a3fb-a318-4617-9efe-641f63a12212_12">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_eaa8569e-faf1-4215-b4c9-90f5ec8acb79_13">
+          <text><![CDATA[== "JD013"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_32c1c837-c00c-4482-966b-2a98aa09a34d_13">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_74db8e48-c600-41b9-88bb-96e42d6f49b2_13">
+          <text><![CDATA["%s信用贷款100万含以下的，强关联关系下纳入担保的房产净值/本次贷款申请金额<1.5，请增加保证人"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_4ffdb60d-4cce-4d29-aaa0-fb904c0ccdb1_13">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2d34a3fb-a318-4617-9efe-641f63a12212_13">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_eaa8569e-faf1-4215-b4c9-90f5ec8acb79_14">
+          <text><![CDATA[== "JD014"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_32c1c837-c00c-4482-966b-2a98aa09a34d_14">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_74db8e48-c600-41b9-88bb-96e42d6f49b2_14">
+          <text><![CDATA["%s信用贷款100万含以下的，日均存贷比低于1:8，请增加保证人"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_4ffdb60d-4cce-4d29-aaa0-fb904c0ccdb1_14">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2d34a3fb-a318-4617-9efe-641f63a12212_14">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_eaa8569e-faf1-4215-b4c9-90f5ec8acb79_15">
+          <text><![CDATA[== "JD015"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_32c1c837-c00c-4482-966b-2a98aa09a34d_15">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_74db8e48-c600-41b9-88bb-96e42d6f49b2_15">
+          <text><![CDATA["%s信用贷款100万以上，强关联关系下纳入担保的房产净值/本次贷款申请金额<2，请增加保证人"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_4ffdb60d-4cce-4d29-aaa0-fb904c0ccdb1_15">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2d34a3fb-a318-4617-9efe-641f63a12212_15">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_eaa8569e-faf1-4215-b4c9-90f5ec8acb79_16">
+          <text><![CDATA[== "JD016"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_32c1c837-c00c-4482-966b-2a98aa09a34d_16">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_74db8e48-c600-41b9-88bb-96e42d6f49b2_16">
+          <text><![CDATA["%s信用贷款100万以上，日均存贷比低于1:8，请增加保证人"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_4ffdb60d-4cce-4d29-aaa0-fb904c0ccdb1_16">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_2d34a3fb-a318-4617-9efe-641f63a12212_16">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

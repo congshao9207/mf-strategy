@@ -1,0 +1,37 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+
+rule "RR001"
+when
+    $inputVar: InputVariable((get("couple_signment") == 0) && (get("apply_marry_status") == "MARRIED"))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("RR001 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("RR001");
+end
+
+rule "RR002"
+when
+    $inputVar: InputVariable((get("couple_signment") == 0) && (get("apply_marry_status") == "MARRIED") && (get("main_sex") == 2))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("RR002 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("RR002");
+end
+
+
+
+
+
+
+

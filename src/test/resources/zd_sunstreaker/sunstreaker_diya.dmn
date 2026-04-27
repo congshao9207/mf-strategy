@@ -1,0 +1,119 @@
+<definitions xmlns="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_c0d233a6-681f-11ee-aa69-de1f3cb00e2d" name="sunstreaker_diya" namespace="http://www.flowable.org/dmn">
+  <decision id="sunstreaker_diya" name="sunstreaker_diya">
+    <description>智能微贷-抵押物问卷规则</description>
+    <decisionTable id="decisionTable_7be1d768-ac74-418b-b848-e9211bfabc08" hitPolicy="FIRST">
+      <input>
+        <inputExpression id="inputExpression_46b3da0e-cb83-4efb-9ed1-5a0ad5d5ff37" typeRef="string">
+          <text>code</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_dd24d0aa-e407-42d0-9746-4cd138027a97" name="strategy_variable" typeRef="string"></output>
+      <output id="outputExpression_db7e167a-c09b-43ef-99ac-fd7a2e852369" name="hit_content" typeRef="string"></output>
+      <output id="outputExpression_eac4fd14-4102-4a7c-a70f-e9c635e3f994" name="risk_result" typeRef="string"></output>
+      <output id="outputExpression_18fdb4f2-f376-4245-b583-7bea2583cd60" name="retryable" typeRef="string"></output>
+      <rule>
+        <inputEntry id="inputEntry_46b3da0e-cb83-4efb-9ed1-5a0ad5d5ff37_1">
+          <text><![CDATA[== "DY001"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_dd24d0aa-e407-42d0-9746-4cd138027a97_1">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_db7e167a-c09b-43ef-99ac-fd7a2e852369_1">
+          <text><![CDATA["%s房龄超过20年"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_eac4fd14-4102-4a7c-a70f-e9c635e3f994_1">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_18fdb4f2-f376-4245-b583-7bea2583cd60_1">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_46b3da0e-cb83-4efb-9ed1-5a0ad5d5ff37_2">
+          <text><![CDATA[== "DY002"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_dd24d0aa-e407-42d0-9746-4cd138027a97_2">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_db7e167a-c09b-43ef-99ac-fd7a2e852369_2">
+          <text><![CDATA["%s抵押物过户时间≤6个月"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_eac4fd14-4102-4a7c-a70f-e9c635e3f994_2">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_18fdb4f2-f376-4245-b583-7bea2583cd60_2">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_46b3da0e-cb83-4efb-9ed1-5a0ad5d5ff37_3">
+          <text><![CDATA[== "DY003"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_dd24d0aa-e407-42d0-9746-4cd138027a97_3">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_db7e167a-c09b-43ef-99ac-fd7a2e852369_3">
+          <text><![CDATA["%s抵押物按揭还款时间≤6个月"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_eac4fd14-4102-4a7c-a70f-e9c635e3f994_3">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_18fdb4f2-f376-4245-b583-7bea2583cd60_3">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_46b3da0e-cb83-4efb-9ed1-5a0ad5d5ff37_4">
+          <text><![CDATA[== "DY004"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_dd24d0aa-e407-42d0-9746-4cd138027a97_4">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_db7e167a-c09b-43ef-99ac-fd7a2e852369_4">
+          <text><![CDATA["%s一抵抵押贷款类型不是按揭"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_eac4fd14-4102-4a7c-a70f-e9c635e3f994_4">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_18fdb4f2-f376-4245-b583-7bea2583cd60_4">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_46b3da0e-cb83-4efb-9ed1-5a0ad5d5ff37_5">
+          <text><![CDATA[== "DY005"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_dd24d0aa-e407-42d0-9746-4cd138027a97_5">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_db7e167a-c09b-43ef-99ac-fd7a2e852369_5">
+          <text><![CDATA["%s一抵抵押人为个人或非银机构"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_eac4fd14-4102-4a7c-a70f-e9c635e3f994_5">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_18fdb4f2-f376-4245-b583-7bea2583cd60_5">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_46b3da0e-cb83-4efb-9ed1-5a0ad5d5ff37_6">
+          <text><![CDATA[== "DY006"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_dd24d0aa-e407-42d0-9746-4cd138027a97_6">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_db7e167a-c09b-43ef-99ac-fd7a2e852369_6">
+          <text><![CDATA["%s抵押物建筑面积＜50㎡"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_eac4fd14-4102-4a7c-a70f-e9c635e3f994_6">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_18fdb4f2-f376-4245-b583-7bea2583cd60_6">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

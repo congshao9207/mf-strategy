@@ -1,0 +1,47 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode
+import java.math.BigDecimal
+import lombok.experimental.var
+import java.util.Map
+
+
+rule "pcredit_score_package_01"
+when
+    $inputVar: InputVariable(get("risk_level") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    int score = Integer.parseInt($inputVar.get("score").toString());
+    score = Math.max(Math.min(score,900),721);
+    $varRepo.set("score",score);
+end
+
+rule "pcredit_score_package_02"
+when
+    $inputVar: InputVariable(get("risk_level") == 2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    int score = Integer.parseInt($inputVar.get("score").toString());
+    score = Math.min(Math.max(score,481),718);
+    $varRepo.set("score",score);
+end
+
+
+rule "pcredit_score_package_04"
+when
+    $inputVar: InputVariable(get("risk_level") == 4  || get("risk_level") == 5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    int score = Integer.parseInt($inputVar.get("score").toString());
+    System.out.println("pcredit_score_package_04:"+score);
+    score = Math.min(Math.max(score,300),480);
+    $varRepo.set("score",score);
+end

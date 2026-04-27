@@ -1,0 +1,96 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+
+
+rule "DEC001"
+when
+   $inputVar: InputVariable(get("post_ent_busi_end_date_due") > 0)
+   $outputVar: OutputVariable()
+   $varRepo: VariablesRepo()
+   $codeRepo: OutDecisionBranchCode()
+then
+   System.out.println("DEC001 被触发");
+   $varRepo.set("risk_level", 5);
+   $codeRepo.append("DEC001");
+end
+
+
+rule "DEC002"
+when
+   $inputVar: InputVariable(get("post_ent_current_overdue_amt")>0 && get("post_ent_current_due_org_cnt")<=3000)
+   $outputVar: OutputVariable()
+   $varRepo: VariablesRepo()
+   $codeRepo: OutDecisionBranchCode()
+then
+   System.out.println("DEC002 被触发");
+   $varRepo.set("risk_level", 3);
+   $codeRepo.append("DEC002");
+end
+
+
+rule "DEC003"
+when
+   $inputVar: InputVariable(get("post_ent_current_overdue_amt")>3000 || get("post_ent_current_due_org_cnt")>=2 || get("post_ent_current_due_period")>=2)
+   $outputVar: OutputVariable()
+   $varRepo: VariablesRepo()
+   $codeRepo: OutDecisionBranchCode()
+then
+   System.out.println("DEC003 被触发");
+   $varRepo.set("risk_level", 5);
+   $codeRepo.append("DEC003");
+end
+
+rule "DEC004"
+when
+   $inputVar: InputVariable(get("post_ent_unsettled_category_abnorm")>0)
+   $outputVar: OutputVariable()
+   $varRepo: VariablesRepo()
+   $codeRepo: OutDecisionBranchCode()
+then
+   System.out.println("DEC004 被触发");
+   $varRepo.set("risk_level", 5);
+   $codeRepo.append("DEC004");
+end
+
+rule "DEC005"
+when
+   $inputVar: InputVariable(get("post_ent_unsettled_category_attention")>0)
+   $outputVar: OutputVariable()
+   $varRepo: VariablesRepo()
+   $codeRepo: OutDecisionBranchCode()
+then
+   System.out.println("DEC005 被触发");
+   $varRepo.set("risk_level", 3);
+   $codeRepo.append("DEC005");
+end
+
+rule "DEC006"
+when
+   $inputVar: InputVariable(get("post_ent_unsettled_status_abnorm")>0)
+   $outputVar: OutputVariable()
+   $varRepo: VariablesRepo()
+   $codeRepo: OutDecisionBranchCode()
+then
+   System.out.println("DEC006 被触发");
+   $varRepo.set("risk_level", 5);
+   $codeRepo.append("DEC006");
+end
+
+
+rule "DEC007"
+when
+   $inputVar: InputVariable(get("post_ent_overdue_org_cnt")>=4)
+   $outputVar: OutputVariable()
+   $varRepo: VariablesRepo()
+   $codeRepo: OutDecisionBranchCode()
+then
+   System.out.println("DEC007 被触发");
+   $varRepo.set("risk_level", 5);
+   $codeRepo.append("DEC007");
+end
+
+

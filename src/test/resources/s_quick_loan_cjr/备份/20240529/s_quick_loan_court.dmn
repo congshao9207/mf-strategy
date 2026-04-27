@@ -1,0 +1,357 @@
+<definitions xmlns="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_be9944d5-6ecd-11ed-aa26-325616225254" name="s_quick_loan_court" namespace="http://www.flowable.org/dmn">
+  <decision id="s_quick_loan_court" name="s_quick_loan_court">
+    <description>快易宝-法院</description>
+    <decisionTable id="decisionTable_aa0e5377-0a33-46d0-9bb7-8ba0c5944109" hitPolicy="FIRST">
+      <input>
+        <inputExpression id="inputExpression_6cabae5f-ec63-4f2e-b9d4-f374c0e55dc6" typeRef="string">
+          <text>code</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_59929b3c-f168-4f80-8959-f75e46a06bf7" name="strategy_variable" typeRef="string"></output>
+      <output id="outputExpression_f2e9e974-c671-434b-984d-323ab8702187" name="hit_content" typeRef="string"></output>
+      <output id="outputExpression_a682731d-3dc9-4438-b5d0-72eb7f41d935" name="risk_result" typeRef="string"></output>
+      <output id="outputExpression_3b006455-fcde-4b4a-a773-8373845bdbf9" name="retryable" typeRef="string"></output>
+      <rule>
+        <inputEntry id="inputEntry_6cabae5f-ec63-4f2e-b9d4-f374c0e55dc6_1">
+          <text><![CDATA[== "UHF01"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_59929b3c-f168-4f80-8959-f75e46a06bf7_1">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f2e9e974-c671-434b-984d-323ab8702187_1">
+          <text><![CDATA["%s命中欠款欠费"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a682731d-3dc9-4438-b5d0-72eb7f41d935_1">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3b006455-fcde-4b4a-a773-8373845bdbf9_1">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_6cabae5f-ec63-4f2e-b9d4-f374c0e55dc6_2">
+          <text><![CDATA[== "UHF02"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_59929b3c-f168-4f80-8959-f75e46a06bf7_2">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f2e9e974-c671-434b-984d-323ab8702187_2">
+          <text><![CDATA["%s命中法院失信名单"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a682731d-3dc9-4438-b5d0-72eb7f41d935_2">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3b006455-fcde-4b4a-a773-8373845bdbf9_2">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_6cabae5f-ec63-4f2e-b9d4-f374c0e55dc6_3">
+          <text><![CDATA[== "UHF03"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_59929b3c-f168-4f80-8959-f75e46a06bf7_3">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f2e9e974-c671-434b-984d-323ab8702187_3">
+          <text><![CDATA["%s命中限制出入境名单"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a682731d-3dc9-4438-b5d0-72eb7f41d935_3">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3b006455-fcde-4b4a-a773-8373845bdbf9_3">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_6cabae5f-ec63-4f2e-b9d4-f374c0e55dc6_4">
+          <text><![CDATA[== "UHF04"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_59929b3c-f168-4f80-8959-f75e46a06bf7_4">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f2e9e974-c671-434b-984d-323ab8702187_4">
+          <text><![CDATA["%s命中限制高消费名单"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a682731d-3dc9-4438-b5d0-72eb7f41d935_4">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3b006455-fcde-4b4a-a773-8373845bdbf9_4">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_6cabae5f-ec63-4f2e-b9d4-f374c0e55dc6_5">
+          <text><![CDATA[== "UHF05"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_59929b3c-f168-4f80-8959-f75e46a06bf7_5">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f2e9e974-c671-434b-984d-323ab8702187_5">
+          <text><![CDATA["%s命中犯罪及嫌疑人"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a682731d-3dc9-4438-b5d0-72eb7f41d935_5">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3b006455-fcde-4b4a-a773-8373845bdbf9_5">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_6cabae5f-ec63-4f2e-b9d4-f374c0e55dc6_6">
+          <text><![CDATA[== "UHF06"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_59929b3c-f168-4f80-8959-f75e46a06bf7_6">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f2e9e974-c671-434b-984d-323ab8702187_6">
+          <text><![CDATA["%s命中金融借款合同纠纷"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a682731d-3dc9-4438-b5d0-72eb7f41d935_6">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3b006455-fcde-4b4a-a773-8373845bdbf9_6">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_6cabae5f-ec63-4f2e-b9d4-f374c0e55dc6_7">
+          <text><![CDATA[== "UHF07"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_59929b3c-f168-4f80-8959-f75e46a06bf7_7">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f2e9e974-c671-434b-984d-323ab8702187_7">
+          <text><![CDATA["%s命中借款合同纠纷"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a682731d-3dc9-4438-b5d0-72eb7f41d935_7">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3b006455-fcde-4b4a-a773-8373845bdbf9_7">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_6cabae5f-ec63-4f2e-b9d4-f374c0e55dc6_8">
+          <text><![CDATA[== "UHF08"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_59929b3c-f168-4f80-8959-f75e46a06bf7_8">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f2e9e974-c671-434b-984d-323ab8702187_8">
+          <text><![CDATA["%s命中民间借贷纠纷"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a682731d-3dc9-4438-b5d0-72eb7f41d935_8">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3b006455-fcde-4b4a-a773-8373845bdbf9_8">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_6cabae5f-ec63-4f2e-b9d4-f374c0e55dc6_9">
+          <text><![CDATA[== "UHF12"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_59929b3c-f168-4f80-8959-f75e46a06bf7_9">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f2e9e974-c671-434b-984d-323ab8702187_9">
+          <text><![CDATA["%s存在执行标的过高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a682731d-3dc9-4438-b5d0-72eb7f41d935_9">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3b006455-fcde-4b4a-a773-8373845bdbf9_9">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_6cabae5f-ec63-4f2e-b9d4-f374c0e55dc6_10">
+          <text><![CDATA[== "UHF51"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_59929b3c-f168-4f80-8959-f75e46a06bf7_10">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f2e9e974-c671-434b-984d-323ab8702187_10">
+          <text><![CDATA["%s命中欠款欠费"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a682731d-3dc9-4438-b5d0-72eb7f41d935_10">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3b006455-fcde-4b4a-a773-8373845bdbf9_10">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_6cabae5f-ec63-4f2e-b9d4-f374c0e55dc6_11">
+          <text><![CDATA[== "UHF52"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_59929b3c-f168-4f80-8959-f75e46a06bf7_11">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f2e9e974-c671-434b-984d-323ab8702187_11">
+          <text><![CDATA["%s命中法院失信名单"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a682731d-3dc9-4438-b5d0-72eb7f41d935_11">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3b006455-fcde-4b4a-a773-8373845bdbf9_11">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_6cabae5f-ec63-4f2e-b9d4-f374c0e55dc6_12">
+          <text><![CDATA[== "UHF53"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_59929b3c-f168-4f80-8959-f75e46a06bf7_12">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f2e9e974-c671-434b-984d-323ab8702187_12">
+          <text><![CDATA["%s命中限制出入境名单"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a682731d-3dc9-4438-b5d0-72eb7f41d935_12">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3b006455-fcde-4b4a-a773-8373845bdbf9_12">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_6cabae5f-ec63-4f2e-b9d4-f374c0e55dc6_13">
+          <text><![CDATA[== "UHF54"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_59929b3c-f168-4f80-8959-f75e46a06bf7_13">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f2e9e974-c671-434b-984d-323ab8702187_13">
+          <text><![CDATA["%s命中限制高消费名单"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a682731d-3dc9-4438-b5d0-72eb7f41d935_13">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3b006455-fcde-4b4a-a773-8373845bdbf9_13">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_6cabae5f-ec63-4f2e-b9d4-f374c0e55dc6_14">
+          <text><![CDATA[== "UHF55"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_59929b3c-f168-4f80-8959-f75e46a06bf7_14">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f2e9e974-c671-434b-984d-323ab8702187_14">
+          <text><![CDATA["%s命中犯罪及嫌疑人"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a682731d-3dc9-4438-b5d0-72eb7f41d935_14">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3b006455-fcde-4b4a-a773-8373845bdbf9_14">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_6cabae5f-ec63-4f2e-b9d4-f374c0e55dc6_15">
+          <text><![CDATA[== "UHF56"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_59929b3c-f168-4f80-8959-f75e46a06bf7_15">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f2e9e974-c671-434b-984d-323ab8702187_15">
+          <text><![CDATA["%s命中金融借款合同纠纷"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a682731d-3dc9-4438-b5d0-72eb7f41d935_15">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3b006455-fcde-4b4a-a773-8373845bdbf9_15">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_6cabae5f-ec63-4f2e-b9d4-f374c0e55dc6_16">
+          <text><![CDATA[== "UHF57"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_59929b3c-f168-4f80-8959-f75e46a06bf7_16">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f2e9e974-c671-434b-984d-323ab8702187_16">
+          <text><![CDATA["%s命中借款合同纠纷"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a682731d-3dc9-4438-b5d0-72eb7f41d935_16">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3b006455-fcde-4b4a-a773-8373845bdbf9_16">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_6cabae5f-ec63-4f2e-b9d4-f374c0e55dc6_17">
+          <text><![CDATA[== "UHF58"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_59929b3c-f168-4f80-8959-f75e46a06bf7_17">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f2e9e974-c671-434b-984d-323ab8702187_17">
+          <text><![CDATA["%s命中民间借贷纠纷"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a682731d-3dc9-4438-b5d0-72eb7f41d935_17">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3b006455-fcde-4b4a-a773-8373845bdbf9_17">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_6cabae5f-ec63-4f2e-b9d4-f374c0e55dc6_18">
+          <text><![CDATA[== "UHF62"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_59929b3c-f168-4f80-8959-f75e46a06bf7_18">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f2e9e974-c671-434b-984d-323ab8702187_18">
+          <text><![CDATA["%s存在执行标的过高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a682731d-3dc9-4438-b5d0-72eb7f41d935_18">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3b006455-fcde-4b4a-a773-8373845bdbf9_18">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_6cabae5f-ec63-4f2e-b9d4-f374c0e55dc6_19">
+          <text><![CDATA[== "UYS61"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_59929b3c-f168-4f80-8959-f75e46a06bf7_19">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f2e9e974-c671-434b-984d-323ab8702187_19">
+          <text><![CDATA["%s存在异地展业风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a682731d-3dc9-4438-b5d0-72eb7f41d935_19">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3b006455-fcde-4b4a-a773-8373845bdbf9_19">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_6cabae5f-ec63-4f2e-b9d4-f374c0e55dc6_20">
+          <text><![CDATA[== "UYS62"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_59929b3c-f168-4f80-8959-f75e46a06bf7_20">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f2e9e974-c671-434b-984d-323ab8702187_20">
+          <text><![CDATA["%s关联企业不符合行业准入规则"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a682731d-3dc9-4438-b5d0-72eb7f41d935_20">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3b006455-fcde-4b4a-a773-8373845bdbf9_20">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

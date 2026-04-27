@@ -1,0 +1,20 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import java.math.BigDecimal;
+
+rule "rule2"
+salience 10
+dialect "java"
+when
+    $inputVar: InputVariable(get("base_type") == "U_PERSONAL")
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+
+then
+    System.out.println("rule2 被触发");
+    $inputVar.set("var3", Integer.parseInt($inputVar.get("var1").toString()) + 11);
+    $varRepo.set("var2", 10);
+    $varRepo.set("final_score_1", new BigDecimal($inputVar.get("final_score").toString()).add(BigDecimal.valueOf(111)));
+end

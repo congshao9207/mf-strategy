@@ -1,0 +1,33 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+
+
+rule "DUC001"
+when
+   $inputVar: InputVariable(get("post_lt_20w_org_cnt") >= 10)
+   $outputVar: OutputVariable()
+   $varRepo: VariablesRepo()
+   $codeRepo: OutDecisionBranchCode()
+then
+   System.out.println("DUC001 被触发");
+   $varRepo.set("risk_level", 5);
+   $codeRepo.append("DUC001");
+end
+
+
+rule "DUC002"
+when
+   $inputVar: InputVariable(get("post_total_debt_increse") >= 3)
+   $outputVar: OutputVariable()
+   $varRepo: VariablesRepo()
+   $codeRepo: OutDecisionBranchCode()
+then
+   System.out.println("DUC002 被触发");
+   $varRepo.set("risk_level", 5);
+   $codeRepo.append("DUC002");
+end
+

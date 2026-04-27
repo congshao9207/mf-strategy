@@ -1,0 +1,77 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+/**
+ * @Author liujinhao
+ * @Description //TODO 智能微贷 平台侧
+ * @Date 10:02 2022/5/31
+ * @Param
+ * @return
+ **/
+rule "PL001"
+when
+
+    $inputVar: InputVariable(get("if_cert_code_invalid") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PL001 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("PL001");
+end
+
+rule "PL002"
+when
+        $inputVar: InputVariable((get("cert_code_4") == "7100")||(get("cert_code_4") == "8100")||(get("cert_code_4") == "8200")||(get("cert_code_4") == "4107") || (get("cert_code_6") == "330329") || (get("cert_code_6") == "410329"))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PL002 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("PL002");
+end
+
+rule "PL003"
+when
+    $inputVar: InputVariable(get("if_exist_same_order") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PL003 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("PL003");
+end
+
+
+rule "PL004"
+when
+    $inputVar: InputVariable(get("if_high_risk_blacklist") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PL004 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("PL004");
+end
+
+
+rule "PL005"
+when
+    $inputVar: InputVariable(get("parent_strong_rel") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PL005 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("PL005");
+end
+
+

@@ -1,0 +1,341 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+/**
+ * @Description //TODO 黄色预警
+ **/
+
+function Boolean checkNumber(Object value) {
+    if (value instanceof Number) {
+        return Boolean.TRUE;
+    } else {
+        return Boolean.FALSE;
+    }
+}
+
+
+
+rule "CW042"
+when
+    $inputVar: InputVariable(checkNumber(get("net_margin_T1"))==true && get("net_margin_T1") <0.05)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW042 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW042");
+end
+
+
+rule "CW043"
+when
+    $inputVar: InputVariable(checkNumber(get("net_profit_T1"))==true && checkNumber(get("net_operating_cash_flow_T1"))==true && get("net_profit_T1")*get("net_operating_cash_flow_T1") <0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW043 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW043");
+end
+
+
+rule "CW044"
+when
+    $inputVar: InputVariable(get("cost_growth_rate")*get("inventory_growth_rate") <0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW044 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW044");
+end
+
+
+rule "CW045"
+when
+    $inputVar: InputVariable(get("revenue_growth_rate") <-0.3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW045 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW045");
+end
+
+
+rule "CW046"
+when
+    $inputVar: InputVariable(get("revenue_growth_rate") >1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW046 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW046");
+end
+
+
+
+rule "CW048"
+when
+    $inputVar: InputVariable(get("utilities_growth_rate")*get("revenue_growth_rate")<0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW048 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW048");
+end
+
+rule "CW049"
+when
+    $inputVar: InputVariable(get("accounts_receivable_growth_rate")>get("revenue_growth_rate")*1.3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW049 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW049");
+end
+
+rule "CW050"
+when
+    $inputVar: InputVariable(get("revenue_growth_rate")*get("accounts_receivable_growth_rate")<0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW050 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW050");
+end
+
+rule "CW051"
+when
+    $inputVar: InputVariable(get("accounts_receivable_turnover_rate")<1.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW051 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW051");
+end
+
+rule "CW052"
+when
+    $inputVar: InputVariable(get("receivables_current_assets_ratio")>=0.7)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW052 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW052");
+end
+
+rule "CW053"
+when
+    $inputVar: InputVariable(checkNumber(get("accounts_receivable_T1"))==true && checkNumber(get("cash_from_sales_T1"))==true && get("accounts_receivable_T1")>get("cash_from_sales_T1"))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW053 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW053");
+end
+
+
+rule "CW054"
+when
+    $inputVar: InputVariable(get("accounts_payable_growth_rate")>=1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW054 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW054");
+end
+
+rule "CW055"
+when
+    $inputVar: InputVariable(get("accounts_payable_growth_rate")<=-0.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW055 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW055");
+end
+
+rule "CW056"
+when
+    $inputVar: InputVariable(checkNumber(get("accounts_payable_T1"))==true && checkNumber(get("cash_paid_for_goods_T1"))==true && get("accounts_payable_T1")>get("cash_paid_for_goods_T1"))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW056 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW056");
+end
+
+rule "CW057"
+when
+    $inputVar: InputVariable(checkNumber(get("short_term_loans_T"))==true && checkNumber(get("short_term_loans_T1"))==true && get("short_term_loans_T1")!=0 && (get("short_term_loans_T")-get("short_term_loans_T1"))/get("short_term_loans_T1")>1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW057 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW057");
+end
+
+rule "CW058"
+when
+    $inputVar: InputVariable(checkNumber(get("long_term_loans_T"))==true && checkNumber(get("long_term_loans_T1"))==true && get("long_term_loans_T1")!=0 && (get("long_term_loans_T")-get("long_term_loans_T1"))/get("long_term_loans_T1")>1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW058 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW058");
+end
+
+rule "CW059"
+when
+    $inputVar: InputVariable(checkNumber(get("total_current_T"))==true && checkNumber(get("short_term_loans_T"))==true && get("total_current_T")<get("short_term_loans_T"))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW059 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW059");
+end
+
+
+rule "CW060"
+when
+    $inputVar: InputVariable(checkNumber(get("inventory_T"))==true && checkNumber(get("total_current_T"))==true && get("total_current_T")!=0 && get("inventory_T")/get("total_current_T")>=0.7)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW060 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW060");
+end
+
+
+rule "CW061"
+when
+    $inputVar: InputVariable(checkNumber(get("total_assets_T"))==true && checkNumber(get("total_assets_T1"))==true && get("total_assets_T1")!=0 && (get("total_assets_T")-get("total_assets_T1"))/get("total_assets_T1")>1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW061 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW061");
+end
+
+rule "CW062"
+when
+    $inputVar: InputVariable(checkNumber(get("current_ratio_T"))==true && checkNumber(get("quick_ratio_T"))==true && (get("current_ratio_T")<1 || get("quick_ratio_T")<0.5))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW062 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW062");
+end
+
+rule "CW063"
+when
+    $inputVar: InputVariable(get("fixed_and_intangible_assets")- get("main_business_cost")>0.3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW063 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW063");
+end
+
+rule "CW064"
+when
+    $inputVar: InputVariable(checkNumber(get("operating_profit_T1"))==true && checkNumber(get("total_profit_T1"))==true && get("total_profit_T1")!=0 && get("operating_profit_T1")/get("total_profit_T1")<0.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW064 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW064");
+end
+
+rule "CW065"
+when
+    $inputVar: InputVariable(checkNumber(get("sales_to_loans_ratio_T1"))==true && get("sales_to_loans_ratio_T1")>0.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW065 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW065");
+end
+
+rule "CW067"
+when
+    $inputVar: InputVariable(checkNumber(get("long_term_equity_investments_T1"))==true && checkNumber(get("total_assets_T1"))==true && get("long_term_equity_investments_T1")/get("total_assets_T1")>0.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW067 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW067");
+end
+
+rule "CW068"
+when
+    $inputVar: InputVariable(checkNumber(get("admin_expense_growth_rate"))==true && checkNumber(get("main_revenue_growth_rate"))==true && get("admin_expense_growth_rate")*get("main_revenue_growth_rate")<0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW068 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW068");
+end
+
+
+rule "CW075"
+when
+    $inputVar: InputVariable(checkNumber(get("net_profit_growth_rate"))==true && checkNumber(get("operating_cash_flow_growth_rate"))==true && get("net_profit_growth_rate")-get("operating_cash_flow_growth_rate")>0.1 && get("net_profit_growth_rate")-get("operating_cash_flow_growth_rate")<0.2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("CW075 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("CW075");
+end

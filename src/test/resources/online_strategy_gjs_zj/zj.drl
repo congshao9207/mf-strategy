@@ -1,0 +1,98 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+
+rule "ZJ001"
+when
+    $inputVar: InputVariable((get("industry_zjfkfk") contains "J") || (get("industry_zjfkfk") contains "K701") || (get("industry_zjfkfk") contains "K704") || (get("industry_zjfkfk") contains "K709") || (get("industry_zjfkfk") contains "L723") || (get("industry_zjfkfk") contains "S") || (get("industry_zjfkfk") contains "T"))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZJ001 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZJ001");
+end
+
+rule "ZJ002"
+when
+    $inputVar: InputVariable(get("area_zjfkfk") memberOf ["内蒙古","宁夏","黑龙江","新疆","青海","西藏"])
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZJ002 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZJ002");
+end
+
+rule "ZJ003"
+when
+    $inputVar: InputVariable((get("age_zjfk") < 22) || (get("age_zjfk") > 65))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZJ003 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZJ003");
+end
+
+
+rule "ZJ004"
+when
+    $inputVar: InputVariable(get("sale_amt_zjfk") < 2000000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZJ004 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZJ004");
+end
+
+
+rule "ZJ005"
+when
+    $inputVar: InputVariable(get("partner_year_zjfk") < 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZJ005 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZJ005");
+end
+
+rule "ZJ006"
+when
+    $inputVar: InputVariable(get("opear_year_zjfk") < 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZJ006 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZJ006");
+end
+
+rule "ZJ007"
+   when
+       $inputVar: InputVariable(get("have_related_company") == 0)
+       $outputVar: OutputVariable()
+       $varRepo: VariablesRepo()
+       $codeRepo: OutDecisionBranchCode()
+   then
+       System.out.println("ZJ007 被触发");
+       $varRepo.set("risk_level", 5);
+       $codeRepo.append("ZJ007");
+   end
+
+
+
+
+
+

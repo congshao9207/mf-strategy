@@ -1,0 +1,57 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+/**
+ * @Description //TODO 智能微贷 公安不良
+ **/
+
+rule "UYF10"
+when
+    $inputVar: InputVariable(get("ps_cri_record") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYF10 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("UYF10");
+end
+
+rule "UYF11"
+when
+    $inputVar: InputVariable(get("ps_involve_drug") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYF11 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UYF11");
+end
+
+rule "UYF12"
+when
+    $inputVar: InputVariable(get("ps_drug") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYF12 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UYF12");
+end
+
+rule "UYF13"
+when
+    $inputVar: InputVariable(get("ps_other") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYF13 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("UYF13");
+end

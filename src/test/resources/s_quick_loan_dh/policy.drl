@@ -1,0 +1,54 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+rule "UB01"
+when
+    $inputVar: InputVariable((get("base_age") < 22) || (get("base_age") > 60))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UB01 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UB01");
+end
+
+rule "UB02"
+when
+    $inputVar: InputVariable((get("base_idno_6") == "330329") || (get("base_idno_6") == "41329") || (get("base_idno_6") == "331181") || (get("base_idno_4") == "4107"))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UB02 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UB02");
+end
+
+rule "UB03"
+   when
+       $inputVar: InputVariable((get("base_age") > 55) && (get("base_gender") == 1) && ((get("base_marry_state") == "UNMARRIED") || (get("base_marry_state") == "DIVORCE") || (get("base_marry_state") == "WIDOWHOOD")))
+       $outputVar: OutputVariable()
+       $varRepo: VariablesRepo()
+       $codeRepo: OutDecisionBranchCode()
+   then
+       System.out.println("UB03 被触发");
+       $varRepo.set("risk_level", 5);
+       $codeRepo.append("UB03");
+   end
+
+
+rule "UB04"
+   when
+       $inputVar: InputVariable((get("base_age") >= 50) && (get("base_gender") == 2) && ((get("base_marry_state") == "UNMARRIED") || (get("base_marry_state") == "DIVORCE") || (get("base_marry_state") == "WIDOWHOOD")))
+       $outputVar: OutputVariable()
+       $varRepo: VariablesRepo()
+       $codeRepo: OutDecisionBranchCode()
+   then
+       System.out.println("UB04 被触发");
+       $varRepo.set("risk_level", 5);
+       $codeRepo.append("UB04");
+   end

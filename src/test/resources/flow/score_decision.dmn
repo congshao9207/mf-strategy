@@ -1,0 +1,41 @@
+<definitions xmlns="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_82f54773-4676-11eb-9e8a-668104a76a7e" name="score_decision" namespace="http://www.flowable.org/dmn">
+  <decision id="score_decision" name="score_decision">
+    <description>score_decision</description>
+    <decisionTable id="decisionTable_4e68a6dc-9420-42f2-8221-2a29125aecd1" hitPolicy="FIRST">
+      <input label="base_type">
+        <inputExpression id="inputExpression_f6440a40-8f93-4d76-be05-532f7733994d" typeRef="string">
+          <text>base_type</text>
+        </inputExpression>
+      </input>
+      <input label="base_age">
+        <inputExpression id="inputExpression_b3c43fb9-dc00-4ebd-bfdc-ebc3faac87f7" typeRef="number">
+          <text>base_age</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_4c1f9e26-3a2c-4187-a279-a286d739cc3b" label="final_score" name="final_score" typeRef="number"></output>
+      <rule>
+        <inputEntry id="inputEntry_f6440a40-8f93-4d76-be05-532f7733994d_1">
+          <text><![CDATA[== "U_PERSONAL"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_b3c43fb9-dc00-4ebd-bfdc-ebc3faac87f7_1">
+          <text><![CDATA[< 50]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_4c1f9e26-3a2c-4187-a279-a286d739cc3b_1">
+          <text><![CDATA[8]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f6440a40-8f93-4d76-be05-532f7733994d_2">
+          <text><![CDATA[== "U_PERSONAL"]]></text>
+        </inputEntry>
+        <inputEntry id="inputEntry_b3c43fb9-dc00-4ebd-bfdc-ebc3faac87f7_2">
+          <text><![CDATA[>= 50]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_4c1f9e26-3a2c-4187-a279-a286d739cc3b_2">
+          <text><![CDATA[10]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

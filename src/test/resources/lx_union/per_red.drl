@@ -1,0 +1,223 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+
+
+rule "GN01"
+when
+    $inputVar: InputVariable(get("bad_public_security") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GN01 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GN01");
+end
+
+rule "FY01"
+when
+    $inputVar: InputVariable(get("court_dishonesty") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("FY01 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("FY01");
+end
+
+rule "FY02"
+when
+    $inputVar: InputVariable(get("court_high_cons") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("FY02 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("FY02");
+end
+
+rule "FY03"
+when
+    $inputVar: InputVariable(get("court_cri_sus") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("FY03 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("FY03");
+end
+
+rule "FY04"
+when
+    $inputVar: InputVariable(get("court_pre_sus") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("FY04 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("FY04");
+end
+
+rule "FY05"
+when
+    $inputVar: InputVariable(get("court_civil_defendant") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("FY05 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("FY05");
+end
+
+rule "FY06"
+when
+    $inputVar: InputVariable(get("court_civil_plaintiff") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("FY06 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("FY06");
+end
+
+rule "FY07"
+when
+    $inputVar: InputVariable(get("court_civil_third_party") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("FY07 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("FY07");
+end
+
+rule "FY08"
+when
+    $inputVar: InputVariable(get("court_implement_defendant") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("FY08 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("FY08");
+end
+
+rule "FY09"
+when
+    $inputVar: InputVariable(get("court_implement_plaintiff") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("FY09 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("FY09");
+end
+
+rule "GS01"
+when
+    $inputVar: InputVariable(get("lp_affiliated_cnt") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GS01 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GS01");
+end
+
+rule "GS02"
+when
+    $inputVar: InputVariable(get("sh_affiliated_cnt") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GS02 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GS02");
+end
+
+rule "GS03"
+when
+    $inputVar: InputVariable(get("supexec_affiliated_cnt") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GS03 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GS03");
+end
+
+rule "TD01"
+when
+    $inputVar: InputVariable(get("i_cnt_partner_all_Imbank_90day") >10)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TD01 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("TD01");
+end
+
+rule "TD02"
+when
+    $inputVar: InputVariable(get("m_cnt_partner_all_Imbank_90day") >8)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TD02 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("TD02");
+end
+
+rule "TD03"
+when
+    $inputVar: InputVariable(get("i_cnt_partner_v4_Loan_all_180day") >14)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TD03 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("TD03");
+end
+
+rule "BR01"
+when
+    $inputVar: InputVariable(get("ae_m6_id_orgnum_d") >18)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("BR01 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("BR01");
+end
+
+rule "BR02"
+when
+    $inputVar: InputVariable(get("ae_m3_cell_nbank_cons_allnum") >8)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("BR02 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("BR02");
+end

@@ -1,0 +1,81 @@
+<definitions xmlns="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_193fdf70-6049-11ef-8fbc-c28bbb6e7800" name="sunstreaker_postloan_union" namespace="http://www.flowable.org/dmn">
+  <decision id="wlmq_sunstreaker_postloan_union" name="wlmq_sunstreaker_postloan_union">
+    <description>智能微贷-贷后-聚合运算规则决策表</description>
+    <decisionTable id="decisionTable_e65619c8-dd06-4a08-8657-d33f5c7809bc" hitPolicy="FIRST">
+      <input>
+        <inputExpression id="inputExpression_fe519947-de8e-4e77-b434-a03d6431ce2e" typeRef="string">
+          <text>code</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_7f521824-b141-4005-8d8a-abd602b5e54f" name="risk_hit" typeRef="string"></output>
+      <output id="outputExpression_7052258f-8ef9-400e-a248-ce9fc02a21ae" name="hit_content" typeRef="string"></output>
+      <output id="outputExpression_3018b034-e697-4095-9adf-19fbc88e682b" name="strategy_variable" typeRef="string"></output>
+      <output id="outputExpression_4cd21a41-8566-4168-a714-2af11e63336d" name="risk_result" typeRef="string"></output>
+      <output id="outputExpression_ef1d94a6-ec3d-4cbd-bcc0-39ce03c30bc1" name="risk_level" typeRef="string"></output>
+      <output id="outputExpression_12465762-edd2-4ff8-8551-a59b910016ec" name="retryable" typeRef="number"></output>
+      <rule>
+        <inputEntry id="inputEntry_fe519947-de8e-4e77-b434-a03d6431ce2e_1">
+          <text><![CDATA[== "DUC001"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_7f521824-b141-4005-8d8a-abd602b5e54f_1">
+          <text><![CDATA["%s剔除车贷房贷
+(本次贷后征信总负债-上一次征信报告总负债即上一次贷后或贷前)/我司授信额度>1
+且
+剔除车贷房贷
+(本次贷后征信总负债-贷前征信总负债)/我司授信额度>3"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_7052258f-8ef9-400e-a248-ce9fc02a21ae_1">
+          <text><![CDATA["%s剔除车贷房贷
+(本次贷后征信总负债-上一次征信报告总负债即上一次贷后或贷前)/我司授信额度>1
+且
+剔除车贷房贷
+(本次贷后征信总负债-贷前征信总负债)/我司授信额度>3"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3018b034-e697-4095-9adf-19fbc88e682b_1">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_4cd21a41-8566-4168-a714-2af11e63336d_1">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ef1d94a6-ec3d-4cbd-bcc0-39ce03c30bc1_1">
+          <text><![CDATA["高风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_12465762-edd2-4ff8-8551-a59b910016ec_1">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_fe519947-de8e-4e77-b434-a03d6431ce2e_2">
+          <text><![CDATA[== "DUC002"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_7f521824-b141-4005-8d8a-abd602b5e54f_2">
+          <text><![CDATA["%s剔除车贷房贷
+(上一次征信报告总负债即上一次贷后或贷前 - 本次贷后征信总负债)/我司授信额度>1
+且
+剔除车贷房贷
+(贷前征信总负债 - 本次贷后征信总负债)/我司授信额度>3"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_7052258f-8ef9-400e-a248-ce9fc02a21ae_2">
+          <text><![CDATA["%s剔除车贷房贷
+(上一次征信报告总负债即上一次贷后或贷前 - 本次贷后征信总负债)/我司授信额度>1
+且
+剔除车贷房贷
+(贷前征信总负债 - 本次贷后征信总负债)/我司授信额度>3"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_3018b034-e697-4095-9adf-19fbc88e682b_2">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_4cd21a41-8566-4168-a714-2af11e63336d_2">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ef1d94a6-ec3d-4cbd-bcc0-39ce03c30bc1_2">
+          <text><![CDATA["高风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_12465762-edd2-4ff8-8551-a59b910016ec_2">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

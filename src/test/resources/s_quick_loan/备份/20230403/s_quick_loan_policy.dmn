@@ -1,0 +1,85 @@
+<definitions xmlns="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_765fbc4a-a5d7-11ec-8f66-160fb10cf998" name="s_quick_loan_policy" namespace="http://www.flowable.org/dmn">
+  <decision id="s_quick_loan_policy" name="s_quick_loan_policy">
+    <description>快易宝政策性准入</description>
+    <decisionTable id="decisionTable_7ad2a182-0bbd-41b6-aad0-ab03af220dfd" hitPolicy="FIRST">
+      <input>
+        <inputExpression id="inputExpression_f2d623f4-b559-434e-9a25-83c2223f2df1" typeRef="string">
+          <text>code</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_632f8357-944c-41b0-bf72-f3c274b7cb13" name="strategy_variable" typeRef="string"></output>
+      <output id="outputExpression_755773e0-81c3-487d-8d7a-721e8223995e" name="hit_content" typeRef="string"></output>
+      <output id="outputExpression_ddc252d7-54e9-4748-b612-7fcacd4dc042" name="risk_result" typeRef="string"></output>
+      <output id="outputExpression_66cb62a7-68cc-4377-90a1-298de4270ab2" name="retryable" typeRef="string"></output>
+      <rule>
+        <inputEntry id="inputEntry_f2d623f4-b559-434e-9a25-83c2223f2df1_1">
+          <text><![CDATA[== "UB02"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_632f8357-944c-41b0-bf72-f3c274b7cb13_1">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_755773e0-81c3-487d-8d7a-721e8223995e_1">
+          <text><![CDATA["%s属于高风险籍贯人群"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ddc252d7-54e9-4748-b612-7fcacd4dc042_1">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_66cb62a7-68cc-4377-90a1-298de4270ab2_1">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f2d623f4-b559-434e-9a25-83c2223f2df1_2">
+          <text><![CDATA[== "UB01"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_632f8357-944c-41b0-bf72-f3c274b7cb13_2">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_755773e0-81c3-487d-8d7a-721e8223995e_2">
+          <text><![CDATA["%s属于高风险年龄人群"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ddc252d7-54e9-4748-b612-7fcacd4dc042_2">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_66cb62a7-68cc-4377-90a1-298de4270ab2_2">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f2d623f4-b559-434e-9a25-83c2223f2df1_3">
+          <text><![CDATA[== "UB03"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_632f8357-944c-41b0-bf72-f3c274b7cb13_3">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_755773e0-81c3-487d-8d7a-721e8223995e_3">
+          <text><![CDATA["%s男性超55岁，未婚/离异/丧偶"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ddc252d7-54e9-4748-b612-7fcacd4dc042_3">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_66cb62a7-68cc-4377-90a1-298de4270ab2_3">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f2d623f4-b559-434e-9a25-83c2223f2df1_4">
+          <text><![CDATA[== "UB04"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_632f8357-944c-41b0-bf72-f3c274b7cb13_4">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_755773e0-81c3-487d-8d7a-721e8223995e_4">
+          <text><![CDATA["%s女性超50岁,未婚/离异/丧偶"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ddc252d7-54e9-4748-b612-7fcacd4dc042_4">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_66cb62a7-68cc-4377-90a1-298de4270ab2_4">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

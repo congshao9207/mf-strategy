@@ -1,0 +1,476 @@
+<definitions xmlns="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_f3666bc9-6ca6-11ed-aa26-325616225254" name="S_QUICK_LOAN_BULL_CREDIT" namespace="http://www.flowable.org/dmn">
+  <decision id="S_QUICK_LOAN_BULL_CREDIT" name="S_QUICK_LOAN_BULL_CREDIT">
+    <description>快易宝-多头</description>
+    <decisionTable id="decisionTable_cc6471fe-be62-455e-a774-adb07827cd21" hitPolicy="FIRST">
+      <input>
+        <inputExpression id="inputExpression_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb" typeRef="string">
+          <text>code</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_28d4e903-d656-4fb9-81bb-8e095a78df98" name="strategy_variable" typeRef="string"></output>
+      <output id="outputExpression_e1b6e2c1-3f87-4bff-a899-340a56f5c132" name="hit_content" typeRef="string"></output>
+      <output id="outputExpression_c8f71946-228e-47ce-81f0-c57b4931d3a9" name="risk_result" typeRef="string"></output>
+      <output id="outputExpression_afa436cf-d841-4f79-958f-817cf389aabe" name="retryable" typeRef="string"></output>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_1">
+          <text><![CDATA[== "UTD01"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_1">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_1">
+          <text><![CDATA["%s近6个月身份证关联贷款机构个数过多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_1">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_1">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_2">
+          <text><![CDATA[== "UTD02"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_2">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_2">
+          <text><![CDATA["%s近3个月身份证关联非银行机构个数过多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_2">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_2">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_3">
+          <text><![CDATA[== "UTD03"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_3">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_3">
+          <text><![CDATA["%s近3个月身份证关联非银行机构较集中"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_3">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_3">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_4">
+          <text><![CDATA[== "UTD04"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_4">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_4">
+          <text><![CDATA["%s近6个月手机号关联贷款机构个数过多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_4">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_4">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_5">
+          <text><![CDATA[== "UTD05"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_5">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_5">
+          <text><![CDATA["%s近3个月手机号关联非银行机构个数过多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_5">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_5">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_6">
+          <text><![CDATA[== "UTD06"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_6">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_6">
+          <text><![CDATA["%s近3个月身份证关联P2P机构个数过多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_6">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_6">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_7">
+          <text><![CDATA[== "UTD07"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_7">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_7">
+          <text><![CDATA["%s综合风险评分过高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_7">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_7">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_8">
+          <text><![CDATA[== "UTD08"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_8">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_8">
+          <text><![CDATA["%s近180天内非银金融机构、助贷机构多头动态风险波动较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_8">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_8">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_9">
+          <text><![CDATA[== "UTD09"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_9">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_9">
+          <text><![CDATA["%s近90天非银金融机构申贷较频繁"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_9">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_9">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_10">
+          <text><![CDATA[== "UYF01"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_10">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_10">
+          <text><![CDATA["%s历史违约风险指数过高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_10">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_10">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_11">
+          <text><![CDATA[== "UYF08"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_11">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_11">
+          <text><![CDATA["%s历史非银行申请机构总数过多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_11">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_11">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_12">
+          <text><![CDATA[== "UJG01"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_12">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_12">
+          <text><![CDATA["%s近期贷款类APP每天使用过于频繁"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_12">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_12">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_13">
+          <text><![CDATA[== "UJG02"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_13">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_13">
+          <text><![CDATA["%s近期贷款类APP使用较集中"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_13">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_13">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_14">
+          <text><![CDATA[== "UJG03"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_14">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_14">
+          <text><![CDATA["%s近期贷款类APP注册数量过多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_14">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_14">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_15">
+          <text><![CDATA[== "UJG04"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_15">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_15">
+          <text><![CDATA["%s近期贷款类APP重复卸载数量过多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_15">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_15">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_16">
+          <text><![CDATA[== "UJG05"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_16">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_16">
+          <text><![CDATA["%s小额贷款类APP在装数量占比过高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_16">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_16">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_17">
+          <text><![CDATA[== "UJGM05"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_17">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_17">
+          <text><![CDATA["%s近期贷款类APP卸载数量较多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_17">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_17">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_18">
+          <text><![CDATA[== "UJGM06"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_18">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_18">
+          <text><![CDATA["%s近期贷款类msg接收数量较多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_18">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_18">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_19">
+          <text><![CDATA[== "UBR01"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_19">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_19">
+          <text><![CDATA["%s近12个月申请机构过多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_19">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_19">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_20">
+          <text><![CDATA[== "UBR02"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_20">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_20">
+          <text><![CDATA["%s近12个月申请非银机构过多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_20">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_20">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_21">
+          <text><![CDATA[== "UBR03"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_21">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_21">
+          <text><![CDATA["%s近6个月申请机构过多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_21">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_21">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_22">
+          <text><![CDATA[== "UBR04"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_22">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_22">
+          <text><![CDATA["%s近12个月非银机构最大月申请次数过多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_22">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_22">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_23">
+          <text><![CDATA[== "UBR05"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_23">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_23">
+          <text><![CDATA["%s近6个月平均每月申请次数过多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_23">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_23">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_24">
+          <text><![CDATA[== "UBR06"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_24">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_24">
+          <text><![CDATA["%s近3个月非银消费金融机构申请次数过多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_24">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_24">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_25">
+          <text><![CDATA[== "ULS07"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_25">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_25">
+          <text><![CDATA["%s综合风险系数高，逾期率超45%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_25">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_25">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_26">
+          <text><![CDATA[== "UTD09"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_26">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_26">
+          <text><![CDATA["%s6个月内身份证关联所有行业下申贷机构个数过多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_26">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_26">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_0ea4dc0e-a8f0-44c4-9e40-e1592c4837bb_27">
+          <text><![CDATA[== "UTD10"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_28d4e903-d656-4fb9-81bb-8e095a78df98_27">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e1b6e2c1-3f87-4bff-a899-340a56f5c132_27">
+          <text><![CDATA["%s近12个月手机号关联非银行金融行业申贷机构个数过多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_c8f71946-228e-47ce-81f0-c57b4931d3a9_27">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_afa436cf-d841-4f79-958f-817cf389aabe_27">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

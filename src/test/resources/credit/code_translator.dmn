@@ -1,0 +1,566 @@
+<definitions xmlns="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_5fe7b231-4f2b-11eb-9e8a-668104a76a7e" name="code_translator" namespace="http://www.flowable.org/dmn">
+  <decision id="code_translator" name="code_translator">
+    <description>企业征信风险提示</description>
+    <decisionTable id="decisionTable_65b0266c-dcd8-43e9-ac50-48abdbf24d3d" hitPolicy="FIRST">
+      <input>
+        <inputExpression id="inputExpression_3606c34b-6761-42fd-af28-69b945d6c399" typeRef="string">
+          <text>code</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_6f2d12c7-5221-438a-955c-11975c714da5" name="risk_module" typeRef="string"></output>
+      <output id="outputExpression_a38299f9-7f5a-4c6a-b217-cc347da32a75" name="risk_hit" typeRef="string"></output>
+      <output id="outputExpression_9e726871-4e77-4a86-89c3-2d5b205c73e6" name="hit_content" typeRef="string"></output>
+      <output id="outputExpression_d45ce1be-ba55-43e2-95bb-abe540470905" name="risk_result" typeRef="string"></output>
+      <output id="outputExpression_151ea647-64f3-41c7-b395-9be876c4a338" name="warn_level" typeRef="string"></output>
+      <output id="outputExpression_b705a079-7ec2-4186-9a6b-fbc77d538efa" name="strategy_variable" typeRef="string"></output>
+      <output id="outputExpression_200715b3-002e-4331-ae22-243e0432eac9" name="grey_label" typeRef="string"></output>
+      <rule>
+        <inputEntry id="inputEntry_3606c34b-6761-42fd-af28-69b945d6c399_1">
+          <text><![CDATA[== "EC01"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6f2d12c7-5221-438a-955c-11975c714da5_1">
+          <text><![CDATA["company_profile"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a38299f9-7f5a-4c6a-b217-cc347da32a75_1">
+          <text><![CDATA["%s所属行业风险较高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_9e726871-4e77-4a86-89c3-2d5b205c73e6_1">
+          <text><![CDATA["%s所属行业风险较高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d45ce1be-ba55-43e2-95bb-abe540470905_1">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_151ea647-64f3-41c7-b395-9be876c4a338_1">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b705a079-7ec2-4186-9a6b-fbc77d538efa_1">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_200715b3-002e-4331-ae22-243e0432eac9_1">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_3606c34b-6761-42fd-af28-69b945d6c399_2">
+          <text><![CDATA[== "EC02"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6f2d12c7-5221-438a-955c-11975c714da5_2">
+          <text><![CDATA["company_profile"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a38299f9-7f5a-4c6a-b217-cc347da32a75_2">
+          <text><![CDATA["%s成立年限较短"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_9e726871-4e77-4a86-89c3-2d5b205c73e6_2">
+          <text><![CDATA["%s成立年限不足1年"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d45ce1be-ba55-43e2-95bb-abe540470905_2">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_151ea647-64f3-41c7-b395-9be876c4a338_2">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b705a079-7ec2-4186-9a6b-fbc77d538efa_2">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_200715b3-002e-4331-ae22-243e0432eac9_2">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_3606c34b-6761-42fd-af28-69b945d6c399_3">
+          <text><![CDATA[== "EC03"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6f2d12c7-5221-438a-955c-11975c714da5_3">
+          <text><![CDATA["company_profile"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a38299f9-7f5a-4c6a-b217-cc347da32a75_3">
+          <text><![CDATA["%s非正常营业"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_9e726871-4e77-4a86-89c3-2d5b205c73e6_3">
+          <text><![CDATA["%s存续状态异常"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d45ce1be-ba55-43e2-95bb-abe540470905_3">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_151ea647-64f3-41c7-b395-9be876c4a338_3">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b705a079-7ec2-4186-9a6b-fbc77d538efa_3">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_200715b3-002e-4331-ae22-243e0432eac9_3">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_3606c34b-6761-42fd-af28-69b945d6c399_4">
+          <text><![CDATA[== "EC04"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6f2d12c7-5221-438a-955c-11975c714da5_4">
+          <text><![CDATA["fin_pressure"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a38299f9-7f5a-4c6a-b217-cc347da32a75_4">
+          <text><![CDATA["%s在贷机构个数大于7"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_9e726871-4e77-4a86-89c3-2d5b205c73e6_4">
+          <text><![CDATA["%s当前未结清信贷交易的机构数为%s个"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d45ce1be-ba55-43e2-95bb-abe540470905_4">
+          <text><![CDATA["T"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_151ea647-64f3-41c7-b395-9be876c4a338_4">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b705a079-7ec2-4186-9a6b-fbc77d538efa_4">
+          <text><![CDATA["subject.queryData.name,subject.queryData.strategyInputVariables.on_loan_cnt"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_200715b3-002e-4331-ae22-243e0432eac9_4">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_3606c34b-6761-42fd-af28-69b945d6c399_5">
+          <text><![CDATA[== "EC05"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6f2d12c7-5221-438a-955c-11975c714da5_5">
+          <text><![CDATA["fin_pressure"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a38299f9-7f5a-4c6a-b217-cc347da32a75_5">
+          <text><![CDATA["%s在贷机构个数较多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_9e726871-4e77-4a86-89c3-2d5b205c73e6_5">
+          <text><![CDATA["%s当前未结清信贷交易的机构数为%s个"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d45ce1be-ba55-43e2-95bb-abe540470905_5">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_151ea647-64f3-41c7-b395-9be876c4a338_5">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b705a079-7ec2-4186-9a6b-fbc77d538efa_5">
+          <text><![CDATA["subject.queryData.name,subject.queryData.strategyInputVariables.on_loan_cnt"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_200715b3-002e-4331-ae22-243e0432eac9_5">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_3606c34b-6761-42fd-af28-69b945d6c399_6">
+          <text><![CDATA[== "EC06"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6f2d12c7-5221-438a-955c-11975c714da5_6">
+          <text><![CDATA["fin_pressure"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a38299f9-7f5a-4c6a-b217-cc347da32a75_6">
+          <text><![CDATA["%s销贷比超过50%%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_9e726871-4e77-4a86-89c3-2d5b205c73e6_6">
+          <text><![CDATA["%s销贷比超过50%%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d45ce1be-ba55-43e2-95bb-abe540470905_6">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_151ea647-64f3-41c7-b395-9be876c4a338_6">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b705a079-7ec2-4186-9a6b-fbc77d538efa_6">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_200715b3-002e-4331-ae22-243e0432eac9_6">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_3606c34b-6761-42fd-af28-69b945d6c399_7">
+          <text><![CDATA[== "EC07"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6f2d12c7-5221-438a-955c-11975c714da5_7">
+          <text><![CDATA["trans_details"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a38299f9-7f5a-4c6a-b217-cc347da32a75_7">
+          <text><![CDATA["%s历史申请次数较多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_9e726871-4e77-4a86-89c3-2d5b205c73e6_7">
+          <text><![CDATA["%s历史3年申请总笔数%s笔"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d45ce1be-ba55-43e2-95bb-abe540470905_7">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_151ea647-64f3-41c7-b395-9be876c4a338_7">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b705a079-7ec2-4186-9a6b-fbc77d538efa_7">
+          <text><![CDATA["subject.queryData.name,subject.queryData.strategyInputVariables.app_cnt_recent"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_200715b3-002e-4331-ae22-243e0432eac9_7">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_3606c34b-6761-42fd-af28-69b945d6c399_8">
+          <text><![CDATA[== "EC08"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6f2d12c7-5221-438a-955c-11975c714da5_8">
+          <text><![CDATA["trans_details"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a38299f9-7f5a-4c6a-b217-cc347da32a75_8">
+          <text><![CDATA["%s在贷业务存在资产处置被追偿"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_9e726871-4e77-4a86-89c3-2d5b205c73e6_8">
+          <text><![CDATA["%s资产管理公司处置的债务%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d45ce1be-ba55-43e2-95bb-abe540470905_8">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_151ea647-64f3-41c7-b395-9be876c4a338_8">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b705a079-7ec2-4186-9a6b-fbc77d538efa_8">
+          <text><![CDATA["subject.queryData.name,subject.queryData.strategyInputVariables.asset_dispose_amt"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_200715b3-002e-4331-ae22-243e0432eac9_8">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_3606c34b-6761-42fd-af28-69b945d6c399_9">
+          <text><![CDATA[== "EC09"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6f2d12c7-5221-438a-955c-11975c714da5_9">
+          <text><![CDATA["trans_details"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a38299f9-7f5a-4c6a-b217-cc347da32a75_9">
+          <text><![CDATA["%s在贷业务存在垫款被追偿"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_9e726871-4e77-4a86-89c3-2d5b205c73e6_9">
+          <text><![CDATA["%s垫款%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d45ce1be-ba55-43e2-95bb-abe540470905_9">
+          <text><![CDATA["T"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_151ea647-64f3-41c7-b395-9be876c4a338_9">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b705a079-7ec2-4186-9a6b-fbc77d538efa_9">
+          <text><![CDATA["subject.queryData.name,subject.queryData.strategyInputVariables.advance_amt"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_200715b3-002e-4331-ae22-243e0432eac9_9">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_3606c34b-6761-42fd-af28-69b945d6c399_10">
+          <text><![CDATA[== "EC10"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6f2d12c7-5221-438a-955c-11975c714da5_10">
+          <text><![CDATA["trans_details"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a38299f9-7f5a-4c6a-b217-cc347da32a75_10">
+          <text><![CDATA["%s存在未结清本金逾期"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_9e726871-4e77-4a86-89c3-2d5b205c73e6_10">
+          <text><![CDATA["%s逾期本金%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d45ce1be-ba55-43e2-95bb-abe540470905_10">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_151ea647-64f3-41c7-b395-9be876c4a338_10">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b705a079-7ec2-4186-9a6b-fbc77d538efa_10">
+          <text><![CDATA["subject.queryData.name,subject.queryData.strategyInputVariables.overdue_prin"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_200715b3-002e-4331-ae22-243e0432eac9_10">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_3606c34b-6761-42fd-af28-69b945d6c399_11">
+          <text><![CDATA[== "EC11"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6f2d12c7-5221-438a-955c-11975c714da5_11">
+          <text><![CDATA["trans_details"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a38299f9-7f5a-4c6a-b217-cc347da32a75_11">
+          <text><![CDATA["%s存在逾期利息"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_9e726871-4e77-4a86-89c3-2d5b205c73e6_11">
+          <text><![CDATA["%s逾期利息%s元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d45ce1be-ba55-43e2-95bb-abe540470905_11">
+          <text><![CDATA["T"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_151ea647-64f3-41c7-b395-9be876c4a338_11">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b705a079-7ec2-4186-9a6b-fbc77d538efa_11">
+          <text><![CDATA["subject.queryData.name,subject.queryData.strategyInputVariables.overdue_interest"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_200715b3-002e-4331-ae22-243e0432eac9_11">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_3606c34b-6761-42fd-af28-69b945d6c399_12">
+          <text><![CDATA[== "EC12"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6f2d12c7-5221-438a-955c-11975c714da5_12">
+          <text><![CDATA["trans_details"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a38299f9-7f5a-4c6a-b217-cc347da32a75_12">
+          <text><![CDATA["%s存在历史本金逾期记录"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_9e726871-4e77-4a86-89c3-2d5b205c73e6_12">
+          <text><![CDATA["%s存在历史本金逾期记录"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d45ce1be-ba55-43e2-95bb-abe540470905_12">
+          <text><![CDATA["T"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_151ea647-64f3-41c7-b395-9be876c4a338_12">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b705a079-7ec2-4186-9a6b-fbc77d538efa_12">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_200715b3-002e-4331-ae22-243e0432eac9_12">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_3606c34b-6761-42fd-af28-69b945d6c399_13">
+          <text><![CDATA[== "EC13"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6f2d12c7-5221-438a-955c-11975c714da5_13">
+          <text><![CDATA["trans_details"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a38299f9-7f5a-4c6a-b217-cc347da32a75_13">
+          <text><![CDATA["%s在贷业务有不良记录"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_9e726871-4e77-4a86-89c3-2d5b205c73e6_13">
+          <text><![CDATA["%s在贷业务五级分类为%s"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d45ce1be-ba55-43e2-95bb-abe540470905_13">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_151ea647-64f3-41c7-b395-9be876c4a338_13">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b705a079-7ec2-4186-9a6b-fbc77d538efa_13">
+          <text><![CDATA["subject.queryData.name,subject.queryData.strategyInputVariables.loan_detail"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_200715b3-002e-4331-ae22-243e0432eac9_13">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_3606c34b-6761-42fd-af28-69b945d6c399_14">
+          <text><![CDATA[== "EC14"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6f2d12c7-5221-438a-955c-11975c714da5_14">
+          <text><![CDATA["trans_details"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a38299f9-7f5a-4c6a-b217-cc347da32a75_14">
+          <text><![CDATA["%s在贷业务需要关注"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_9e726871-4e77-4a86-89c3-2d5b205c73e6_14">
+          <text><![CDATA["%s在贷业务五级分类为%s"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d45ce1be-ba55-43e2-95bb-abe540470905_14">
+          <text><![CDATA["T"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_151ea647-64f3-41c7-b395-9be876c4a338_14">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b705a079-7ec2-4186-9a6b-fbc77d538efa_14">
+          <text><![CDATA["subject.queryData.name,subject.queryData.strategyInputVariables.loan_detail"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_200715b3-002e-4331-ae22-243e0432eac9_14">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_3606c34b-6761-42fd-af28-69b945d6c399_15">
+          <text><![CDATA[== "EC15"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6f2d12c7-5221-438a-955c-11975c714da5_15">
+          <text><![CDATA["trans_details"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a38299f9-7f5a-4c6a-b217-cc347da32a75_15">
+          <text><![CDATA["%s在贷业务异常并被追偿"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_9e726871-4e77-4a86-89c3-2d5b205c73e6_15">
+          <text><![CDATA["%s在贷业务被追偿且五级分类为%s"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d45ce1be-ba55-43e2-95bb-abe540470905_15">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_151ea647-64f3-41c7-b395-9be876c4a338_15">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b705a079-7ec2-4186-9a6b-fbc77d538efa_15">
+          <text><![CDATA["subject.queryData.name,subject.queryData.strategyInputVariables.loan_detail"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_200715b3-002e-4331-ae22-243e0432eac9_15">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_3606c34b-6761-42fd-af28-69b945d6c399_16">
+          <text><![CDATA[== "EC16"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6f2d12c7-5221-438a-955c-11975c714da5_16">
+          <text><![CDATA["trans_details"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a38299f9-7f5a-4c6a-b217-cc347da32a75_16">
+          <text><![CDATA["%s存在展期业务"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_9e726871-4e77-4a86-89c3-2d5b205c73e6_16">
+          <text><![CDATA["%s存在展期业务"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d45ce1be-ba55-43e2-95bb-abe540470905_16">
+          <text><![CDATA["T"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_151ea647-64f3-41c7-b395-9be876c4a338_16">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b705a079-7ec2-4186-9a6b-fbc77d538efa_16">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_200715b3-002e-4331-ae22-243e0432eac9_16">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_3606c34b-6761-42fd-af28-69b945d6c399_17">
+          <text><![CDATA[== "EC17"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6f2d12c7-5221-438a-955c-11975c714da5_17">
+          <text><![CDATA["trans_details"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a38299f9-7f5a-4c6a-b217-cc347da32a75_17">
+          <text><![CDATA["%s对外担保业务有不良记录"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_9e726871-4e77-4a86-89c3-2d5b205c73e6_17">
+          <text><![CDATA["%s对外担保业务五级分类为%s"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d45ce1be-ba55-43e2-95bb-abe540470905_17">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_151ea647-64f3-41c7-b395-9be876c4a338_17">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b705a079-7ec2-4186-9a6b-fbc77d538efa_17">
+          <text><![CDATA["subject.queryData.name,subject.queryData.strategyInputVariables.rr_detail"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_200715b3-002e-4331-ae22-243e0432eac9_17">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_3606c34b-6761-42fd-af28-69b945d6c399_18">
+          <text><![CDATA[== "EC18"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6f2d12c7-5221-438a-955c-11975c714da5_18">
+          <text><![CDATA["trans_details"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a38299f9-7f5a-4c6a-b217-cc347da32a75_18">
+          <text><![CDATA["%s对外担保业务需要关注"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_9e726871-4e77-4a86-89c3-2d5b205c73e6_18">
+          <text><![CDATA["%s对外担保业务五级分类为%s"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d45ce1be-ba55-43e2-95bb-abe540470905_18">
+          <text><![CDATA["T"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_151ea647-64f3-41c7-b395-9be876c4a338_18">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b705a079-7ec2-4186-9a6b-fbc77d538efa_18">
+          <text><![CDATA["subject.queryData.name,subject.queryData.strategyInputVariables.rr_detail"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_200715b3-002e-4331-ae22-243e0432eac9_18">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_3606c34b-6761-42fd-af28-69b945d6c399_19">
+          <text><![CDATA[== "EC19"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6f2d12c7-5221-438a-955c-11975c714da5_19">
+          <text><![CDATA["trans_details"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a38299f9-7f5a-4c6a-b217-cc347da32a75_19">
+          <text><![CDATA["%s已结清业务有不良记录"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_9e726871-4e77-4a86-89c3-2d5b205c73e6_19">
+          <text><![CDATA["%s已结清业务五级分类为%s"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d45ce1be-ba55-43e2-95bb-abe540470905_19">
+          <text><![CDATA["T"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_151ea647-64f3-41c7-b395-9be876c4a338_19">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b705a079-7ec2-4186-9a6b-fbc77d538efa_19">
+          <text><![CDATA["subject.queryData.name,subject.queryData.strategyInputVariables.settled_detail"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_200715b3-002e-4331-ae22-243e0432eac9_19">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_3606c34b-6761-42fd-af28-69b945d6c399_20">
+          <text><![CDATA[== "EC20"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6f2d12c7-5221-438a-955c-11975c714da5_20">
+          <text><![CDATA["trans_details"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a38299f9-7f5a-4c6a-b217-cc347da32a75_20">
+          <text><![CDATA["%s已结清业务需要关注"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_9e726871-4e77-4a86-89c3-2d5b205c73e6_20">
+          <text><![CDATA["%s已结清业务五级分类为%s"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d45ce1be-ba55-43e2-95bb-abe540470905_20">
+          <text><![CDATA["T"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_151ea647-64f3-41c7-b395-9be876c4a338_20">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b705a079-7ec2-4186-9a6b-fbc77d538efa_20">
+          <text><![CDATA["subject.queryData.name,subject.queryData.strategyInputVariables.settled_detail"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_200715b3-002e-4331-ae22-243e0432eac9_20">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_3606c34b-6761-42fd-af28-69b945d6c399_21">
+          <text><![CDATA[== "EC21"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6f2d12c7-5221-438a-955c-11975c714da5_21">
+          <text><![CDATA["public_details"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a38299f9-7f5a-4c6a-b217-cc347da32a75_21">
+          <text><![CDATA["%s命中黑灰名单"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_9e726871-4e77-4a86-89c3-2d5b205c73e6_21">
+          <text><![CDATA["%s有%s信息"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d45ce1be-ba55-43e2-95bb-abe540470905_21">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_151ea647-64f3-41c7-b395-9be876c4a338_21">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_b705a079-7ec2-4186-9a6b-fbc77d538efa_21">
+          <text><![CDATA["subject.queryData.name,subject.queryData.strategyInputVariables.case_detail"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_200715b3-002e-4331-ae22-243e0432eac9_21">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

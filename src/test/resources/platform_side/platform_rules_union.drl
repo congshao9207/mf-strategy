@@ -1,0 +1,263 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+/**
+ * @Author liujinhao
+ * @Description //TODO 统一风控
+ * @Date 10:02 2022/5/31
+ * @Param
+ * @return
+ **/
+rule "PLU001"
+when
+    $inputVar: InputVariable(get("guar_combination_intercept_last_m1") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PLU001 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("PLU001");
+end
+
+
+rule "PLU002"
+when
+    $inputVar: InputVariable(get("guar_approval_return_last_m1") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PLU002 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("PLU002");
+end
+
+
+rule "PLU003"
+when
+    $inputVar: InputVariable(get("main_intercept_cnt_by_guar_circle_last_6m") > 5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PLU003 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("PLU003");
+end
+
+rule "PLU006"
+when
+    $inputVar: InputVariable(get("loan_deposit_rate_refuse") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PLU006 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("PLU006");
+end
+
+
+rule "PLU007"
+when
+    $inputVar: InputVariable(get("sale_deposit_rate_refuse") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PLU007 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("PLU007");
+end
+
+
+rule "PLU008"
+when
+    $inputVar: InputVariable(get("guar_circle_cnt") > 5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PLU008 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("PLU008");
+end
+
+rule "PLU009"
+when
+    $inputVar: InputVariable(get("guarantee_guar_cnt_intercept") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PLU009 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("PLU009");
+end
+
+rule "PLU010"
+when
+    $inputVar: InputVariable(get("relate_company_main") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PLU010 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("PLU010");
+end
+
+
+
+rule "PLU011"
+when
+    $inputVar: InputVariable(get("exists_risk_loan") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PLU011 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("PLU011");
+end
+
+rule "PLU012"
+when
+    $inputVar: InputVariable(get("add_loan_cnt_recent30") > 2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PLU012 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("PLU012");
+end
+
+rule "PLU013"
+when
+    $inputVar: InputVariable(get("relate3_exists_on_loan") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PLU013 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("PLU013");
+end
+
+rule "PLU014"
+when
+    $inputVar: InputVariable(get("business_loan_house_daliy_amt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PLU014 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("PLU014");
+end
+
+rule "PLU015"
+when
+    $inputVar: InputVariable(get("unsettled_busLoan_org_cnt_1") > 9)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PLU015 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("PLU015");
+end
+
+rule "PLU016"
+when
+    $inputVar: InputVariable(get("unsettled_busLoan_org_cnt_2") > 11)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PLU016 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("PLU016");
+end
+
+rule "PLU017"
+when
+    $inputVar: InputVariable(get("unsettled_consume_agency_cnt_1") > 11)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PLU017 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("PLU017");
+end
+
+rule "PLU018"
+when
+    $inputVar: InputVariable(((get("singleAmtNoPartner")<1000000) && (get("netAssAmt")<get("singleAmt")*1.5)) || ((get("singleAmtNoPartner")>=1000000) && (get("singleAmtNoPartner")<2000000) && (get("netAssAmt")<get("singleAmt")*2)) || ((get("singleAmtNoPartner")>=2000000) && (get("netAssAmt")<get("singleAmt")*3)))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PLU018 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("PLU018");
+end
+
+
+rule "PLU019"
+when
+    $inputVar: InputVariable((get("singleAmtNoPartner") >= 1000000) && (get("existsLandAndHouse")=="2"))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PLU019 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("PLU019");
+end
+
+rule "PLU020"
+when
+    $inputVar: InputVariable((get("singleAmtNoPartner") >= 2000000) && (get("perOuterGrtAmt")+get("comOuterGrtAmt")>get("netAssAmt")*0.4))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PLU020 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("PLU020");
+end
+
+
+rule "PLU021"
+when
+    $inputVar: InputVariable(get("ccsDebtTotal") < get("creditDebtTotal"))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PLU021 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("PLU021");
+end
+
+
+rule "PLU022"
+when
+    $inputVar: InputVariable(get("industry_disabled") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("PLU022 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("PLU022");
+end
+
+

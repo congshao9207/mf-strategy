@@ -1,0 +1,251 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+/**
+ * @Author liujinhao
+ * @Description //TODO 智能微贷 工商拦截
+ * @Date 10:02 2022/5/31
+ * @Param
+ * @return
+ **/
+
+
+
+rule "UYS52"
+when
+    $inputVar: InputVariable(get("com_bus_shares_frost") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYS52 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UYS52");
+end
+
+rule "UYSM51"
+when
+    $inputVar: InputVariable(get("com_bus_status") > 0 && get("main_business") =='1')
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYSM51 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UYSM51");
+end
+
+rule "UYSM62"
+when
+    $inputVar: InputVariable(get("open_year") <1 && get("main_business") =='1')
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYSM62 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UYSM62");
+end
+
+rule "UYS53"
+when
+    $inputVar: InputVariable(get("com_bus_shares_impawn") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYS53 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UYS53");
+end
+
+
+rule "UYS54"
+when
+    $inputVar: InputVariable(get("com_bus_mor_detail") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYS54 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UYS54");
+end
+
+
+rule "UYS55"
+when
+    $inputVar: InputVariable(get("com_bus_liquidation") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYS55 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UYS55");
+end
+
+rule "UYSM54"
+when
+    $inputVar: InputVariable(get("com_bus_case_info") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYSM54 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UYSM54");
+end
+
+
+rule "UYSM63"
+when
+    $inputVar: InputVariable(get("com_bus_shares_frost_his") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYSM63 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UYSM63");
+end
+
+rule "UYSM67"
+when
+    $inputVar: InputVariable(get("com_bus_illegal_list_his") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYSM67 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UYSM67");
+end
+
+rule "UYSM52"
+when
+    $inputVar: InputVariable(get("com_bus_leg_not_shh") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYSM52 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UYSM52");
+end
+
+
+rule "UYSM53"
+when
+    $inputVar: InputVariable(get("com_bus_relent_revoke") >= 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYSM53 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UYSM53");
+end
+
+rule "UYSM55"
+when
+    $inputVar: InputVariable(get("com_bus_exception") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYSM55 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UYSM55");
+end
+
+
+rule "UYSM56"
+   when
+       $inputVar: InputVariable(get("com_bus_saicChanLegal_5y") > 1)
+       $outputVar: OutputVariable()
+       $varRepo: VariablesRepo()
+       $codeRepo: OutDecisionBranchCode()
+   then
+       System.out.println("UYSM56 被触发");
+       $varRepo.set("risk_level", 3);
+       $codeRepo.append("UYSM56");
+   end
+
+
+rule "UYSM57"
+when
+    $inputVar: InputVariable(get("com_bus_saicChanInvestor_5y") > 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYSM57 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UYSM57");
+end
+
+
+rule "UYSM58"
+when
+    $inputVar: InputVariable(get("com_bus_saicChanRegister_5y") > 2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYSM58 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UYSM58");
+end
+
+rule "UYSM60"
+when
+    $inputVar: InputVariable(get("business_year") < 2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYSM60 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UYSM60");
+end
+
+
+rule "UYSM66"
+when
+    $inputVar: InputVariable(get("com_bus_exception_his") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYSM66 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UYSM66");
+end
+
+rule "UYSM64"
+when
+    $inputVar: InputVariable(get("com_bus_shares_impawn_his") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYSM64 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UYSM64");
+end
+
+rule "UYSM65"
+when
+    $inputVar: InputVariable(get("com_bus_mor_detail_his") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYSM65 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UYSM65");
+end

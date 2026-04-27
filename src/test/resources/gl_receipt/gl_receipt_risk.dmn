@@ -1,0 +1,968 @@
+<definitions xmlns="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_5dbf5a4e-fe43-11ef-8fbc-c28bbb6e7800" name="gl_receipt_risk" namespace="http://www.flowable.org/dmn">
+  <decision id="gl_receipt_risk" name="gl_receipt_risk">
+    <description>桂林银行-发票贷-决策表</description>
+    <decisionTable id="decisionTable_d15ad9b0-a0eb-4b2d-ad4d-543af77ea32a" hitPolicy="FIRST">
+      <input>
+        <inputExpression id="inputExpression_b2dd6c20-d412-4a64-abe6-52761d4e6361" typeRef="string">
+          <text>code</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_baf92b00-d8e0-4131-8bfb-73e9abee4be9" name="risk_result" typeRef="string"></output>
+      <output id="outputExpression_cddc978c-fc82-43c8-a2a8-f7b03eecf602" name="risk_rating" typeRef="string"></output>
+      <output id="outputExpression_99f6735a-b47f-45d5-9b1a-5b5a63f5c20e" name="risk_tag" typeRef="number"></output>
+      <output id="outputExpression_5f463c98-40bd-4f28-965e-2311b9574ee6" name="risk_hit" typeRef="string"></output>
+      <output id="outputExpression_48d30397-5fa4-4327-abc1-71ac4bf53f9e" name="hit_content" typeRef="string"></output>
+      <output id="outputExpression_ebddf45a-306d-44bc-abb6-cc7dceb93384" name="risk_level" typeRef="string"></output>
+      <output id="outputExpression_190b5212-ec5d-4d8e-9501-228cc6657fa4" name="strategy_variable" typeRef="string"></output>
+      <output id="outputExpression_e8e3932e-0323-4347-9430-0369f4c892f2" name="risk_module" typeRef="string"></output>
+      <output id="outputExpression_fa08dda0-5c88-48aa-b1c4-ebd42f17d621" name="risk_sub" typeRef="string"></output>
+      <output id="outputExpression_f99feaaf-7d54-4332-924d-f931a3046957" name="risk_sub_result" typeRef="string"></output>
+      <output id="outputExpression_f312df35-4505-439d-95fd-7c57eaafd15d" name="risk_sub_detail" typeRef="string"></output>
+      <output id="outputExpression_a2c75349-a1fa-44e3-8076-e743cb4727d3" name="risk_sub_strategy_variable" typeRef="string"></output>
+      <rule>
+        <inputEntry id="inputEntry_b2dd6c20-d412-4a64-abe6-52761d4e6361_1">
+          <text><![CDATA[== "H001"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_baf92b00-d8e0-4131-8bfb-73e9abee4be9_1">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cddc978c-fc82-43c8-a2a8-f7b03eecf602_1">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99f6735a-b47f-45d5-9b1a-5b5a63f5c20e_1">
+          <text><![CDATA[1]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5f463c98-40bd-4f28-965e-2311b9574ee6_1">
+          <text><![CDATA["%s连续未开票天数过长"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48d30397-5fa4-4327-abc1-71ac4bf53f9e_1">
+          <text><![CDATA["%s连续未开票天数超过60天"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ebddf45a-306d-44bc-abb6-cc7dceb93384_1">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_190b5212-ec5d-4d8e-9501-228cc6657fa4_1">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e8e3932e-0323-4347-9430-0369f4c892f2_1">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fa08dda0-5c88-48aa-b1c4-ebd42f17d621_1">
+          <text><![CDATA["经营稳定风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f99feaaf-7d54-4332-924d-f931a3046957_1">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f312df35-4505-439d-95fd-7c57eaafd15d_1">
+          <text><![CDATA["%s连续未开票天数超过60天"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c75349-a1fa-44e3-8076-e743cb4727d3_1">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b2dd6c20-d412-4a64-abe6-52761d4e6361_2">
+          <text><![CDATA[== "H003"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_baf92b00-d8e0-4131-8bfb-73e9abee4be9_2">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cddc978c-fc82-43c8-a2a8-f7b03eecf602_2">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99f6735a-b47f-45d5-9b1a-5b5a63f5c20e_2">
+          <text><![CDATA[2]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5f463c98-40bd-4f28-965e-2311b9574ee6_2">
+          <text><![CDATA["%s近3个月月均有效票金额较全年比值过低"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48d30397-5fa4-4327-abc1-71ac4bf53f9e_2">
+          <text><![CDATA["%s近3个月月均有效票金额较全年比值低于30%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ebddf45a-306d-44bc-abb6-cc7dceb93384_2">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_190b5212-ec5d-4d8e-9501-228cc6657fa4_2">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e8e3932e-0323-4347-9430-0369f4c892f2_2">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fa08dda0-5c88-48aa-b1c4-ebd42f17d621_2">
+          <text><![CDATA["经营稳定风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f99feaaf-7d54-4332-924d-f931a3046957_2">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f312df35-4505-439d-95fd-7c57eaafd15d_2">
+          <text><![CDATA["%s近3个月月均有效票金额较全年比值低于30%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c75349-a1fa-44e3-8076-e743cb4727d3_2">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b2dd6c20-d412-4a64-abe6-52761d4e6361_3">
+          <text><![CDATA[== "H004"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_baf92b00-d8e0-4131-8bfb-73e9abee4be9_3">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cddc978c-fc82-43c8-a2a8-f7b03eecf602_3">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99f6735a-b47f-45d5-9b1a-5b5a63f5c20e_3">
+          <text><![CDATA[3]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5f463c98-40bd-4f28-965e-2311b9574ee6_3">
+          <text><![CDATA["%s近6个月未开票月份数过多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48d30397-5fa4-4327-abc1-71ac4bf53f9e_3">
+          <text><![CDATA["%s近6个月未开票月份数超过3个月"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ebddf45a-306d-44bc-abb6-cc7dceb93384_3">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_190b5212-ec5d-4d8e-9501-228cc6657fa4_3">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e8e3932e-0323-4347-9430-0369f4c892f2_3">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fa08dda0-5c88-48aa-b1c4-ebd42f17d621_3">
+          <text><![CDATA["经营稳定风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f99feaaf-7d54-4332-924d-f931a3046957_3">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f312df35-4505-439d-95fd-7c57eaafd15d_3">
+          <text><![CDATA["%s近6个月未开票月份数超过3个月"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c75349-a1fa-44e3-8076-e743cb4727d3_3">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b2dd6c20-d412-4a64-abe6-52761d4e6361_4">
+          <text><![CDATA[== "H005"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_baf92b00-d8e0-4131-8bfb-73e9abee4be9_4">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cddc978c-fc82-43c8-a2a8-f7b03eecf602_4">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99f6735a-b47f-45d5-9b1a-5b5a63f5c20e_4">
+          <text><![CDATA[4]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5f463c98-40bd-4f28-965e-2311b9574ee6_4">
+          <text><![CDATA["%s近6个月月均有效票金额较全年比值过低"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48d30397-5fa4-4327-abc1-71ac4bf53f9e_4">
+          <text><![CDATA["%s近6个月月均有效票金额较全年比值低于40%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ebddf45a-306d-44bc-abb6-cc7dceb93384_4">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_190b5212-ec5d-4d8e-9501-228cc6657fa4_4">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e8e3932e-0323-4347-9430-0369f4c892f2_4">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fa08dda0-5c88-48aa-b1c4-ebd42f17d621_4">
+          <text><![CDATA["经营稳定风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f99feaaf-7d54-4332-924d-f931a3046957_4">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f312df35-4505-439d-95fd-7c57eaafd15d_4">
+          <text><![CDATA["%s近6个月月均有效票金额较全年比值低于40%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c75349-a1fa-44e3-8076-e743cb4727d3_4">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b2dd6c20-d412-4a64-abe6-52761d4e6361_5">
+          <text><![CDATA[== "H006"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_baf92b00-d8e0-4131-8bfb-73e9abee4be9_5">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cddc978c-fc82-43c8-a2a8-f7b03eecf602_5">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99f6735a-b47f-45d5-9b1a-5b5a63f5c20e_5">
+          <text><![CDATA[5]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5f463c98-40bd-4f28-965e-2311b9574ee6_5">
+          <text><![CDATA["%s近3个月月均有效票金额较全年比值过高"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48d30397-5fa4-4327-abc1-71ac4bf53f9e_5">
+          <text><![CDATA["%s近3个月月均有效票金额较全年比值高于300%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ebddf45a-306d-44bc-abb6-cc7dceb93384_5">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_190b5212-ec5d-4d8e-9501-228cc6657fa4_5">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e8e3932e-0323-4347-9430-0369f4c892f2_5">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fa08dda0-5c88-48aa-b1c4-ebd42f17d621_5">
+          <text><![CDATA["经营稳定风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f99feaaf-7d54-4332-924d-f931a3046957_5">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f312df35-4505-439d-95fd-7c57eaafd15d_5">
+          <text><![CDATA["%s近3个月月均有效票金额较全年比值高于300%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c75349-a1fa-44e3-8076-e743cb4727d3_5">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b2dd6c20-d412-4a64-abe6-52761d4e6361_6">
+          <text><![CDATA[== "H007"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_baf92b00-d8e0-4131-8bfb-73e9abee4be9_6">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cddc978c-fc82-43c8-a2a8-f7b03eecf602_6">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99f6735a-b47f-45d5-9b1a-5b5a63f5c20e_6">
+          <text><![CDATA[6]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5f463c98-40bd-4f28-965e-2311b9574ee6_6">
+          <text><![CDATA["%s近6个月月平均企业客户数量较全年比值过低"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48d30397-5fa4-4327-abc1-71ac4bf53f9e_6">
+          <text><![CDATA["%s近6个月月平均企业客户数量较全年比值低于30%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ebddf45a-306d-44bc-abb6-cc7dceb93384_6">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_190b5212-ec5d-4d8e-9501-228cc6657fa4_6">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e8e3932e-0323-4347-9430-0369f4c892f2_6">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fa08dda0-5c88-48aa-b1c4-ebd42f17d621_6">
+          <text><![CDATA["经营稳定风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f99feaaf-7d54-4332-924d-f931a3046957_6">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f312df35-4505-439d-95fd-7c57eaafd15d_6">
+          <text><![CDATA["%s近6个月月平均企业客户数量较全年比值低于30%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c75349-a1fa-44e3-8076-e743cb4727d3_6">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b2dd6c20-d412-4a64-abe6-52761d4e6361_7">
+          <text><![CDATA[== "H008"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_baf92b00-d8e0-4131-8bfb-73e9abee4be9_7">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cddc978c-fc82-43c8-a2a8-f7b03eecf602_7">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99f6735a-b47f-45d5-9b1a-5b5a63f5c20e_7">
+          <text><![CDATA[7]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5f463c98-40bd-4f28-965e-2311b9574ee6_7">
+          <text><![CDATA["%s近6个月有效票总张数较全年占比过低"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48d30397-5fa4-4327-abc1-71ac4bf53f9e_7">
+          <text><![CDATA["%s近6个月有效票总张数较全年占比低于30%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ebddf45a-306d-44bc-abb6-cc7dceb93384_7">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_190b5212-ec5d-4d8e-9501-228cc6657fa4_7">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e8e3932e-0323-4347-9430-0369f4c892f2_7">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fa08dda0-5c88-48aa-b1c4-ebd42f17d621_7">
+          <text><![CDATA["经营稳定风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f99feaaf-7d54-4332-924d-f931a3046957_7">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f312df35-4505-439d-95fd-7c57eaafd15d_7">
+          <text><![CDATA["%s近6个月有效票总张数较全年占比低于30%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c75349-a1fa-44e3-8076-e743cb4727d3_7">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b2dd6c20-d412-4a64-abe6-52761d4e6361_8">
+          <text><![CDATA[== "H009"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_baf92b00-d8e0-4131-8bfb-73e9abee4be9_8">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cddc978c-fc82-43c8-a2a8-f7b03eecf602_8">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99f6735a-b47f-45d5-9b1a-5b5a63f5c20e_8">
+          <text><![CDATA[8]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5f463c98-40bd-4f28-965e-2311b9574ee6_8">
+          <text><![CDATA["%s近12个月红冲发票张数占比超过10%的月份数过多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48d30397-5fa4-4327-abc1-71ac4bf53f9e_8">
+          <text><![CDATA["%s近12个月红冲发票张数占比超过10%的月份数超过4个月"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ebddf45a-306d-44bc-abb6-cc7dceb93384_8">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_190b5212-ec5d-4d8e-9501-228cc6657fa4_8">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e8e3932e-0323-4347-9430-0369f4c892f2_8">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fa08dda0-5c88-48aa-b1c4-ebd42f17d621_8">
+          <text><![CDATA["经营稳定风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f99feaaf-7d54-4332-924d-f931a3046957_8">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f312df35-4505-439d-95fd-7c57eaafd15d_8">
+          <text><![CDATA["%s近12个月红冲发票张数占比超过10%的月份数超过4个月"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c75349-a1fa-44e3-8076-e743cb4727d3_8">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b2dd6c20-d412-4a64-abe6-52761d4e6361_9">
+          <text><![CDATA[== "L001"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_baf92b00-d8e0-4131-8bfb-73e9abee4be9_9">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cddc978c-fc82-43c8-a2a8-f7b03eecf602_9">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99f6735a-b47f-45d5-9b1a-5b5a63f5c20e_9">
+          <text><![CDATA[9]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5f463c98-40bd-4f28-965e-2311b9574ee6_9">
+          <text><![CDATA["%s连续未开票天数适中"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48d30397-5fa4-4327-abc1-71ac4bf53f9e_9">
+          <text><![CDATA["%s连续未开票天数超过20天"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ebddf45a-306d-44bc-abb6-cc7dceb93384_9">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_190b5212-ec5d-4d8e-9501-228cc6657fa4_9">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e8e3932e-0323-4347-9430-0369f4c892f2_9">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fa08dda0-5c88-48aa-b1c4-ebd42f17d621_9">
+          <text><![CDATA["经营稳定风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f99feaaf-7d54-4332-924d-f931a3046957_9">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f312df35-4505-439d-95fd-7c57eaafd15d_9">
+          <text><![CDATA["%s连续未开票天数超过20天"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c75349-a1fa-44e3-8076-e743cb4727d3_9">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b2dd6c20-d412-4a64-abe6-52761d4e6361_10">
+          <text><![CDATA[== "L002"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_baf92b00-d8e0-4131-8bfb-73e9abee4be9_10">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cddc978c-fc82-43c8-a2a8-f7b03eecf602_10">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99f6735a-b47f-45d5-9b1a-5b5a63f5c20e_10">
+          <text><![CDATA[10]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5f463c98-40bd-4f28-965e-2311b9574ee6_10">
+          <text><![CDATA["%s近3个月月均有效票金额较全年比值适中"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48d30397-5fa4-4327-abc1-71ac4bf53f9e_10">
+          <text><![CDATA["%s近3个月月均有效票金额较全年比值低于80%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ebddf45a-306d-44bc-abb6-cc7dceb93384_10">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_190b5212-ec5d-4d8e-9501-228cc6657fa4_10">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e8e3932e-0323-4347-9430-0369f4c892f2_10">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fa08dda0-5c88-48aa-b1c4-ebd42f17d621_10">
+          <text><![CDATA["经营稳定风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f99feaaf-7d54-4332-924d-f931a3046957_10">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f312df35-4505-439d-95fd-7c57eaafd15d_10">
+          <text><![CDATA["%s近3个月月均有效票金额较全年比值低于80%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c75349-a1fa-44e3-8076-e743cb4727d3_10">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b2dd6c20-d412-4a64-abe6-52761d4e6361_11">
+          <text><![CDATA[== "L003"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_baf92b00-d8e0-4131-8bfb-73e9abee4be9_11">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cddc978c-fc82-43c8-a2a8-f7b03eecf602_11">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99f6735a-b47f-45d5-9b1a-5b5a63f5c20e_11">
+          <text><![CDATA[11]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5f463c98-40bd-4f28-965e-2311b9574ee6_11">
+          <text><![CDATA["%s近6个月未开票月份数多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48d30397-5fa4-4327-abc1-71ac4bf53f9e_11">
+          <text><![CDATA["%s近6个月未开票月份数超过1个月"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ebddf45a-306d-44bc-abb6-cc7dceb93384_11">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_190b5212-ec5d-4d8e-9501-228cc6657fa4_11">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e8e3932e-0323-4347-9430-0369f4c892f2_11">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fa08dda0-5c88-48aa-b1c4-ebd42f17d621_11">
+          <text><![CDATA["经营稳定风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f99feaaf-7d54-4332-924d-f931a3046957_11">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f312df35-4505-439d-95fd-7c57eaafd15d_11">
+          <text><![CDATA["%s近6个月未开票月份数超过1个月"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c75349-a1fa-44e3-8076-e743cb4727d3_11">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b2dd6c20-d412-4a64-abe6-52761d4e6361_12">
+          <text><![CDATA[== "L004"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_baf92b00-d8e0-4131-8bfb-73e9abee4be9_12">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cddc978c-fc82-43c8-a2a8-f7b03eecf602_12">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99f6735a-b47f-45d5-9b1a-5b5a63f5c20e_12">
+          <text><![CDATA[12]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5f463c98-40bd-4f28-965e-2311b9574ee6_12">
+          <text><![CDATA["%s近6个月月均有效票金额较全年比值适中"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48d30397-5fa4-4327-abc1-71ac4bf53f9e_12">
+          <text><![CDATA["%s近6个月月均有效票金额较全年比值低于80%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ebddf45a-306d-44bc-abb6-cc7dceb93384_12">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_190b5212-ec5d-4d8e-9501-228cc6657fa4_12">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e8e3932e-0323-4347-9430-0369f4c892f2_12">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fa08dda0-5c88-48aa-b1c4-ebd42f17d621_12">
+          <text><![CDATA["经营稳定风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f99feaaf-7d54-4332-924d-f931a3046957_12">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f312df35-4505-439d-95fd-7c57eaafd15d_12">
+          <text><![CDATA["%s近6个月月均有效票金额较全年比值低于80%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c75349-a1fa-44e3-8076-e743cb4727d3_12">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b2dd6c20-d412-4a64-abe6-52761d4e6361_13">
+          <text><![CDATA[== "L005"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_baf92b00-d8e0-4131-8bfb-73e9abee4be9_13">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cddc978c-fc82-43c8-a2a8-f7b03eecf602_13">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99f6735a-b47f-45d5-9b1a-5b5a63f5c20e_13">
+          <text><![CDATA[13]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5f463c98-40bd-4f28-965e-2311b9574ee6_13">
+          <text><![CDATA["%s近6个月有效票总张数较全年占比适中"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48d30397-5fa4-4327-abc1-71ac4bf53f9e_13">
+          <text><![CDATA["%s近6个月有效票总张数较全年占比低于80%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ebddf45a-306d-44bc-abb6-cc7dceb93384_13">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_190b5212-ec5d-4d8e-9501-228cc6657fa4_13">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e8e3932e-0323-4347-9430-0369f4c892f2_13">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fa08dda0-5c88-48aa-b1c4-ebd42f17d621_13">
+          <text><![CDATA["经营稳定风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f99feaaf-7d54-4332-924d-f931a3046957_13">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f312df35-4505-439d-95fd-7c57eaafd15d_13">
+          <text><![CDATA["%s近6个月有效票总张数较全年占比低于80%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c75349-a1fa-44e3-8076-e743cb4727d3_13">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b2dd6c20-d412-4a64-abe6-52761d4e6361_14">
+          <text><![CDATA[== "L006"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_baf92b00-d8e0-4131-8bfb-73e9abee4be9_14">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cddc978c-fc82-43c8-a2a8-f7b03eecf602_14">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99f6735a-b47f-45d5-9b1a-5b5a63f5c20e_14">
+          <text><![CDATA[14]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5f463c98-40bd-4f28-965e-2311b9574ee6_14">
+          <text><![CDATA["%s近12个月红冲发票张数占比超过10%的月份数适中"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48d30397-5fa4-4327-abc1-71ac4bf53f9e_14">
+          <text><![CDATA["%s近12个月红冲发票张数占比超过10%的月份数超过2个月"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ebddf45a-306d-44bc-abb6-cc7dceb93384_14">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_190b5212-ec5d-4d8e-9501-228cc6657fa4_14">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e8e3932e-0323-4347-9430-0369f4c892f2_14">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fa08dda0-5c88-48aa-b1c4-ebd42f17d621_14">
+          <text><![CDATA["经营稳定风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f99feaaf-7d54-4332-924d-f931a3046957_14">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f312df35-4505-439d-95fd-7c57eaafd15d_14">
+          <text><![CDATA["%s近12个月红冲发票张数占比超过10%的月份数超过2个月"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c75349-a1fa-44e3-8076-e743cb4727d3_14">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b2dd6c20-d412-4a64-abe6-52761d4e6361_15">
+          <text><![CDATA[== "L007"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_baf92b00-d8e0-4131-8bfb-73e9abee4be9_15">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cddc978c-fc82-43c8-a2a8-f7b03eecf602_15">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99f6735a-b47f-45d5-9b1a-5b5a63f5c20e_15">
+          <text><![CDATA[15]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5f463c98-40bd-4f28-965e-2311b9574ee6_15">
+          <text><![CDATA["%s近12个月作废发票张数占比超过30%的月份数适中"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48d30397-5fa4-4327-abc1-71ac4bf53f9e_15">
+          <text><![CDATA["%s近12个月作废发票张数占比超过30%的月份数超过2个月"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ebddf45a-306d-44bc-abb6-cc7dceb93384_15">
+          <text><![CDATA["YELLOW"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_190b5212-ec5d-4d8e-9501-228cc6657fa4_15">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e8e3932e-0323-4347-9430-0369f4c892f2_15">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fa08dda0-5c88-48aa-b1c4-ebd42f17d621_15">
+          <text><![CDATA["经营稳定风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f99feaaf-7d54-4332-924d-f931a3046957_15">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f312df35-4505-439d-95fd-7c57eaafd15d_15">
+          <text><![CDATA["%s近12个月作废发票张数占比超过30%的月份数超过2个月"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c75349-a1fa-44e3-8076-e743cb4727d3_15">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b2dd6c20-d412-4a64-abe6-52761d4e6361_16">
+          <text><![CDATA[== "M001"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_baf92b00-d8e0-4131-8bfb-73e9abee4be9_16">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cddc978c-fc82-43c8-a2a8-f7b03eecf602_16">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99f6735a-b47f-45d5-9b1a-5b5a63f5c20e_16">
+          <text><![CDATA[16]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5f463c98-40bd-4f28-965e-2311b9574ee6_16">
+          <text><![CDATA["%s连续未开票天数较长"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48d30397-5fa4-4327-abc1-71ac4bf53f9e_16">
+          <text><![CDATA["%s连续未开票天数超过45天"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ebddf45a-306d-44bc-abb6-cc7dceb93384_16">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_190b5212-ec5d-4d8e-9501-228cc6657fa4_16">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e8e3932e-0323-4347-9430-0369f4c892f2_16">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fa08dda0-5c88-48aa-b1c4-ebd42f17d621_16">
+          <text><![CDATA["经营稳定风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f99feaaf-7d54-4332-924d-f931a3046957_16">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f312df35-4505-439d-95fd-7c57eaafd15d_16">
+          <text><![CDATA["%s连续未开票天数超过45天"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c75349-a1fa-44e3-8076-e743cb4727d3_16">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b2dd6c20-d412-4a64-abe6-52761d4e6361_17">
+          <text><![CDATA[== "M002"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_baf92b00-d8e0-4131-8bfb-73e9abee4be9_17">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cddc978c-fc82-43c8-a2a8-f7b03eecf602_17">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99f6735a-b47f-45d5-9b1a-5b5a63f5c20e_17">
+          <text><![CDATA[17]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5f463c98-40bd-4f28-965e-2311b9574ee6_17">
+          <text><![CDATA["%s近3个月月均有效票金额较全年比值较低"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48d30397-5fa4-4327-abc1-71ac4bf53f9e_17">
+          <text><![CDATA["%s近3个月月均有效票金额较全年比值低于50%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ebddf45a-306d-44bc-abb6-cc7dceb93384_17">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_190b5212-ec5d-4d8e-9501-228cc6657fa4_17">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e8e3932e-0323-4347-9430-0369f4c892f2_17">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fa08dda0-5c88-48aa-b1c4-ebd42f17d621_17">
+          <text><![CDATA["经营稳定风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f99feaaf-7d54-4332-924d-f931a3046957_17">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f312df35-4505-439d-95fd-7c57eaafd15d_17">
+          <text><![CDATA["%s近3个月月均有效票金额较全年比值低于50%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c75349-a1fa-44e3-8076-e743cb4727d3_17">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b2dd6c20-d412-4a64-abe6-52761d4e6361_18">
+          <text><![CDATA[== "M003"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_baf92b00-d8e0-4131-8bfb-73e9abee4be9_18">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cddc978c-fc82-43c8-a2a8-f7b03eecf602_18">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99f6735a-b47f-45d5-9b1a-5b5a63f5c20e_18">
+          <text><![CDATA[18]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5f463c98-40bd-4f28-965e-2311b9574ee6_18">
+          <text><![CDATA["%s近6个月未开票月份数较多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48d30397-5fa4-4327-abc1-71ac4bf53f9e_18">
+          <text><![CDATA["%s近6个月未开票月份数超过2个月"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ebddf45a-306d-44bc-abb6-cc7dceb93384_18">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_190b5212-ec5d-4d8e-9501-228cc6657fa4_18">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e8e3932e-0323-4347-9430-0369f4c892f2_18">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fa08dda0-5c88-48aa-b1c4-ebd42f17d621_18">
+          <text><![CDATA["经营稳定风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f99feaaf-7d54-4332-924d-f931a3046957_18">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f312df35-4505-439d-95fd-7c57eaafd15d_18">
+          <text><![CDATA["%s近6个月未开票月份数超过2个月"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c75349-a1fa-44e3-8076-e743cb4727d3_18">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b2dd6c20-d412-4a64-abe6-52761d4e6361_19">
+          <text><![CDATA[== "M004"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_baf92b00-d8e0-4131-8bfb-73e9abee4be9_19">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cddc978c-fc82-43c8-a2a8-f7b03eecf602_19">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99f6735a-b47f-45d5-9b1a-5b5a63f5c20e_19">
+          <text><![CDATA[19]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5f463c98-40bd-4f28-965e-2311b9574ee6_19">
+          <text><![CDATA["%s近6个月月均有效票金额较全年比值较低"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48d30397-5fa4-4327-abc1-71ac4bf53f9e_19">
+          <text><![CDATA["%s近6个月月均有效票金额较全年比值低于50%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ebddf45a-306d-44bc-abb6-cc7dceb93384_19">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_190b5212-ec5d-4d8e-9501-228cc6657fa4_19">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e8e3932e-0323-4347-9430-0369f4c892f2_19">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fa08dda0-5c88-48aa-b1c4-ebd42f17d621_19">
+          <text><![CDATA["经营稳定风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f99feaaf-7d54-4332-924d-f931a3046957_19">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f312df35-4505-439d-95fd-7c57eaafd15d_19">
+          <text><![CDATA["%s近6个月月均有效票金额较全年比值低于50%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c75349-a1fa-44e3-8076-e743cb4727d3_19">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b2dd6c20-d412-4a64-abe6-52761d4e6361_20">
+          <text><![CDATA[== "M005"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_baf92b00-d8e0-4131-8bfb-73e9abee4be9_20">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cddc978c-fc82-43c8-a2a8-f7b03eecf602_20">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99f6735a-b47f-45d5-9b1a-5b5a63f5c20e_20">
+          <text><![CDATA[20]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5f463c98-40bd-4f28-965e-2311b9574ee6_20">
+          <text><![CDATA["%s近6个月月平均企业客户数量较全年比值较低"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48d30397-5fa4-4327-abc1-71ac4bf53f9e_20">
+          <text><![CDATA["%s近6个月月平均企业客户数量较全年比值低于50%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ebddf45a-306d-44bc-abb6-cc7dceb93384_20">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_190b5212-ec5d-4d8e-9501-228cc6657fa4_20">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e8e3932e-0323-4347-9430-0369f4c892f2_20">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fa08dda0-5c88-48aa-b1c4-ebd42f17d621_20">
+          <text><![CDATA["经营稳定风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f99feaaf-7d54-4332-924d-f931a3046957_20">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f312df35-4505-439d-95fd-7c57eaafd15d_20">
+          <text><![CDATA["%s近6个月月平均企业客户数量较全年比值低于50%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c75349-a1fa-44e3-8076-e743cb4727d3_20">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b2dd6c20-d412-4a64-abe6-52761d4e6361_21">
+          <text><![CDATA[== "M006"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_baf92b00-d8e0-4131-8bfb-73e9abee4be9_21">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cddc978c-fc82-43c8-a2a8-f7b03eecf602_21">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99f6735a-b47f-45d5-9b1a-5b5a63f5c20e_21">
+          <text><![CDATA[21]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5f463c98-40bd-4f28-965e-2311b9574ee6_21">
+          <text><![CDATA["%s近1年月均有效票金额较近2年比值较低"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48d30397-5fa4-4327-abc1-71ac4bf53f9e_21">
+          <text><![CDATA["%s近1年月均有效票金额较近2年比值低于100%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ebddf45a-306d-44bc-abb6-cc7dceb93384_21">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_190b5212-ec5d-4d8e-9501-228cc6657fa4_21">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e8e3932e-0323-4347-9430-0369f4c892f2_21">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fa08dda0-5c88-48aa-b1c4-ebd42f17d621_21">
+          <text><![CDATA["经营稳定风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f99feaaf-7d54-4332-924d-f931a3046957_21">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f312df35-4505-439d-95fd-7c57eaafd15d_21">
+          <text><![CDATA["%s近1年月均有效票金额较近2年比值低于100%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c75349-a1fa-44e3-8076-e743cb4727d3_21">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b2dd6c20-d412-4a64-abe6-52761d4e6361_22">
+          <text><![CDATA[== "M007"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_baf92b00-d8e0-4131-8bfb-73e9abee4be9_22">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cddc978c-fc82-43c8-a2a8-f7b03eecf602_22">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99f6735a-b47f-45d5-9b1a-5b5a63f5c20e_22">
+          <text><![CDATA[22]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5f463c98-40bd-4f28-965e-2311b9574ee6_22">
+          <text><![CDATA["%s近6个月有效票总张数较全年占比较低"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48d30397-5fa4-4327-abc1-71ac4bf53f9e_22">
+          <text><![CDATA["%s近6个月有效票总张数较全年占比低于50%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ebddf45a-306d-44bc-abb6-cc7dceb93384_22">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_190b5212-ec5d-4d8e-9501-228cc6657fa4_22">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e8e3932e-0323-4347-9430-0369f4c892f2_22">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fa08dda0-5c88-48aa-b1c4-ebd42f17d621_22">
+          <text><![CDATA["经营稳定风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f99feaaf-7d54-4332-924d-f931a3046957_22">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f312df35-4505-439d-95fd-7c57eaafd15d_22">
+          <text><![CDATA["%s近6个月有效票总张数较全年占比低于50%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c75349-a1fa-44e3-8076-e743cb4727d3_22">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_b2dd6c20-d412-4a64-abe6-52761d4e6361_23">
+          <text><![CDATA[== "M008"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_baf92b00-d8e0-4131-8bfb-73e9abee4be9_23">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_cddc978c-fc82-43c8-a2a8-f7b03eecf602_23">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_99f6735a-b47f-45d5-9b1a-5b5a63f5c20e_23">
+          <text><![CDATA[23]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_5f463c98-40bd-4f28-965e-2311b9574ee6_23">
+          <text><![CDATA["%s近12个月红冲发票张数占比超过10%的月份数较多"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_48d30397-5fa4-4327-abc1-71ac4bf53f9e_23">
+          <text><![CDATA["%s近12个月红冲发票张数占比超过10%的月份数超过3个月"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ebddf45a-306d-44bc-abb6-cc7dceb93384_23">
+          <text><![CDATA["RED"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_190b5212-ec5d-4d8e-9501-228cc6657fa4_23">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e8e3932e-0323-4347-9430-0369f4c892f2_23">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_fa08dda0-5c88-48aa-b1c4-ebd42f17d621_23">
+          <text><![CDATA["经营稳定风险"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f99feaaf-7d54-4332-924d-f931a3046957_23">
+          <text><![CDATA["M"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_f312df35-4505-439d-95fd-7c57eaafd15d_23">
+          <text><![CDATA["%s近12个月红冲发票张数占比超过10%的月份数超过3个月"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_a2c75349-a1fa-44e3-8076-e743cb4727d3_23">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

@@ -1,0 +1,103 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+
+
+rule "TY001"
+when
+    $inputVar: InputVariable(get("result_001_xty")>0.1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TY001 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("TY001");
+end
+
+rule "TY003"
+when
+    $inputVar: InputVariable(get("result_003_xty")>0.3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TY003 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("TY003");
+end
+
+rule "TY005"
+when
+    $inputVar: InputVariable(get("result_005_xty")>0.2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TY005 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("TY005");
+end
+
+rule "TY008"
+when
+    $inputVar: InputVariable((get("profitloss_sale_amt_xty")<=10000000 && get("result_008_xty")>0.2) || (get("profitloss_sale_amt_xty")>10000000 && get("result_008_xty")>0.15))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TY008 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("TY008");
+end
+
+rule "TY009"
+when
+    $inputVar: InputVariable(get("result_009_xty")<0.05 || get("result_009_xty")>0.3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TY009 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("TY009");
+end
+
+rule "TY010"
+when
+    $inputVar: InputVariable(get("result_010_xty")>0.05)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TY010 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("TY010");
+end
+
+rule "TY012"
+when
+    $inputVar: InputVariable(get("result_012_xty")>0.05)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TY012 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("TY012");
+end
+
+rule "TY013"
+when
+    $inputVar: InputVariable((get("profitloss_sale_amt_xty")<=10000000 && get("result_013_xty")>0.2) || (get("profitloss_sale_amt_xty")>10000000 && get("result_013_xty")>0.15))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("TY013 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("TY013");
+end

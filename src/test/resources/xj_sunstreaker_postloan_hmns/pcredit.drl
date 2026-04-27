@@ -1,0 +1,656 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+
+
+/**
+ * @Author liujinhao
+ * @Description //TODO 智能微贷征信拦截规则
+ * @Date 10:31 2022/5/31
+ * @Param
+ * @return
+ **/
+
+rule "DPC001"
+when
+    $inputVar: InputVariable(get("post_rhzx_business_loan_3year_overdue_cnt") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC001 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC001");
+end
+
+rule "DPC002"
+when
+    $inputVar: InputVariable(get("post_public_sum_count") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC002 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC002");
+end
+
+rule "DPC003"
+when
+    $inputVar: InputVariable(get("post_loan_five_level_abnormality_cnt") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC003 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC003");
+end
+
+rule "DPC004"
+when
+    $inputVar: InputVariable(get("post_business_loan_average_5year_overdue_cnt") >=2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC004 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC004");
+end
+
+rule "DPC005"
+when
+    $inputVar: InputVariable(get("post_credit_now_overdue_money") >1000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC005 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC005");
+end
+
+rule "DPC006"
+when
+    $inputVar: InputVariable(get("post_consume_loan_now_overdue_money") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC006 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC006");
+end
+
+rule "DPC007"
+when
+    $inputVar: InputVariable(get("post_bus_loan_now_overdue_money") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC007 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC007");
+end
+
+rule "DPC008"
+when
+    $inputVar: InputVariable(get("post_single_credit_or_loan_3year_overdue_max_month") >=3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC008 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC008");
+end
+
+rule "DPC009"
+when
+    $inputVar: InputVariable(get("post_single_credit_overdue_2year_cnt") >5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC009 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC009");
+end
+
+rule "DPC010"
+when
+    $inputVar: InputVariable(get("post_single_bus_loan_overdue_2year_cnt") >5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC010 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC010");
+end
+
+rule "DPC011"
+when
+    $inputVar: InputVariable(get("post_single_consume_loan_overdue_2year_cnt") >5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC011 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC011");
+end
+
+rule "DPC012"
+when
+    $inputVar: InputVariable(get("post_loan_scured_five_level_abnormality_cnt") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC012 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC012");
+end
+
+rule "DPC013"
+when
+    $inputVar: InputVariable(get("post_extension_cnt") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC013 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DPC013");
+end
+
+rule "DPC014"
+when
+    $inputVar: InputVariable(get("post_credit_status_bad_cnt_2y") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC014 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC014");
+end
+
+rule "DPC015"
+when
+    $inputVar: InputVariable(get("post_credit_status_legal_cnt") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC015 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC015");
+end
+
+rule "DPC016"
+when
+    $inputVar: InputVariable(get("post_credit_status_b_level_cnt") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC016 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC016");
+end
+
+rule "DPC017"
+when
+    $inputVar: InputVariable(get("post_loan_status_bad_cnt") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC017 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC017");
+end
+
+rule "DPC018"
+when
+    $inputVar: InputVariable(get("post_loan_status_legal_cnt") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC018 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC018");
+end
+
+rule "DPC019"
+when
+    $inputVar: InputVariable(get("post_loan_status_b_level_cnt") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC019 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC019");
+end
+
+rule "DPC020"
+when
+    $inputVar: InputVariable(get("post_marriage_status") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC020 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC020");
+end
+
+rule "DPC021"
+when
+    $inputVar: InputVariable(get("post_loan_credit_query_3m_cnt") >6)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC021 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC021");
+end
+
+rule "DPC022"
+when
+    $inputVar: InputVariable(get("post_credit_overdrawn_2card") >2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC022 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC022");
+end
+
+rule "DPC023"
+when
+    $inputVar: InputVariable(get("post_credit_overdue_2year_cnt") >10)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC023 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC023");
+end
+
+rule "DPC024"
+when
+    $inputVar: InputVariable(get("post_loan_overdue_2year_cnt") >10)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC024 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC024");
+end
+
+rule "DPC025"
+when
+    $inputVar: InputVariable(get("post_unsettled_busLoan_org_cnt") >7)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC025 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC025");
+end
+
+rule "DPC026"
+when
+    $inputVar: InputVariable(get("post_unsettled_consume_20w_org_cnt") >5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC026 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC026");
+end
+
+rule "DPC027"
+when
+    $inputVar: InputVariable(get("post_large_bus_loan_2year_due_cnt") >1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC027 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DPC027");
+end
+
+rule "DPC028"
+when
+    $inputVar: InputVariable(get("post_enforce_record") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC028 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DPC028");
+end
+
+rule "DPC029"
+when
+    $inputVar: InputVariable(get("post_unsettled_consume_org_cnt") >3 && get("post_unsettled_consume_org_cnt") <=5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC029 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DPC029");
+end
+
+rule "DPC030"
+when
+    $inputVar: InputVariable(get("post_unsettled_consume_org_cnt") >5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC030 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DPC030");
+end
+
+rule "DPC031"
+when
+    $inputVar: InputVariable(get("post_credit_financial_tension") >2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC031 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DPC031");
+end
+
+rule "DPC032"
+when
+    $inputVar: InputVariable(get("post_credit_min_payed_org_cnt") >2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC032 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DPC032");
+end
+
+rule "DPC033"
+when
+    $inputVar: InputVariable(get("post_credit_activated_org_cnt") >8)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC033 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DPC033");
+end
+
+rule "DPC034"
+when
+    $inputVar: InputVariable(get("post_uncancelled_credit_org_cnt") >9)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC034 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DPC034");
+end
+
+rule "DPC035"
+when
+    $inputVar: InputVariable(get("post_unsettled_busLoan_total_cnt") >6)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC035 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DPC035");
+end
+
+rule "DPC036"
+when
+    $inputVar: InputVariable(get("post_judgement_record") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC036 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DPC036");
+end
+
+rule "DPC037"
+when
+    $inputVar: InputVariable(get("post_loan_doubtful") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC037 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DPC037");
+end
+
+rule "DPC038"
+when
+    $inputVar: InputVariable(get("post_loan_scured_amount") >1000000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC038 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DPC038");
+end
+
+rule "DPC039"
+when
+    $inputVar: InputVariable(get("post_unsettled_loan_org_cnt") >5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC039 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DPC039");
+end
+
+rule "DPC040"
+when
+    $inputVar: InputVariable(get("post_unsettled_consume_total_amount") >248000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC040 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DPC040");
+end
+
+rule "DPC041"
+when
+    $inputVar: InputVariable(get("post_tax_record") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC041 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DPC041");
+end
+
+rule "DPC042"
+when
+    $inputVar: InputVariable(get("post_ad_penalty_record") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC042 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DPC042");
+end
+
+rule "DPC043"
+when
+    $inputVar: InputVariable(get("post_add_min_pay_org_cnt") >3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC043 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DPC043");
+end
+
+rule "DPC044"
+when
+    $inputVar: InputVariable(get("post_add_unsettled_loan_org_cnt") >5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC044 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DPC044");
+end
+
+rule "DPC045"
+when
+    $inputVar: InputVariable(get("post_add_unsettled_loan_10w_org_cnt") >3 && get("post_add_unsettled_loan_10w_org_cnt") <=5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC045 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DPC045");
+end
+
+rule "DPC046"
+when
+    $inputVar: InputVariable(get("post_add_unsettled_loan_10w_org_cnt") >5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC046 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC046");
+end
+
+rule "DPC047"
+when
+    $inputVar: InputVariable(get("post_credit_amount_decrese") >0.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC047 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DPC047");
+end
+
+rule "DPC048"
+when
+    $inputVar: InputVariable(get("post_single_credit_or_loan_5year_due_2m") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC048 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC048");
+end
+
+rule "DPC049"
+when
+    $inputVar: InputVariable(get("post_unsettled_loan_5w_org_cnt") >3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC049 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC049");
+end
+
+rule "DPC050"
+when
+    $inputVar: InputVariable(get("post_unsettled_loan_10w_org_cnt") >5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC050 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC050");
+end
+
+rule "DPC051"
+when
+    $inputVar: InputVariable(get("post_nbank_3m_cnt") >4)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC051 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC051");
+end
+
+rule "DPC052"
+when
+    $inputVar: InputVariable(get("post_loan_query_1m_unloan_cnt") >5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC052 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DPC052");
+end
+
+rule "DPC053"
+when
+    $inputVar: InputVariable(get("post_credit_overdrawn") >0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DPC053 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DPC053");
+end
+
+
+
+
+

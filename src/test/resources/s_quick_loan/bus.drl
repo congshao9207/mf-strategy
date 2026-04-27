@@ -1,0 +1,43 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+
+rule "UYS60"
+when
+    $inputVar: InputVariable((get("opera_year") < 2))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYS60 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UYS60");
+end
+
+rule "UYS601"
+when
+    $inputVar: InputVariable((get("opera_year") < 3))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYS601 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UYS601");
+end
+
+rule "UYS602"
+when
+    $inputVar: InputVariable((get("opera_year") < 1))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYS602 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UYS602");
+end
+

@@ -1,0 +1,89 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+/**
+ * @Author liujinhao
+ * @Description //TODO 智能微贷 抵押规则
+ * @Date 10:02 2022/5/31
+ * @Param
+ * @return
+ **/
+
+
+rule "DY001"
+when
+    $inputVar: InputVariable(get("collateral_age") > 20)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DY001 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DY001");
+end
+
+rule "DY002"
+when
+    $inputVar: InputVariable(get("collateral_transaction_time")=="0-6个月（含）")
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DY002 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DY002");
+end
+
+rule "DY003"
+when
+    $inputVar: InputVariable(get("collateral_mortgage_time")=="0-6个月（含）")
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DY003 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DY003");
+end
+
+
+rule "DY004"
+when
+    $inputVar: InputVariable(get("collateral_first_loan") == "其他")
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DY004 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DY004");
+end
+
+
+rule "DY005"
+when
+    $inputVar: InputVariable((get("collateral_first_mortgagee") == "个人") || (get("collateral_first_mortgagee") == "非银"))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DY005 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DY005");
+end
+
+
+rule "DY006"
+when
+    $inputVar: InputVariable(get("collateral_build_area") < 50)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DY006 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DY006");
+end

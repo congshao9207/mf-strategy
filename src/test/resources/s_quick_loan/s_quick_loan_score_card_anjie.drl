@@ -1,0 +1,330 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode
+import java.math.BigDecimal;
+
+
+rule "main_age_01"
+when
+    $inputVar: InputVariable((get("main_age") >= 20 && get("main_age")<=30) || (get("main_age")>49 && get("main_age")<55))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("main_age_temp");
+    $varRepo.set("main_age_temp", 5);
+end
+
+rule "main_age_02"
+when
+    $inputVar: InputVariable(get("main_age") >30 && get("main_age")<=49)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("main_age_temp");
+    $varRepo.set("main_age_temp", 9);
+end
+
+rule "main_age_03"
+when
+    $inputVar: InputVariable(get("main_age") >=55 && get("main_age")<=60)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("main_age_temp");
+    $varRepo.set("main_age_temp", 0);
+end
+
+rule "marriage_status_01"
+when
+    $inputVar: InputVariable(get("marriage_status") ==0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("marriage_status_temp");
+    $varRepo.set("marriage_status_temp", 2);
+end
+
+rule "marriage_status_02"
+   when
+       $inputVar: InputVariable(get("marriage_status") ==2)
+       $outputVar: OutputVariable()
+       $varRepo: VariablesRepo()
+       $codeRepo: OutDecisionBranchCode()
+   then
+       System.out.println("marriage_status_temp");
+       $varRepo.set("marriage_status_temp", 18);
+   end
+
+ rule "marriage_status_03"
+ when
+     $inputVar: InputVariable(get("marriage_status") ==1)
+     $outputVar: OutputVariable()
+     $varRepo: VariablesRepo()
+     $codeRepo: OutDecisionBranchCode()
+ then
+     System.out.println("marriage_status_temp");
+     $varRepo.set("marriage_status_temp", 5);
+ end
+
+  rule "marriage_status_04"
+  when
+      $inputVar: InputVariable(get("marriage_status") ==3 || get("marriage_status") ==4)
+      $outputVar: OutputVariable()
+      $varRepo: VariablesRepo()
+      $codeRepo: OutDecisionBranchCode()
+  then
+      System.out.println("marriage_status_temp");
+      $varRepo.set("marriage_status_temp", 0);
+  end
+
+
+rule "opera_year_01"
+when
+    $inputVar: InputVariable(get("opera_year") >=2 && get("opera_year") <=3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+        System.out.println("opera_year_temp");
+    $varRepo.set("opera_year_temp", 2);
+end
+
+rule "opera_year_02"
+when
+    $inputVar: InputVariable(get("opera_year") >3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("opera_year_temp");
+    $varRepo.set("opera_year_temp", 5);
+end
+
+
+rule "unsettled_business_loan_org_avg_amt_01"
+when
+    $inputVar: InputVariable(get("unsettled_business_loan_org_avg_amt") >500000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("unsettled_business_loan_org_avg_amt_temp");
+    $varRepo.set("unsettled_business_loan_org_avg_amt_temp", 11);
+end
+
+rule "unsettled_business_loan_org_avg_amt_02"
+when
+    $inputVar: InputVariable(get("unsettled_business_loan_org_avg_amt") >300000  && get("unsettled_business_loan_org_avg_amt") <=500000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("unsettled_business_loan_org_avg_amt_temp");
+    $varRepo.set("unsettled_business_loan_org_avg_amt_temp", 9);
+end
+
+rule "unsettled_business_loan_org_avg_amt_03"
+   when
+       $inputVar: InputVariable(get("unsettled_business_loan_org_avg_amt") >=100000  && get("unsettled_business_loan_org_avg_amt") <=300000)
+       $outputVar: OutputVariable()
+       $varRepo: VariablesRepo()
+       $codeRepo: OutDecisionBranchCode()
+   then
+       System.out.println("unsettled_business_loan_org_avg_amt_temp");
+       $varRepo.set("unsettled_business_loan_org_avg_amt_temp", 5);
+   end
+
+rule "unsettled_business_loan_org_avg_amt_04"
+ when
+     $inputVar: InputVariable(get("unsettled_business_loan_org_avg_amt") <100000)
+     $outputVar: OutputVariable()
+     $varRepo: VariablesRepo()
+     $codeRepo: OutDecisionBranchCode()
+ then
+     System.out.println("unsettled_business_loan_org_avg_amt_temp");
+     $varRepo.set("unsettled_business_loan_org_avg_amt_temp",0);
+ end
+
+rule "unsettled_business_loan_org_cnt_01"
+ when
+     $inputVar: InputVariable(get("unsettled_business_loan_org_cnt") >=0 && get("unsettled_business_loan_org_cnt") <=2)
+     $outputVar: OutputVariable()
+     $varRepo: VariablesRepo()
+     $codeRepo: OutDecisionBranchCode()
+ then
+     System.out.println("unsettled_business_loan_org_cnt_temp");
+     $varRepo.set("unsettled_business_loan_org_cnt_temp", 14);
+ end
+
+
+rule "unsettled_business_loan_org_cnt_02"
+  when
+      $inputVar: InputVariable(get("unsettled_business_loan_org_cnt") >=3 && get("unsettled_business_loan_org_cnt") <=4)
+      $outputVar: OutputVariable()
+      $varRepo: VariablesRepo()
+      $codeRepo: OutDecisionBranchCode()
+  then
+      System.out.println("unsettled_business_loan_org_cnt_temp");
+      $varRepo.set("unsettled_business_loan_org_cnt_temp", 10);
+  end
+
+rule "unsettled_business_loan_org_cnt_03"
+   when
+       $inputVar: InputVariable(get("unsettled_business_loan_org_cnt") >=5 && get("unsettled_business_loan_org_cnt") <=6)
+       $outputVar: OutputVariable()
+       $varRepo: VariablesRepo()
+       $codeRepo: OutDecisionBranchCode()
+   then
+       System.out.println("unsettled_business_loan_org_cnt_temp");
+       $varRepo.set("unsettled_business_loan_org_cnt_temp", 0);
+   end
+
+
+rule "total_overdue_cnt_3y_01"
+ when
+     $inputVar: InputVariable(get("total_overdue_cnt_3y")==0)
+     $outputVar: OutputVariable()
+     $varRepo: VariablesRepo()
+     $codeRepo: OutDecisionBranchCode()
+ then
+     System.out.println("total_overdue_cnt_3y_temp");
+     $varRepo.set("total_overdue_cnt_3y_temp", 14);
+ end
+
+ rule "total_overdue_cnt_3y_02"
+  when
+      $inputVar: InputVariable(get("total_overdue_cnt_3y")>0 && get("total_overdue_cnt_3y")<=5)
+      $outputVar: OutputVariable()
+      $varRepo: VariablesRepo()
+      $codeRepo: OutDecisionBranchCode()
+  then
+      System.out.println("total_overdue_cnt_3y_temp");
+      $varRepo.set("total_overdue_cnt_3y_temp", 9);
+  end
+
+ rule "total_overdue_cnt_3y_03"
+  when
+      $inputVar: InputVariable(get("total_overdue_cnt_3y")>5)
+      $outputVar: OutputVariable()
+      $varRepo: VariablesRepo()
+      $codeRepo: OutDecisionBranchCode()
+  then
+      System.out.println("total_overdue_cnt_3y_temp");
+      $varRepo.set("total_overdue_cnt_3y_temp", 0);
+  end
+
+
+rule "query_cnt_3m_01"
+     when
+         $inputVar: InputVariable(get("query_cnt_3m")>=0 && get("query_cnt_3m")<=2)
+         $outputVar: OutputVariable()
+         $varRepo: VariablesRepo()
+         $codeRepo: OutDecisionBranchCode()
+     then
+         System.out.println("query_cnt_3m_temp");
+         $varRepo.set("query_cnt_3m_temp", 15);
+     end
+
+
+rule "query_cnt_3m_02"
+ when
+     $inputVar: InputVariable(get("query_cnt_3m")>=3 && get("query_cnt_3m")<=4)
+     $outputVar: OutputVariable()
+     $varRepo: VariablesRepo()
+     $codeRepo: OutDecisionBranchCode()
+ then
+     System.out.println("query_cnt_3m_temp");
+     $varRepo.set("query_cnt_3m_temp", 7);
+ end
+
+
+
+ rule "query_cnt_3m_03"
+  when
+      $inputVar: InputVariable(get("query_cnt_3m")>=5 && get("query_cnt_3m")<=6)
+      $outputVar: OutputVariable()
+      $varRepo: VariablesRepo()
+      $codeRepo: OutDecisionBranchCode()
+  then
+      System.out.println("query_cnt_3m_temp");
+      $varRepo.set("query_cnt_3m_temp", 0);
+  end
+
+
+rule "total_credit_used_rate_01"
+     when
+         $inputVar: InputVariable(get("total_credit_used_rate")>=0 && get("total_credit_used_rate")<=0.5)
+         $outputVar: OutputVariable()
+         $varRepo: VariablesRepo()
+         $codeRepo: OutDecisionBranchCode()
+     then
+         System.out.println("total_credit_used_rate_temp");
+         $varRepo.set("total_credit_used_rate_temp", 8);
+     end
+
+rule "total_credit_used_rate_02"
+     when
+         $inputVar: InputVariable(get("total_credit_used_rate")>0.5 && get("total_credit_used_rate")<=0.7)
+         $outputVar: OutputVariable()
+         $varRepo: VariablesRepo()
+         $codeRepo: OutDecisionBranchCode()
+     then
+         System.out.println("total_credit_used_rate_temp");
+         $varRepo.set("total_credit_used_rate_temp", 4);
+     end
+
+
+
+rule "total_credit_used_rate_03"
+     when
+         $inputVar: InputVariable(get("total_credit_used_rate")>0.7)
+         $outputVar: OutputVariable()
+         $varRepo: VariablesRepo()
+         $codeRepo: OutDecisionBranchCode()
+     then
+         System.out.println("total_credit_used_rate_temp");
+         $varRepo.set("total_credit_used_rate_temp", 0);
+     end
+
+
+
+
+rule "credit_min_payed_number_01"
+     when
+         $inputVar: InputVariable(get("credit_min_payed_number")==0)
+         $outputVar: OutputVariable()
+         $varRepo: VariablesRepo()
+         $codeRepo: OutDecisionBranchCode()
+     then
+         System.out.println("credit_min_payed_number_temp");
+         $varRepo.set("credit_min_payed_number_temp",6);
+     end
+
+
+rule "credit_min_payed_number_02"
+     when
+         $inputVar: InputVariable(get("credit_min_payed_number")>=1 && get("total_credit_used_rate")<=2)
+         $outputVar: OutputVariable()
+         $varRepo: VariablesRepo()
+         $codeRepo: OutDecisionBranchCode()
+     then
+         System.out.println("credit_min_payed_number_temp");
+         $varRepo.set("credit_min_payed_number_temp", 2);
+     end
+
+rule "credit_min_payed_number_03"
+     when
+         $inputVar: InputVariable(get("credit_min_payed_number")>2)
+         $outputVar: OutputVariable()
+         $varRepo: VariablesRepo()
+         $codeRepo: OutDecisionBranchCode()
+     then
+         System.out.println("credit_min_payed_number_temp");
+         $varRepo.set("credit_min_payed_number_temp", 0);
+     end

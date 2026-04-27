@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:flowable="http://flowable.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://www.flowable.org/processdef">
+  <process id="GL_TRANS_FLOW" name="GL_TRANS_FLOW" isExecutable="true">
+    <documentation>桂林银行-流水报告</documentation>
+    <startEvent id="startEvent1" flowable:formFieldValidation="true"></startEvent>
+    <businessRuleTask id="sid-3612FA74-5E6D-47DA-93E9-9C3A54746835" name="rule" flowable:ruleVariablesInput="${inputVar},${outputVar},${varRepo},${codeRepo}" flowable:rules="TF014,TF015,TF016,TF022,TF023,TF033,TF038,TF043,TF019,TF021,TF037,TF042,TF004,TF039,TF040,TF041">
+      <extensionElements>
+        <flowable:executionListener event="end" class="cn.magfin.stratgy.delegate.DataCollectorListener"></flowable:executionListener>
+      </extensionElements>
+    </businessRuleTask>
+    <serviceTask id="sid-3050CD5D-D49E-4E67-A87B-D19FAFC61295" name="decision" flowable:class="cn.magfin.stratgy.delegate.CodeTranslateService">
+      <extensionElements>
+        <flowable:field name="decisionName">
+          <flowable:string><![CDATA[gl_trans_flow_decision]]></flowable:string>
+        </flowable:field>
+      </extensionElements>
+    </serviceTask>
+    <sequenceFlow id="sid-362156E7-4C07-4B1C-9399-6B26FC3709EC" sourceRef="startEvent1" targetRef="sid-3612FA74-5E6D-47DA-93E9-9C3A54746835"></sequenceFlow>
+    <sequenceFlow id="sid-738F25CB-A77F-4A1D-A5E1-B9BCF06E5271" sourceRef="sid-3612FA74-5E6D-47DA-93E9-9C3A54746835" targetRef="sid-3050CD5D-D49E-4E67-A87B-D19FAFC61295"></sequenceFlow>
+    <endEvent id="sid-CE37B188-0F94-40EF-BA1C-2B7870679353"></endEvent>
+    <sequenceFlow id="sid-484D3321-D600-4677-B97A-952C041308E6" sourceRef="sid-3050CD5D-D49E-4E67-A87B-D19FAFC61295" targetRef="sid-CE37B188-0F94-40EF-BA1C-2B7870679353"></sequenceFlow>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_GL_TRANS_FLOW">
+    <bpmndi:BPMNPlane bpmnElement="GL_TRANS_FLOW" id="BPMNPlane_GL_TRANS_FLOW">
+      <bpmndi:BPMNShape bpmnElement="startEvent1" id="BPMNShape_startEvent1">
+        <omgdc:Bounds height="30.0" width="30.0" x="100.0" y="163.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-3612FA74-5E6D-47DA-93E9-9C3A54746835" id="BPMNShape_sid-3612FA74-5E6D-47DA-93E9-9C3A54746835">
+        <omgdc:Bounds height="80.0" width="100.0" x="233.0000072695998" y="138.00000194419528"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-3050CD5D-D49E-4E67-A87B-D19FAFC61295" id="BPMNShape_sid-3050CD5D-D49E-4E67-A87B-D19FAFC61295">
+        <omgdc:Bounds height="80.0" width="100.00000000000006" x="465.0000065510928" y="138.00000388839058"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="sid-CE37B188-0F94-40EF-BA1C-2B7870679353" id="BPMNShape_sid-CE37B188-0F94-40EF-BA1C-2B7870679353">
+        <omgdc:Bounds height="28.0" width="28.0" x="675.0000095096508" y="164.00000850937658"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="sid-484D3321-D600-4677-B97A-952C041308E6" id="BPMNEdge_sid-484D3321-D600-4677-B97A-952C041308E6">
+        <omgdi:waypoint x="564.9500065510268" y="178.00000521493223"></omgdi:waypoint>
+        <omgdi:waypoint x="675.0000095096508" y="178.00000813757313"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-362156E7-4C07-4B1C-9399-6B26FC3709EC" id="BPMNEdge_sid-362156E7-4C07-4B1C-9399-6B26FC3709EC">
+        <omgdi:waypoint x="129.9499993523674" y="178.00000017301022"></omgdi:waypoint>
+        <omgdi:waypoint x="233.0000072695998" y="178.00000136556577"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="sid-738F25CB-A77F-4A1D-A5E1-B9BCF06E5271" id="BPMNEdge_sid-738F25CB-A77F-4A1D-A5E1-B9BCF06E5271">
+        <omgdi:waypoint x="332.95000680133177" y="178.00000236278387"></omgdi:waypoint>
+        <omgdi:waypoint x="465.0000065510928" y="178.000003469383"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

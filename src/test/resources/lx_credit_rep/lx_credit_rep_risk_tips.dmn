@@ -1,0 +1,369 @@
+<definitions xmlns="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_01c89a7c-4b61-11f0-8fbc-c28bbb6e7800" name="lx_credit_rep_risk_tips" namespace="http://www.flowable.org/dmn">
+  <decision id="lx_credit_rep_risk_tips" name="lx_credit_rep_risk_tips">
+    <description>灵犀个人征信预警</description>
+    <decisionTable id="decisionTable_147ff57d-2957-4257-8d1f-27ded6ccf07d" hitPolicy="FIRST">
+      <input label="码值">
+        <inputExpression id="inputExpression_cf1218ca-b17a-4d85-a59c-0d5c5bcd55c2" typeRef="string">
+          <text>code</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_6c3abce0-b974-4514-9e6e-b13eb4c96983" label="展示模块" name="risk_module" typeRef="string"></output>
+      <output id="outputExpression_e04651ac-978a-4e17-9fca-f5532d28b0bf" label="风险提示" name="risk_hit" typeRef="string"></output>
+      <output id="outputExpression_96e1fa82-2112-46a9-9772-ae5ac2154e0c" label="风险详情" name="hit_content" typeRef="string"></output>
+      <output id="outputExpression_511a57ee-e8f2-4e5d-a86e-ebdc4b03be69" label="风险结论" name="risk_result" typeRef="string"></output>
+      <output id="outputExpression_1f5b9d91-ef4c-4a2c-9b84-368b063ddf1d" label="变量key" name="strategy_variable" typeRef="string"></output>
+      <output id="outputExpression_92a22ee0-98f3-4ac9-bdb1-e04be316c77a" label="风险等级" name="warn_level" typeRef="string"></output>
+      <output id="outputExpression_d75f7263-d770-462a-af71-103e4e6c2002" name="retryable" typeRef="string"></output>
+      <output id="outputExpression_e116c0bc-4f1c-48ea-89d7-4096445200ee" name="grey_label" typeRef="string"></output>
+      <rule>
+        <inputEntry id="inputEntry_cf1218ca-b17a-4d85-a59c-0d5c5bcd55c2_1">
+          <text><![CDATA[== "LXZX001"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6c3abce0-b974-4514-9e6e-b13eb4c96983_1">
+          <text><![CDATA["DT"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e04651ac-978a-4e17-9fca-f5532d28b0bf_1">
+          <text><![CDATA["近三个月征信查询机构%s家"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_96e1fa82-2112-46a9-9772-ae5ac2154e0c_1">
+          <text><![CDATA["近三个月征信查询机构%s家"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_511a57ee-e8f2-4e5d-a86e-ebdc4b03be69_1">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_1f5b9d91-ef4c-4a2c-9b84-368b063ddf1d_1">
+          <text><![CDATA["subject.queryData.strategyInputVariables.query_cnt_3m"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_92a22ee0-98f3-4ac9-bdb1-e04be316c77a_1">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d75f7263-d770-462a-af71-103e4e6c2002_1">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e116c0bc-4f1c-48ea-89d7-4096445200ee_1">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_cf1218ca-b17a-4d85-a59c-0d5c5bcd55c2_2">
+          <text><![CDATA[== "LXZX002"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6c3abce0-b974-4514-9e6e-b13eb4c96983_2">
+          <text><![CDATA["DT"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e04651ac-978a-4e17-9fca-f5532d28b0bf_2">
+          <text><![CDATA["近六个月征信查询机构%s家"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_96e1fa82-2112-46a9-9772-ae5ac2154e0c_2">
+          <text><![CDATA["近六个月征信查询机构%s家"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_511a57ee-e8f2-4e5d-a86e-ebdc4b03be69_2">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_1f5b9d91-ef4c-4a2c-9b84-368b063ddf1d_2">
+          <text><![CDATA["subject.queryData.strategyInputVariables.query_cnt_6m"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_92a22ee0-98f3-4ac9-bdb1-e04be316c77a_2">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d75f7263-d770-462a-af71-103e4e6c2002_2">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e116c0bc-4f1c-48ea-89d7-4096445200ee_2">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_cf1218ca-b17a-4d85-a59c-0d5c5bcd55c2_3">
+          <text><![CDATA[== "LXZX003"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6c3abce0-b974-4514-9e6e-b13eb4c96983_3">
+          <text><![CDATA["DT"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e04651ac-978a-4e17-9fca-f5532d28b0bf_3">
+          <text><![CDATA["剔除房贷、车贷，其他消费性贷款或经营性贷款在贷机构%s家"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_96e1fa82-2112-46a9-9772-ae5ac2154e0c_3">
+          <text><![CDATA["剔除房贷、车贷，其他消费性贷款或经营性贷款在贷机构%s家"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_511a57ee-e8f2-4e5d-a86e-ebdc4b03be69_3">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_1f5b9d91-ef4c-4a2c-9b84-368b063ddf1d_3">
+          <text><![CDATA["subject.queryData.strategyInputVariables.business_on_loan_cnt"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_92a22ee0-98f3-4ac9-bdb1-e04be316c77a_3">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d75f7263-d770-462a-af71-103e4e6c2002_3">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e116c0bc-4f1c-48ea-89d7-4096445200ee_3">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_cf1218ca-b17a-4d85-a59c-0d5c5bcd55c2_4">
+          <text><![CDATA[== "LXZX004"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6c3abce0-b974-4514-9e6e-b13eb4c96983_4">
+          <text><![CDATA["DT"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e04651ac-978a-4e17-9fca-f5532d28b0bf_4">
+          <text><![CDATA["对外担保存在%s笔，对外担保余额%s万"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_96e1fa82-2112-46a9-9772-ae5ac2154e0c_4">
+          <text><![CDATA["对外担保存在%s笔，对外担保余额%s万"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_511a57ee-e8f2-4e5d-a86e-ebdc4b03be69_4">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_1f5b9d91-ef4c-4a2c-9b84-368b063ddf1d_4">
+          <text><![CDATA["subject.queryData.strategyInputVariables.external_guar_cnt,subject.queryData.strategyInputVariables.external_guar_balance"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_92a22ee0-98f3-4ac9-bdb1-e04be316c77a_4">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d75f7263-d770-462a-af71-103e4e6c2002_4">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e116c0bc-4f1c-48ea-89d7-4096445200ee_4">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_cf1218ca-b17a-4d85-a59c-0d5c5bcd55c2_5">
+          <text><![CDATA[== "LXZX005"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6c3abce0-b974-4514-9e6e-b13eb4c96983_5">
+          <text><![CDATA["LY"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e04651ac-978a-4e17-9fca-f5532d28b0bf_5">
+          <text><![CDATA["贷款当前逾期%s笔，当前逾期余额%s万"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_96e1fa82-2112-46a9-9772-ae5ac2154e0c_5">
+          <text><![CDATA["贷款当前逾期%s笔，当前逾期余额%s万"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_511a57ee-e8f2-4e5d-a86e-ebdc4b03be69_5">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_1f5b9d91-ef4c-4a2c-9b84-368b063ddf1d_5">
+          <text><![CDATA["subject.queryData.strategyInputVariables.loan_overdue_cnt,subject.queryData.strategyInputVariables.loan_overdue_balance"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_92a22ee0-98f3-4ac9-bdb1-e04be316c77a_5">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d75f7263-d770-462a-af71-103e4e6c2002_5">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e116c0bc-4f1c-48ea-89d7-4096445200ee_5">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_cf1218ca-b17a-4d85-a59c-0d5c5bcd55c2_6">
+          <text><![CDATA[== "LXZX006"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6c3abce0-b974-4514-9e6e-b13eb4c96983_6">
+          <text><![CDATA["LY"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e04651ac-978a-4e17-9fca-f5532d28b0bf_6">
+          <text><![CDATA["贷记卡当前逾期%s笔，当前逾期余额%s万"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_96e1fa82-2112-46a9-9772-ae5ac2154e0c_6">
+          <text><![CDATA["贷记卡当前逾期%s笔，当前逾期余额%s万"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_511a57ee-e8f2-4e5d-a86e-ebdc4b03be69_6">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_1f5b9d91-ef4c-4a2c-9b84-368b063ddf1d_6">
+          <text><![CDATA["subject.queryData.strategyInputVariables.credit_overdue_cnt,subject.queryData.strategyInputVariables.credit_overdue_balance"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_92a22ee0-98f3-4ac9-bdb1-e04be316c77a_6">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d75f7263-d770-462a-af71-103e4e6c2002_6">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e116c0bc-4f1c-48ea-89d7-4096445200ee_6">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_cf1218ca-b17a-4d85-a59c-0d5c5bcd55c2_7">
+          <text><![CDATA[== "LXZX007"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6c3abce0-b974-4514-9e6e-b13eb4c96983_7">
+          <text><![CDATA["LY"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e04651ac-978a-4e17-9fca-f5532d28b0bf_7">
+          <text><![CDATA["贷款近五年内发生过90天以上的逾期的贷款有%s笔"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_96e1fa82-2112-46a9-9772-ae5ac2154e0c_7">
+          <text><![CDATA["贷款近五年内发生过90天以上的逾期的贷款有%s笔"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_511a57ee-e8f2-4e5d-a86e-ebdc4b03be69_7">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_1f5b9d91-ef4c-4a2c-9b84-368b063ddf1d_7">
+          <text><![CDATA["subject.queryData.strategyInputVariables.overdue_90_day_last_5_year_cnt_loan"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_92a22ee0-98f3-4ac9-bdb1-e04be316c77a_7">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d75f7263-d770-462a-af71-103e4e6c2002_7">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e116c0bc-4f1c-48ea-89d7-4096445200ee_7">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_cf1218ca-b17a-4d85-a59c-0d5c5bcd55c2_8">
+          <text><![CDATA[== "LXZX008"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6c3abce0-b974-4514-9e6e-b13eb4c96983_8">
+          <text><![CDATA["LY"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e04651ac-978a-4e17-9fca-f5532d28b0bf_8">
+          <text><![CDATA["贷记卡近五年内发生过90天以上的逾期的账户有%s个"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_96e1fa82-2112-46a9-9772-ae5ac2154e0c_8">
+          <text><![CDATA["贷记卡近五年内发生过90天以上的逾期的账户有%s个"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_511a57ee-e8f2-4e5d-a86e-ebdc4b03be69_8">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_1f5b9d91-ef4c-4a2c-9b84-368b063ddf1d_8">
+          <text><![CDATA["subject.queryData.strategyInputVariables.overdue_90_day_last_5_year_cnt_credit"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_92a22ee0-98f3-4ac9-bdb1-e04be316c77a_8">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d75f7263-d770-462a-af71-103e4e6c2002_8">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e116c0bc-4f1c-48ea-89d7-4096445200ee_8">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_cf1218ca-b17a-4d85-a59c-0d5c5bcd55c2_9">
+          <text><![CDATA[== "LXZX009"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6c3abce0-b974-4514-9e6e-b13eb4c96983_9">
+          <text><![CDATA["FZ"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e04651ac-978a-4e17-9fca-f5532d28b0bf_9">
+          <text><![CDATA["总银行贷款较多，在贷有%s笔，总余额%s万"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_96e1fa82-2112-46a9-9772-ae5ac2154e0c_9">
+          <text><![CDATA["总银行贷款较多，在贷有%s笔，总余额%s万"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_511a57ee-e8f2-4e5d-a86e-ebdc4b03be69_9">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_1f5b9d91-ef4c-4a2c-9b84-368b063ddf1d_9">
+          <text><![CDATA["subject.queryData.strategyInputVariables.on_loan_cnt,subject.queryData.strategyInputVariables.on_loan_balance"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_92a22ee0-98f3-4ac9-bdb1-e04be316c77a_9">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d75f7263-d770-462a-af71-103e4e6c2002_9">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e116c0bc-4f1c-48ea-89d7-4096445200ee_9">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_cf1218ca-b17a-4d85-a59c-0d5c5bcd55c2_10">
+          <text><![CDATA[== "LXZX010"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6c3abce0-b974-4514-9e6e-b13eb4c96983_10">
+          <text><![CDATA["FZ"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e04651ac-978a-4e17-9fca-f5532d28b0bf_10">
+          <text><![CDATA["贷记卡总透支率较高，有余额张数%s张，透支金额%s万"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_96e1fa82-2112-46a9-9772-ae5ac2154e0c_10">
+          <text><![CDATA["贷记卡总透支率较高，有余额张数%s张，透支金额%s万"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_511a57ee-e8f2-4e5d-a86e-ebdc4b03be69_10">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_1f5b9d91-ef4c-4a2c-9b84-368b063ddf1d_10">
+          <text><![CDATA["subject.queryData.strategyInputVariables.unclosed_credit_cnt,subject.queryData.strategyInputVariables.total_credit_used"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_92a22ee0-98f3-4ac9-bdb1-e04be316c77a_10">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d75f7263-d770-462a-af71-103e4e6c2002_10">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e116c0bc-4f1c-48ea-89d7-4096445200ee_10">
+          <text><![CDATA["1"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_cf1218ca-b17a-4d85-a59c-0d5c5bcd55c2_11">
+          <text><![CDATA[== "LXZX011"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6c3abce0-b974-4514-9e6e-b13eb4c96983_11">
+          <text><![CDATA["FZBH"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e04651ac-978a-4e17-9fca-f5532d28b0bf_11">
+          <text><![CDATA["今年总银行负债增加%s万"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_96e1fa82-2112-46a9-9772-ae5ac2154e0c_11">
+          <text><![CDATA["今年总银行负债增加%s万"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_511a57ee-e8f2-4e5d-a86e-ebdc4b03be69_11">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_1f5b9d91-ef4c-4a2c-9b84-368b063ddf1d_11">
+          <text><![CDATA["subject.queryData.strategyInputVariables.debt_total_diff"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_92a22ee0-98f3-4ac9-bdb1-e04be316c77a_11">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d75f7263-d770-462a-af71-103e4e6c2002_11">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e116c0bc-4f1c-48ea-89d7-4096445200ee_11">
+          <text><![CDATA["2"]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_cf1218ca-b17a-4d85-a59c-0d5c5bcd55c2_12">
+          <text><![CDATA[== "LXZX012"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_6c3abce0-b974-4514-9e6e-b13eb4c96983_12">
+          <text><![CDATA["FZBH"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e04651ac-978a-4e17-9fca-f5532d28b0bf_12">
+          <text><![CDATA["今年总银行负债减少%s万"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_96e1fa82-2112-46a9-9772-ae5ac2154e0c_12">
+          <text><![CDATA["今年总银行负债减少%s万"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_511a57ee-e8f2-4e5d-a86e-ebdc4b03be69_12">
+          <text><![CDATA["D"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_1f5b9d91-ef4c-4a2c-9b84-368b063ddf1d_12">
+          <text><![CDATA["subject.queryData.strategyInputVariables.debt_total_diff"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_92a22ee0-98f3-4ac9-bdb1-e04be316c77a_12">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_d75f7263-d770-462a-af71-103e4e6c2002_12">
+          <text><![CDATA["0"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_e116c0bc-4f1c-48ea-89d7-4096445200ee_12">
+          <text><![CDATA["2"]]></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

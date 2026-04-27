@@ -1,0 +1,1205 @@
+<definitions xmlns="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="definition_ac1db664-4163-11ee-aa69-de1f3cb00e2d" name="xj_sunstreaker_decision_yellow" namespace="http://www.flowable.org/dmn">
+  <decision id="xj_sunstreaker_decision_yellow" name="xj_sunstreaker_decision_yellow">
+    <description>新疆-智能微贷 黄色预警</description>
+    <decisionTable id="decisionTable_24920202-0326-43dd-a896-b3a51de4995c" hitPolicy="FIRST">
+      <input>
+        <inputExpression id="inputExpression_f62abf45-04e7-442c-b5a1-79dd7de2bb73" typeRef="string">
+          <text>code</text>
+        </inputExpression>
+      </input>
+      <output id="outputExpression_2577bcec-f19d-428d-9b84-66bed03f51a5" name="strategy_variable" typeRef="string"></output>
+      <output id="outputExpression_ab12fec7-11fa-4839-9fa5-976a963ccfb1" name="hit_content" typeRef="string"></output>
+      <output id="outputExpression_84de9f53-8764-43be-911f-b074ad29a72e" name="risk_result" typeRef="string"></output>
+      <output id="outputExpression_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272" name="retryable" typeRef="number"></output>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_1">
+          <text><![CDATA[== "JXGC001"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_1">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_1">
+          <text><![CDATA["工程类型产值占比合计超100%%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_1">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_1">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_2">
+          <text><![CDATA[== "JXGC002"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_2">
+          <text><![CDATA["strategyInputVariables.business_amt_max_gc,strategyInputVariables.business_amt_min_gc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_2">
+          <text><![CDATA["根据单项营业额和占比确认的年营业额差异较大，最高年营业额%s万元，最低年营业额%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_2">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_2">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_3">
+          <text><![CDATA[== "JXGC003"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_3">
+          <text><![CDATA["strategyInputVariables.account_statement_sum_gc,strategyInputVariables.last_year_value_gc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_3">
+          <text><![CDATA["近一年流水经营性进账%s万元与去年营业额%s万元差异较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_3">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_3">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_4">
+          <text><![CDATA[== "JXGC004"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_4">
+          <text><![CDATA["strategyInputVariables.indu_type_total_gc,strategyInputVariables.last_year_value_gc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_4">
+          <text><![CDATA["类型合计营业额%s万元与去年营业额%s万元差异较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_4">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_4">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_5">
+          <text><![CDATA[== "JXGC005"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_5">
+          <text><![CDATA["strategyInputVariables.last_year_profit_rate_gc,strategyInputVariables.overall_profit_rate_gc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_5">
+          <text><![CDATA["去年净利润率%s跟整体净利润率%s差距较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_5">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_5">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_6">
+          <text><![CDATA[== "JXGC006"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_6">
+          <text><![CDATA["strategyInputVariables.prior_year_profit_rate_gc,strategyInputVariables.overall_profit_rate_gc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_6">
+          <text><![CDATA["前年净利润率%s跟整体利润率%s差异较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_6">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_6">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_7">
+          <text><![CDATA[== "JXGC007"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_7">
+          <text><![CDATA["strategyInputVariables.last_year_pred_net_profit_gc,strategyInputVariables.last_year_net_profit_gc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_7">
+          <text><![CDATA["去年营业额测算净利润%s万元跟去年净利润%s万元差距较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_7">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_7">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_8">
+          <text><![CDATA[== "JXGC008"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_8">
+          <text><![CDATA["strategyInputVariables.prior_year_pred_net_profit_gc,strategyInputVariables.prior_year_net_profit_gc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_8">
+          <text><![CDATA["前年营业额测算净利润%s万元跟前面净利润%s万元差异较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_8">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_8">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_9">
+          <text><![CDATA[== "JXGC009"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_9">
+          <text><![CDATA["strategyInputVariables.sum_receive_gc,strategyInputVariables.total_receive_gc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_9">
+          <text><![CDATA["应收账款明细汇总%s万元大于应收账款总额%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_9">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_9">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_10">
+          <text><![CDATA[== "JXGC010"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_10">
+          <text><![CDATA["strategyInputVariables.max_receive_1_gc,strategyInputVariables.max_receive_2_gc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_10">
+          <text><![CDATA["同工程项目应收账款额%s万元与还未结款金额%s万元差异较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_10">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_10">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_11">
+          <text><![CDATA[== "JXGC011"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_11">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_11">
+          <text><![CDATA["净利润率大于毛利润率"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_11">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_11">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_12">
+          <text><![CDATA[== "JXGC012"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_12">
+          <text><![CDATA["strategyInputVariables.accounts_payable_sum_gc,strategyInputVariables.accounts_payable_total_gc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_12">
+          <text><![CDATA["应付账款明细汇总%s万元大于应付账款总额%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_12">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_12">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_13">
+          <text><![CDATA[== "JXMY001"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_13">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_13">
+          <text><![CDATA["营业额占比合计超100%%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_13">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_13">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_14">
+          <text><![CDATA[== "JXMY002"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_14">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_14">
+          <text><![CDATA["营业额占比合计超100%%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_14">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_14">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_15">
+          <text><![CDATA[== "JXMY003"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_15">
+          <text><![CDATA["strategyInputVariables.income_max_sum_my,strategyInputVariables.income_last_year_my"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_15">
+          <text><![CDATA["合计营业额%s万元大于去年营业额%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_15">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_15">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_16">
+          <text><![CDATA[== "JXMY004"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_16">
+          <text><![CDATA["strategyInputVariables.income_rate_max_my,strategyInputVariables.income_rate_min_my"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_16">
+          <text><![CDATA["加权年营业额差异较大，最高%s万元，最低%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_16">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_16">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_17">
+          <text><![CDATA[== "JXMY005"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_17">
+          <text><![CDATA["strategyInputVariables.business_amt_max_my,strategyInputVariables.business_amt_min_my"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_17">
+          <text><![CDATA["根据单项营业额和占比确认的年营业额差异较大，最高年营业额%s万元，最低年营业额%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_17">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_17">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_18">
+          <text><![CDATA[== "JXMY006"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_18">
+          <text><![CDATA["strategyInputVariables.business_amt_max_g_my,strategyInputVariables.business_amt_min_g_my"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_18">
+          <text><![CDATA["根据单项营业额和占比确认的年营业额差异较大，最高年营业额%s万元，最低年营业额%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_18">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_18">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_19">
+          <text><![CDATA[== "JXMY007"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_19">
+          <text><![CDATA["strategyInputVariables.last_year_profit_rate_my,strategyInputVariables.overall_profit_rate_my"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_19">
+          <text><![CDATA["去年净利润率%s跟整体净利润率%s差距较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_19">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_19">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_20">
+          <text><![CDATA[== "JXMY008"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_20">
+          <text><![CDATA["strategyInputVariables.prior_year_profit_rate_my,strategyInputVariables.overall_profit_rate_my"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_20">
+          <text><![CDATA["前年净利润率%s跟整体利润率%s差异较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_20">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_20">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_21">
+          <text><![CDATA[== "JXMY009"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_21">
+          <text><![CDATA["strategyInputVariables.last_year_pred_net_profit_my,strategyInputVariables.last_year_net_profit_my"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_21">
+          <text><![CDATA["去年营业额测算净利润%s万元跟去年净利润%s万元差距较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_21">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_21">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_22">
+          <text><![CDATA[== "JXMY010"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_22">
+          <text><![CDATA["strategyInputVariables.prior_year_pred_net_profit_my,strategyInputVariables.prior_year_net_profit_my"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_22">
+          <text><![CDATA["前年营业额测算净利润%s万元跟前年净利润%s万元差异较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_22">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_22">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_23">
+          <text><![CDATA[== "JXMY011"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_23">
+          <text><![CDATA["strategyInputVariables.profit_sub_cost_my,strategyInputVariables.last_year_net_profit_my"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_23">
+          <text><![CDATA["扣除成本后的净利润%s万元与去年净利润%s万元差异较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_23">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_23">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_24">
+          <text><![CDATA[== "JXMY012"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_24">
+          <text><![CDATA["strategyInputVariables.account_statement_sum_my,strategyInputVariables.last_year_value_my"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_24">
+          <text><![CDATA["近一年流水经营性进账%s万元与去年营业额%s万元差异较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_24">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_24">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_25">
+          <text><![CDATA[== "JXMY013"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_25">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_25">
+          <text><![CDATA["净利润率大于毛利润率"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_25">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_25">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_26">
+          <text><![CDATA[== "JXMY014"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_26">
+          <text><![CDATA["strategyInputVariables.accounts_receivable_sum_my,strategyInputVariables.accounts_receivable_total_my"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_26">
+          <text><![CDATA["应收账款明细汇总%s万元大于应收账款总额%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_26">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_26">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_27">
+          <text><![CDATA[== "JXMY015"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_27">
+          <text><![CDATA["strategyInputVariables.accounts_payable_sum_my,strategyInputVariables.accounts_payable_total_my"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_27">
+          <text><![CDATA["应付账款明细汇总%s万元大于应付账款总额%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_27">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_27">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_28">
+          <text><![CDATA[== "JXFW001"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_28">
+          <text><![CDATA["strategyInputVariables.income_rate_last_year_in_total_fw,strategyInputVariables.income_rate_last_year_fw"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_28">
+          <text><![CDATA["店面合计营业额%s万元与去年营业额%s万元差异较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_28">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_28">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_29">
+          <text><![CDATA[== "JXFW002"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_29">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_29">
+          <text><![CDATA["营业额产值占比合计超100%%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_29">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_29">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_30">
+          <text><![CDATA[== "JXFW003"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_30">
+          <text><![CDATA["strategyInputVariables.income_rate_max1_coll_div_fw,strategyInputVariables.income_rate_min1_coll_div_fw"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_30">
+          <text><![CDATA["根据单项营业额和占比确认的年营业额差异较大，最高年营业额%s万元，最低年营业额%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_30">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_30">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_31">
+          <text><![CDATA[== "JXFW004"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_31">
+          <text><![CDATA["strategyInputVariables.income_rate_coll_fw,strategyInputVariables.income_rate_season_fw"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_31">
+          <text><![CDATA["合计营业额%s万元大于去年营业额%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_31">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_31">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_32">
+          <text><![CDATA[== "JXFW005"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_32">
+          <text><![CDATA["strategyInputVariables.income_rate_max_fw,strategyInputVariables.income_rate_min_fw"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_32">
+          <text><![CDATA["加权年营业额差异较大，最高%s万元，最低%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_32">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_32">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_33">
+          <text><![CDATA[== "JXFW006"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_33">
+          <text><![CDATA["strategyInputVariables.all_cost_monthly_fw,strategyInputVariables.cost_monthly_in_total_fw"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_33">
+          <text><![CDATA["单月成本总和%s万元超过每月总成本%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_33">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_33">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_34">
+          <text><![CDATA[== "JXFW007"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_34">
+          <text><![CDATA["strategyInputVariables.net_profit_without_all_cost_fw,strategyInputVariables.net_profit_last_year_fw"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_34">
+          <text><![CDATA["扣除总成本后的净利润%s万元与净利润%s万元差异较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_34">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_34">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_35">
+          <text><![CDATA[== "JXFW008"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_35">
+          <text><![CDATA["strategyInputVariables.account_statement_sum_fw,strategyInputVariables.income_rate_last_year_fw"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_35">
+          <text><![CDATA["近一年流水经营性进账%s万元与去年营业额%s万元差异较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_35">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_35">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_36">
+          <text><![CDATA[== "JXFW009"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_36">
+          <text><![CDATA["strategyInputVariables.net_profit_per_last_year_fw,strategyInputVariables.net_profit_per_calculate_last_year_fw"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_36">
+          <text><![CDATA["去年净利润率%s跟整体净利润率%s差距较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_36">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_36">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_37">
+          <text><![CDATA[== "JXFW010"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_37">
+          <text><![CDATA["strategyInputVariables.net_profit_per_calculate_yb_last_year_fw,strategyInputVariables.net_profit_per_calculate_last_year_fw"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_37">
+          <text><![CDATA["前年净利润率%s跟整体利润率%s差异较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_37">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_37">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_38">
+          <text><![CDATA[== "JXFW011"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_38">
+          <text><![CDATA["strategyInputVariables.net_profit_last_year_calculate_fw,strategyInputVariables.net_profit_last_year_fw"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_38">
+          <text><![CDATA["去年营业额测算净利润%s万元跟去年净利润%s万元差距较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_38">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_38">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_39">
+          <text><![CDATA[== "JXFW012"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_39">
+          <text><![CDATA["strategyInputVariables.net_profit_yb_last_year_calculate_fw,strategyInputVariables.net_profit_per_calculate_yb_last_year_fw"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_39">
+          <text><![CDATA["前年营业额测算净利润%s万元跟前面净利润%s万元差异较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_39">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_39">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_40">
+          <text><![CDATA[== "JXFW013"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_40">
+          <text><![CDATA["strategyInputVariables.debt_receivable_detail_fw,strategyInputVariables.debt_receivable_total_fw"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_40">
+          <text><![CDATA["应收账款明细汇总%s万元大于应收账款总额%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_40">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_40">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_41">
+          <text><![CDATA[== "JXFW014"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_41">
+          <text><![CDATA["strategyInputVariables.debt_payable_detail_fw,strategyInputVariables.debt_payable_total_fw"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_41">
+          <text><![CDATA["应付账款明细汇总%s万元大于应付账款总额%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_41">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_41">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_42">
+          <text><![CDATA[== "JXSZ001"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_42">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_42">
+          <text><![CDATA["营业额产值占比合计超100%%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_42">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_42">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_43">
+          <text><![CDATA[== "JXSZ002"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_43">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_43">
+          <text><![CDATA["营业额产值占比合计超100%%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_43">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_43">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_44">
+          <text><![CDATA[== "JXSZ003"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_44">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_44">
+          <text><![CDATA["营业额产值占比合计超100%%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_44">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_44">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_45">
+          <text><![CDATA[== "JXSZ004"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_45">
+          <text><![CDATA["strategyInputVariables.income_rate_sum_sc,strategyInputVariables.income_rate_last_year_sc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_45">
+          <text><![CDATA["合计营业额%s大于去年营业额%s"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_45">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_45">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_46">
+          <text><![CDATA[== "JXSZ005"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_46">
+          <text><![CDATA["strategyInputVariables.income_rate_max_sc,strategyInputVariables.income_rate_min_sc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_46">
+          <text><![CDATA["加权年营业额差异较大，最高%s万元，最低%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_46">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_46">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_47">
+          <text><![CDATA[== "JXSZ006"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_47">
+          <text><![CDATA["strategyInputVariables.income_rate_max_mode_div_sc,strategyInputVariables.income_rate_min_mode_div_sc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_47">
+          <text><![CDATA["根据业务类型单项营业额和占比确认的年营业额差异较大，最高年营业额%s万元，最低年营业额%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_47">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_47">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_48">
+          <text><![CDATA[== "JXSZ007"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_48">
+          <text><![CDATA["strategyInputVariables.income_rate_max_product_div_sc,strategyInputVariables.income_rate_min_product_div_sc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_48">
+          <text><![CDATA["根据产品主要分类单项营业额和占比确认的年营业额差异较大，最高年营业额%s万元，最低年营业额%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_48">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_48">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_49">
+          <text><![CDATA[== "JXSZ008"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_49">
+          <text><![CDATA["strategyInputVariables.income_rate_max_customer_div_sc,strategyInputVariables.income_rate_min_customer_div_sc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_49">
+          <text><![CDATA["根据下游客户单项营业额和占比确认的年营业额差异较大，最高年营业额%s万元，最低年营业额%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_49">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_49">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_50">
+          <text><![CDATA[== "JXSZ009"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_50">
+          <text><![CDATA["strategyInputVariables.account_statement_sum_sc,strategyInputVariables.income_rate_last_year_sc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_50">
+          <text><![CDATA["近一年流水经营性进账%s万元与去年营业额%s万元差异较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_50">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_50">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_51">
+          <text><![CDATA[== "JXSZ010"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_51">
+          <text><![CDATA["strategyInputVariables.net_profit_per_last_year_sc,strategyInputVariables.net_profit_per_calculate_last_year_sc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_51">
+          <text><![CDATA["去年净利润率%s跟整体净利润率%s差距较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_51">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_51">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_52">
+          <text><![CDATA[== "JXSZ011"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_52">
+          <text><![CDATA["strategyInputVariables.net_profit_per_calculate_yb_last_year_sc,strategyInputVariables.net_profit_per_calculate_last_year_sc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_52">
+          <text><![CDATA["前年净利润率%s跟整体利润率%s差异较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_52">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_52">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_53">
+          <text><![CDATA[== "JXSZ012"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_53">
+          <text><![CDATA["strategyInputVariables.net_profit_without_all_cost_sc,strategyInputVariables.net_profit_last_year_sc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_53">
+          <text><![CDATA["扣除原材料和总成本后的净利润%s万元与去年净利润%s万元差异较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_53">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_53">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_54">
+          <text><![CDATA[== "JXSZ013"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_54">
+          <text><![CDATA["strategyInputVariables.net_profit_last_year_sc,strategyInputVariables.net_profit_last_year_calculate_sc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_54">
+          <text><![CDATA["去年营业额测算净利润%s万元跟去年净利润%s万元差距较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_54">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_54">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_55">
+          <text><![CDATA[== "JXSZ014"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_55">
+          <text><![CDATA["strategyInputVariables.net_profit_yb_last_year_calculate_sc,strategyInputVariables.net_profit_yb_last_year_sc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_55">
+          <text><![CDATA["前年营业额测算净利%s万元跟前面净利润%s万元差异较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_55">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_55">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_56">
+          <text><![CDATA[== "JXSZ015"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_56">
+          <text><![CDATA["strategyInputVariables.gross_profit_without_raw_material_sc,strategyInputVariables.gross_profit_last_year_sc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_56">
+          <text><![CDATA["扣除原材料后的毛利润%s万元与去年毛利润%s万元差异较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_56">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_56">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_57">
+          <text><![CDATA[== "JXSZ016"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_57">
+          <text><![CDATA["strategyInputVariables.gross_profit_yb_without_raw_material_sc,strategyInputVariables.gross_profit_yb_last_year_sc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_57">
+          <text><![CDATA["扣除原材料后的毛利润%s万元与前年毛利润%s万元差异较大"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_57">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_57">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_58">
+          <text><![CDATA[== "JXSZ017"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_58">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_58">
+          <text><![CDATA["毛利润率大于净利润率"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_58">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_58">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_59">
+          <text><![CDATA[== "JXSZ018"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_59">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_59">
+          <text><![CDATA["单月成本总和超过每月总成本"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_59">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_59">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_60">
+          <text><![CDATA[== "JXSZ019"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_60">
+          <text><![CDATA["strategyInputVariables.debt_receivable_detail_sc,strategyInputVariables.debt_receivable_total_sc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_60">
+          <text><![CDATA["应收账款明细汇总%s万元大于应收账款总额%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_60">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_60">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_61">
+          <text><![CDATA[== "JXSZ020"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_61">
+          <text><![CDATA["strategyInputVariables.requipment_detail_price_sc,strategyInputVariables.requipment_total_price_sc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_61">
+          <text><![CDATA["设备明细汇总%s万元大于设备现值总额%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_61">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_61">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_62">
+          <text><![CDATA[== "JXSZ021"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_62">
+          <text><![CDATA["strategyInputVariables.debt_payable_detail_sc,strategyInputVariables.debt_payable_total_sc"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_62">
+          <text><![CDATA["应付账款明细汇总%s万元大于应付账款总额%s万元"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_62">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_62">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_63">
+          <text><![CDATA[== "JXTY001"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_63">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_63">
+          <text><![CDATA["借款人无征信解析文件"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_63">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_63">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_64">
+          <text><![CDATA[== "JXTY002"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_64">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_64">
+          <text><![CDATA["无流水上传文件"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_64">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_64">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_65">
+          <text><![CDATA[== "JD003"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_65">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_65">
+          <text><![CDATA["资产负债率>60%%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_65">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_65">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_66">
+          <text><![CDATA[== "JD005"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_66">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_66">
+          <text><![CDATA["对外担保负债金额 > 净资产*0.5"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_66">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_66">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_67">
+          <text><![CDATA[== "JD007"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_67">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_67">
+          <text><![CDATA["授信额度50万以上，无房产"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_67">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_67">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_68">
+          <text><![CDATA[== "JD008"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_68">
+          <text><![CDATA["subject.queryData.name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_68">
+          <text><![CDATA["销贷比>50%%"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_68">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_68">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_69">
+          <text><![CDATA[== "JXTY003"]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_69">
+          <text><![CDATA["strategyInputVariables.credit_file_not_fund_guar_name"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_69">
+          <text><![CDATA["担保人%s无征信解析文件"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_69">
+          <text><![CDATA["A"]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_69">
+          <text><![CDATA[0]]></text>
+        </outputEntry>
+      </rule>
+      <rule>
+        <inputEntry id="inputEntry_f62abf45-04e7-442c-b5a1-79dd7de2bb73_70">
+          <text><![CDATA[-]]></text>
+        </inputEntry>
+        <outputEntry id="outputEntry_2577bcec-f19d-428d-9b84-66bed03f51a5_70">
+          <text><![CDATA[""]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ab12fec7-11fa-4839-9fa5-976a963ccfb1_70">
+          <text><![CDATA[""]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_84de9f53-8764-43be-911f-b074ad29a72e_70">
+          <text><![CDATA[""]]></text>
+        </outputEntry>
+        <outputEntry id="outputEntry_ecb9121b-ecf1-41b5-a8f6-d778b8dc1272_70"></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI></dmndi:DMNDI>
+</definitions>

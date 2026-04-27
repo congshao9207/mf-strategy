@@ -1,0 +1,702 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+
+
+
+
+rule "ZX067"
+when
+    $inputVar: InputVariable(get("rhzx_business_loan_3year_overdue_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX067 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("ZX067");
+end
+
+rule "ZX002"
+when
+    $inputVar: InputVariable(get("public_sum_count") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX002 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX002");
+end
+
+
+rule "ZX068"
+when
+    $inputVar: InputVariable(get("loan_category_abnormal_status") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX068 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX068");
+end
+
+rule "ZX069"
+when
+    $inputVar: InputVariable(get("loan_category_abnormal_status") == 2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX069 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX069");
+end
+
+
+rule "ZX054"
+when
+    $inputVar: InputVariable(get("business_loan_average_3year_overdue_cnt") >= 2 && get("business_loan_average_3year_overdue_cnt") <= 3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX054 被触发");
+    $varRepo.set("risk_level", 4);
+    $codeRepo.append("ZX054");
+end
+
+rule "ZX070"
+when
+    $inputVar: InputVariable(get("business_loan_average_3year_overdue_cnt") >= 4)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX070 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX070");
+end
+
+rule "ZX007"
+when
+    $inputVar: InputVariable(get("credit_now_overdue_money") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX007 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX007");
+end
+
+rule "ZX071"
+when
+    $inputVar: InputVariable(get("credit_now_overdue_1k_money") > 20000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX071 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX071");
+end
+
+
+rule "ZX055"
+when
+    $inputVar: InputVariable(get("loan_now_overdue_money") > 10000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX055 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX055");
+end
+
+rule "ZX077"
+when
+    $inputVar: InputVariable(get("loan_now_overdue_cnt") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX077 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX077");
+end
+
+rule "ZX078"
+when
+    $inputVar: InputVariable(get("loan_now_overdue_cnt") >= 2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX078 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX078");
+end
+
+rule "ZX079"
+when
+    $inputVar: InputVariable(get("single_loan_overdue_2year_cnt") >= 3 && get("single_loan_overdue_2year_cnt") <= 6)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX079 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX079");
+end
+
+rule "ZX080"
+when
+    $inputVar: InputVariable(get("loan_non_mort_overdue_2year_total_cnt") > 6)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX080 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX080");
+end
+
+rule "ZX081"
+when
+    $inputVar: InputVariable(get("loan_non_mort_overdue_2year_total_cnt") >= 4 && get("loan_non_mort_overdue_2year_total_cnt") <= 6)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX081 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX081");
+end
+
+
+rule "ZX057"
+when
+    $inputVar: InputVariable(get("single_credit_or_loan_3year_overdue_max_month") >= 3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX057 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX057");
+end
+
+
+rule "ZX058"
+when
+    $inputVar: InputVariable(get("single_credit_overdue_2year_cnt") > 6)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX058 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX058");
+end
+
+rule "ZX059"
+when
+    $inputVar: InputVariable(get("single_loan_overdue_2year_cnt") > 6)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX059 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX059");
+end
+
+rule "ZX024"
+when
+    $inputVar: InputVariable(get("loan_scured_five_a_level_abnormality_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX024 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX024");
+end
+
+rule "ZX025"
+when
+    $inputVar: InputVariable(get("extension_number") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX025 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX025");
+end
+
+rule "ZX034"
+when
+    $inputVar: InputVariable(get("loan_scured_five_b_level_abnormality_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX034 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX034");
+end
+
+
+rule "ZX046"
+when
+    $inputVar: InputVariable(get("credit_status_abnormal_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX046 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX046");
+end
+
+
+rule "ZX048"
+when
+    $inputVar: InputVariable(get("loan_status_abnorm_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX048 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX048");
+end
+
+rule "ZX013"
+when
+    $inputVar: InputVariable(get("loan_credit_query_3month_cnt") > 6)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX013 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX013");
+end
+
+
+rule "ZX014"
+when
+    $inputVar: InputVariable(get("credit_overdrawn_2card") >= 2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX014 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX014");
+end
+
+
+rule "ZX062"
+when
+    $inputVar: InputVariable(get("credit_overdue_2year_total_cnt") > 10)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX062 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX062");
+end
+
+
+rule "ZX072"
+when
+    $inputVar: InputVariable(get("credit_overdue_2year_total_cnt") > 6 && get("credit_overdue_2year_total_cnt") <= 10)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX072 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX072");
+end
+
+rule "ZX063"
+when
+    $inputVar: InputVariable(get("loan_overdue_2year_total_cnt") > 10)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX063 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX063");
+end
+
+
+rule "ZX073"
+when
+    $inputVar: InputVariable(get("loan_overdue_2year_total_cnt") > 6 && get("loan_overdue_2year_total_cnt") <= 10)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX073 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX073");
+end
+
+rule "ZX018"
+when
+    $inputVar: InputVariable(get("unsettled_business_loan_org_cnt") > 10)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX018 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX018");
+end
+
+
+
+rule "ZX074"
+when
+    $inputVar: InputVariable(get("unsettled_business_loan_org_cnt") >= 5 && get("unsettled_business_loan_org_cnt") <= 10)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX074 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX074");
+end
+
+
+rule "ZX006"
+when
+    $inputVar: InputVariable(get("large_loan_2year_overdue_cnt") >= 2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX006 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX006");
+end
+
+
+rule "ZX026"
+when
+    $inputVar: InputVariable(get("force_execution_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX026 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX026");
+end
+
+
+
+rule "ZX027"
+when
+    $inputVar: InputVariable(get("unsettled_consume_loan_org_cnt") >= 3 && get("unsettled_consume_loan_org_cnt") <= 8)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX027 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX027");
+end
+
+
+rule "ZX075"
+when
+    $inputVar: InputVariable(get("unsettled_consume_loan_org_cnt") > 8)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX075 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX075");
+end
+
+rule "ZX028"
+   when
+       $inputVar: InputVariable(get("unsettled_consume_total_cnt") > 10)
+       $outputVar: OutputVariable()
+       $varRepo: VariablesRepo()
+       $codeRepo: OutDecisionBranchCode()
+   then
+       System.out.println("ZX028 被触发");
+       $varRepo.set("risk_level", 5);
+       $codeRepo.append("ZX028");
+   end
+
+rule "ZX082"
+when
+    $inputVar: InputVariable(get("unsettled_consume_total_cnt") >= 5 && get("unsettled_consume_total_cnt") <= 10)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX082 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX082");
+end
+
+
+rule "ZX029"
+when
+    $inputVar: InputVariable(get("credit_financial_tension") > 2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX029 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX029");
+end
+
+
+rule "ZX030"
+when
+    $inputVar: InputVariable(get("activated_credit_card_cnt") > 8)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX030 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX030");
+end
+
+
+rule "ZX031"
+when
+    $inputVar: InputVariable(get("credit_min_payed_number") > 2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX031 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX031");
+end
+
+
+rule "ZX032"
+when
+    $inputVar: InputVariable(get("credit_org_cnt") > 9)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX032 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX032");
+end
+
+
+rule "ZX035"
+when
+    $inputVar: InputVariable(get("business_loan_type_cnt") > 10)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX035 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX035");
+end
+
+
+rule "ZX036"
+when
+    $inputVar: InputVariable(get("credit_overdue_5year") > 17 && get("credit_overdue_5year") <= 29)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX036 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX036");
+end
+
+
+rule "ZX076"
+when
+    $inputVar: InputVariable(get("credit_overdue_5year") > 29)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX076 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX076");
+end
+
+rule "ZX038"
+when
+    $inputVar: InputVariable(get("civil_judge_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX038 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX038");
+end
+
+rule "ZX039"
+when
+    $inputVar: InputVariable(get("loan_doubtful") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX039 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX039");
+end
+
+
+rule "ZX040"
+when
+    $inputVar: InputVariable(get("guar_loan_balance") > 1000000)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX040 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX040");
+end
+
+
+rule "ZX041"
+when
+    $inputVar: InputVariable(get("unsettled_loan_agency_number") > 10)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX041 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX041");
+end
+
+
+rule "ZX083"
+when
+    $inputVar: InputVariable(get("credit_and_mort_loan_3year_overdue_cnt") > 10)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX083 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX083");
+end
+
+rule "ZX084"
+when
+    $inputVar: InputVariable(get("credit_overdue_months_2year") >= 3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX084 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX084");
+end
+
+rule "ZX085"
+when
+    $inputVar: InputVariable(get("loan_overdue_months_2year") >= 2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX085 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX085");
+end
+
+
+rule "ZX064"
+when
+    $inputVar: InputVariable(get("unsettled_consume_total_amount") > 248000.0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX064 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX064");
+end
+
+
+rule "ZX043"
+   when
+       $inputVar: InputVariable(get("owing_tax_cnt") > 0)
+       $outputVar: OutputVariable()
+       $varRepo: VariablesRepo()
+       $codeRepo: OutDecisionBranchCode()
+   then
+       System.out.println("ZX043 被触发");
+       $varRepo.set("risk_level", 5);
+       $codeRepo.append("ZX043");
+   end
+
+
+rule "ZX044"
+when
+    $inputVar: InputVariable(get("admin_punish_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX044 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX044");
+end
+
+
+rule "ZX065"
+when
+    $inputVar: InputVariable(get("rhzx_business_loan_3year_ago_overdue_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX065 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX065");
+end
+
+
+rule "ZX066"
+when
+    $inputVar: InputVariable(get("business_loan_average_3year_ago_overdue_cnt") >= 2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("ZX066 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("ZX066");
+end

@@ -1,0 +1,41 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+/**
+ * @Author liujinhao
+ * @Description //TODO 智能微贷 基础拦截
+ * @Date 10:02 2022/5/31
+ * @Param
+ * @return
+ **/
+
+
+rule "DUC001"
+when
+    $inputVar: InputVariable(get("post_total_debt_increse") ==1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DUC001 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DUC001");
+end
+
+rule "DUC002"
+when
+    $inputVar: InputVariable(get("post_total_debt_decrese") ==1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DUC002 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DUC002");
+end
+
+
+

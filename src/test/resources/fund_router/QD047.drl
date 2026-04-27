@@ -1,0 +1,411 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+
+
+rule "GSXD0001"
+when
+    $inputVar: InputVariable(get("guosheng_recovery_on_collection_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0001 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0001");
+end
+
+rule "GSXD0002"
+when
+    $inputVar: InputVariable(get("guosheng_recovery_collection_2y_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0002 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0002");
+end
+
+
+rule "GSXD0003"
+when
+    $inputVar: InputVariable(get("guosheng_special_type_bad_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0003 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0003");
+end
+
+rule "GSXD0004"
+when
+    $inputVar: InputVariable(get("guosheng_special_comment_bad_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0004 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0004");
+end
+
+
+rule "GSXD0005"
+when
+    $inputVar: InputVariable(get("guosheng_loan_status_abnorm_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0005 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0005");
+end
+
+rule "GSXD0006"
+when
+    $inputVar: InputVariable(get("guosheng_credit_status_abnorm_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0006 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0006");
+end
+
+
+rule "GSXD0007"
+when
+    $inputVar: InputVariable(get("guosheng_semi_credit_status_abnorm_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0007 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0007");
+end
+
+
+rule "GSXD0008"
+when
+    $inputVar: InputVariable(get("guosheng_loan_fiveLevel_a_level_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0008 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0008");
+end
+
+
+rule "GSXD0009"
+when
+    $inputVar: InputVariable(get("guosheng_loan_scured_five_a_level_abnormality_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0009 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0009");
+end
+
+
+rule "GSXD0010"
+when
+    $inputVar: InputVariable(get("guosheng_loan_12month_total_overdue_cnt") >= 6)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0010 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0010");
+end
+
+
+rule "GSXD0011"
+when
+    $inputVar: InputVariable(get("guosheng_loan_12month_overdue_max_month") >= 3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0011 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0011");
+end
+
+
+rule "GSXD0012"
+when
+    $inputVar: InputVariable(get("guosheng_credit_12month_total_overdue_cnt") >= 6)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0012 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0012");
+end
+
+
+rule "GSXD0013"
+when
+    $inputVar: InputVariable(get("guosheng_credit_12month_overdue_max_month") >= 3)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0013 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0013");
+end
+
+
+rule "GSXD0014"
+when
+    $inputVar: InputVariable(get("guosheng_loan_24month_overdue_m4_cnt") >= 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0014 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0014");
+end
+
+rule "GSXD0015"
+when
+    $inputVar: InputVariable(get("guosheng_loan_12month_overdue_m3_cnt") >= 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0015 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0015");
+end
+
+
+rule "GSXD0016"
+when
+    $inputVar: InputVariable(get("guosheng_loan_6month_overdue_m2_cnt") >= 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0016 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0016");
+end
+
+
+
+rule "GSXD0017"
+when
+    $inputVar: InputVariable(get("guosheng_credit_24month_overdue_m4_cnt") >= 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0017 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0017");
+end
+
+
+rule "GSXD0018"
+when
+    $inputVar: InputVariable(get("guosheng_credit_12month_overdue_m3_cnt") >= 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0018 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0018");
+end
+
+
+rule "GSXD0019"
+   when
+       $inputVar: InputVariable(get("guosheng_credit_6month_overdue_m2_cnt") >= 1)
+       $outputVar: OutputVariable()
+       $varRepo: VariablesRepo()
+       $codeRepo: OutDecisionBranchCode()
+   then
+       System.out.println("GSXD0019 被触发");
+       $varRepo.set("risk_level", 5);
+       $codeRepo.append("GSXD0019");
+   end
+
+
+rule "GSXD0020"
+when
+    $inputVar: InputVariable(get("guosheng_semi_credit_24month_overdue_m4_cnt") >= 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0020 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0020");
+end
+
+
+rule "GSXD0021"
+when
+    $inputVar: InputVariable(get("guosheng_semi_credit_12month_overdue_m3_cnt") >= 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0021 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0021");
+end
+
+
+rule "GSXD0022"
+when
+    $inputVar: InputVariable(get("guosheng_semi_credit_6month_overdue_m2_cnt") >= 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0022 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0022");
+end
+
+
+rule "GSXD0023"
+   when
+       $inputVar: InputVariable(get("guosheng_max_now_overdue_money") >= 1000)
+       $outputVar: OutputVariable()
+       $varRepo: VariablesRepo()
+       $codeRepo: OutDecisionBranchCode()
+   then
+       System.out.println("GSXD0023 被触发");
+       $varRepo.set("risk_level", 5);
+       $codeRepo.append("GSXD0023");
+   end
+
+
+
+rule "GSXD0024"
+when
+    $inputVar: InputVariable(get("guosheng_loan_scured_per_repay_status") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0024 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0024");
+end
+
+
+rule "GSXD0025"
+when
+    $inputVar: InputVariable(get("guosheng_loan_scured_ent_overude_month") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0025 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0025");
+end
+
+
+rule "GSXD0026"
+when
+    $inputVar: InputVariable(get("guosheng_credit_overdrawn_min_payed_cnt") > 2)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0026 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0026");
+end
+
+
+
+rule "GSXD0027"
+when
+    $inputVar: InputVariable(get("guosheng_unsettled_loan_agency_cnt") >= 8)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0027 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0027");
+end
+
+
+rule "GSXD0028"
+when
+    $inputVar: InputVariable(get("guosheng_loan_extension_due") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0028 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0028");
+end
+
+
+rule "GSXD0029"
+when
+    $inputVar: InputVariable(get("guosheng_query_2month_cnt") >= 6)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0029 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0029");
+end
+
+
+rule "GSXD0030"
+when
+    $inputVar: InputVariable(get("guosheng_query_12month_cnt") >= 20)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0030 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("GSXD0030");
+end
+
+
+rule "GSXD0031"
+when
+    $inputVar: InputVariable(get("guosheng_is_have_credit_file") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("GSXD0031 被触发");
+    $varRepo.set("risk_level", 2);
+    $codeRepo.append("GSXD0031");
+end
+
+
+

@@ -1,0 +1,77 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+import org.apache.commons.lang3.StringUtils;
+
+
+
+rule "EC001"
+when
+    $inputVar: InputVariable(get("ecredit_unsettled_bad_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("EC01 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("EC01");
+end
+
+
+rule "EC002"
+when
+    $inputVar: InputVariable(get("ecredit_unsettled_focus_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("EC02 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("EC02");
+end
+
+
+rule "EC003"
+when
+    $inputVar: InputVariable(get("ecredit_settled_bad_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("EC03 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("EC03");
+end
+
+
+rule "EC004"
+when
+    $inputVar: InputVariable(get("ecredit_settled_focus_cnt") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("EC04 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("EC04");
+end
+
+
+rule "EC005"
+when
+    $inputVar: InputVariable(get("ecredit_unsettled_loan_org_cnt") > 5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+
+then
+    System.out.println("EC05 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("EC05");
+end

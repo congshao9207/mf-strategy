@@ -1,0 +1,75 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+
+
+/**
+ * @Author liujinhao
+ * @Description //TODO 智能微贷征信拦截规则
+ * @Date 10:31 2022/5/31
+ * @Param
+ * @return
+ **/
+
+rule "DTF001"
+when
+    $inputVar: InputVariable(get("repay_pct_gt60")>0.6)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DTF001 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DTF001");
+end
+
+rule "DTF002"
+when
+    $inputVar: InputVariable(get("mo_inc_drop_gt")>=0.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DTF002 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DTF002");
+end
+
+rule "DTF003"
+when
+    $inputVar: InputVariable(get("mo_inc_drop_gt")>=0.3 && get("mo_inc_drop_gt")<0.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DTF003 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DTF003");
+end
+
+rule "DTF004"
+when
+    $inputVar: InputVariable(get("yy_inc_drop_gt")>=0.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DTF004 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("DTF004");
+end
+
+rule "DTF005"
+when
+    $inputVar: InputVariable(get("yy_inc_drop_gt")>=0.3 && get("yy_inc_drop_gt")<0.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("DTF005 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("DTF005");
+end

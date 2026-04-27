@@ -1,0 +1,328 @@
+package cn.magfin.strategy;
+import cn.magfin.stratgy.domain.InputVariable;
+import cn.magfin.stratgy.domain.OutputVariable;
+import cn.magfin.stratgy.domain.VariablesRepo;
+import cn.magfin.stratgy.domain.OutDecisionBranchCode;
+
+/**
+ * @Author liujinhao
+ * @Description //TODO 智能微贷 多头拦截
+ * @Date 10:02 2022/5/31
+ * @Param
+ * @return
+ **/
+
+
+rule "UB10"
+when
+    $inputVar: InputVariable(get("product_rule") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UB10 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UB10");
+end
+
+rule "UB01"
+when
+    $inputVar: InputVariable((get("base_age") < 22) || (get("base_age") > 65))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UB01 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UB01");
+end
+
+
+rule "UB03"
+when
+    $inputVar: InputVariable((get("base_age") > 55) && (get("base_marry_state") =="DIVORCE") && (get("base_gender") ==1))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UB03 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UB03");
+end
+
+rule "UB04"
+when
+    $inputVar: InputVariable((get("base_age") >= 50) && ((get("base_marry_state") =="WIDOWHOOD") || (get("base_marry_state") =="DIVORCE")) && (get("base_gender") ==2))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UB04 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UB04");
+end
+
+rule "UB05"
+when
+    $inputVar: InputVariable(get("ps_name_id") == 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UB05 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UB05");
+end
+
+rule "UYF10"
+when
+    $inputVar: InputVariable(get("ps_cri_record") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYF10 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UYF10");
+end
+
+rule "UYF11"
+when
+    $inputVar: InputVariable(get("ps_involve_drug") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYF11 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UYF11");
+end
+
+rule "UYF12"
+when
+    $inputVar: InputVariable(get("ps_drug") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYF12 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UYF12");
+end
+
+rule "UYF15"
+when
+    $inputVar: InputVariable(get("ps_other") > 0)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYF15 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UYF15");
+end
+
+
+
+
+rule "UTD01"
+when
+    $inputVar: InputVariable(get("i_cnt_partner_Loan_finance_180day") > 15)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UTD01 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UTD01");
+end
+
+
+rule "UTD02"
+when
+    $inputVar: InputVariable(get("i_cnt_partner_all_Imbank_90day") > 10)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UTD02 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UTD02");
+end
+
+
+rule "UTD03"
+when
+    $inputVar: InputVariable(get("i_std_cnt_10daypartner_all_Imbank_90day") > 1.774)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UTD03 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UTD03");
+end
+
+rule "UTD04"
+when
+    $inputVar: InputVariable(get("m_cnt_partner_all_finance_180day") >= 15.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UTD04 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UTD04");
+end
+
+
+rule "UTD05"
+when
+    $inputVar: InputVariable(get("m_cnt_partner_all_Imbank_90day") > 8)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UTD05 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UTD05");
+end
+
+
+rule "UTD06"
+when
+    $inputVar: InputVariable(get("i_cnt_partner_all_P2pweb_90day") > 4.5)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UTD06 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UTD06");
+end
+
+rule "UTD07"
+when
+    $inputVar: InputVariable((get("i_std_dcp_30daypartner_v3_Loan_Imbank_180day") > 3.79) && (get("i_std_dcp_30daypartner_v3_Loan_LoanAssistPlat_360day") > 1.85))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UTD07 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UTD07");
+end
+
+
+rule "UTD08"
+when
+    $inputVar: InputVariable((get("i_std_dcp_10daypartner_v3_Loan_Imbank_90day") > 2.169) && (get("i_mean_dcp_10daypartner_v3_Loan_Imbank_90day") > 1.69))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UTD08 被触发");
+    $varRepo.set("risk_level", 5);
+    $codeRepo.append("UTD08");
+end
+
+
+
+rule "UYFM11"
+   when
+       $inputVar: InputVariable(get("phone_on_line_state") != "1")
+       $outputVar: OutputVariable()
+       $varRepo: VariablesRepo()
+       $codeRepo: OutDecisionBranchCode()
+   then
+       System.out.println("UYFM11 被触发");
+       $varRepo.set("risk_level", 3);
+       $codeRepo.append("UYFM11");
+   end
+
+
+rule "UYFM12"
+when
+    $inputVar: InputVariable(get("phone_on_line_days") <= 1)
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UYFM12 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UYFM12");
+end
+
+rule "UTDM01"
+when
+    $inputVar: InputVariable((get("i_cnt_partner_Loan_finance_180day") > 10) && (get("i_cnt_partner_Loan_finance_180day") <= 15))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UTDM01 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UTDM01");
+end
+
+rule "UTDM02"
+when
+    $inputVar: InputVariable((get("i_cnt_partner_all_Imbank_90day") > 7) && (get("i_cnt_partner_all_Imbank_90day") <= 10))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UTDM02 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UTDM02");
+end
+
+rule "UTDM03"
+when
+    $inputVar: InputVariable((get("i_std_cnt_10daypartner_all_Imbank_90day") > 1.06) && (get("i_std_cnt_10daypartner_all_Imbank_90day") <= 1.774))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UTDM03 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UTDM03");
+end
+
+rule "UTDM04"
+when
+    $inputVar: InputVariable((get("m_cnt_partner_all_finance_180day") > 12) && (get("m_cnt_partner_all_finance_180day") < 15))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UTDM04 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UTDM04");
+end
+
+
+rule "UTDM05"
+when
+    $inputVar: InputVariable((get("m_cnt_partner_all_Imbank_90day") > 4) && (get("m_cnt_partner_all_Imbank_90day") <= 8))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UTDM05 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UTDM05");
+end
+
+rule "UTDM06"
+when
+    $inputVar: InputVariable((get("i_cnt_partner_all_P2pweb_90day") > 2.5) && (get("i_cnt_partner_all_P2pweb_90day") <= 4.5))
+    $outputVar: OutputVariable()
+    $varRepo: VariablesRepo()
+    $codeRepo: OutDecisionBranchCode()
+then
+    System.out.println("UTDM06 被触发");
+    $varRepo.set("risk_level", 3);
+    $codeRepo.append("UTDM06");
+end
+
